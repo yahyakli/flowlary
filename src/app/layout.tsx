@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import "@fontsource-variable/manrope";
+import "@fontsource-variable/newsreader";
 import "./globals.css";
 import { cn } from "@/lib/utils";
 import { ThemeProviderWrapper } from "@/components/theme-provider";
@@ -22,11 +24,7 @@ export default function RootLayout({
     <html
       suppressHydrationWarning
       lang="en"
-      className={cn(
-        "h-full",
-        "antialiased",
-        "font-sans"
-      )}
+      className={cn("h-full antialiased font-sans")}
     >
       <body suppressHydrationWarning className="min-h-full overflow-x-hidden bg-slate-50 text-slate-950 antialiased transition-colors duration-300 dark:bg-slate-950 dark:text-slate-50">
         <ThemeProviderWrapper>

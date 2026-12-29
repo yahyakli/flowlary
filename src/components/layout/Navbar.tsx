@@ -1,9 +1,8 @@
 "use client"
 
-import { useState, useEffect } from "react"
+import { useState } from "react"
 import Link from "next/link"
-import { usePathname } from "next/navigation"
-import { LogOut, SparklesIcon, Menu, User as UserIcon } from "lucide-react"
+import { LogOut, SparklesIcon, Menu } from "lucide-react"
 import { ThemeToggle } from "@/components/ui/theme-toggle"
 import { useSession, signOut } from "next-auth/react"
 import { Button } from "@/components/ui/button"
@@ -26,16 +25,10 @@ import Image from "next/image"
 import { Skeleton } from "@/components/ui/skeleton"
 
 export function Navbar() {
-  const pathname = usePathname()
   const { data: session, status } = useSession()
   const isAuthenticated = status === "authenticated"
   const isLoading = status === "loading"
   const [isOpen, setIsOpen] = useState(false)
-
-  // Close sidebar on navigation
-  useEffect(() => {
-    setIsOpen(false)
-  }, [pathname])
 
   const getInitials = (name: string | null | undefined) => {
     if (!name) return "U"
@@ -74,9 +67,9 @@ export function Navbar() {
 
           <Link
             href={isAuthenticated ? "/dashboard" : "/"}
-            className="inline-flex items-center gap-2 text-lg font-bold text-slate-900 transition-colors duration-300 dark:text-slate-50"
+            className="inline-flex items-center gap-2 text-lg font-bold text-ink transition-colors dark:text-slate-50"
           >
-            <div className="flex size-8 items-center justify-center rounded-lg bg-gradient-to-br from-cyan-500 to-violet-500 shadow-md">
+            <div className="flex size-8 items-center justify-center rounded-lg bg-evergreen">
               <Image src="/logo.webp" alt="Flowlary" width={18} height={18} />
             </div>
             <span>Flowlary</span>
@@ -130,13 +123,13 @@ export function Navbar() {
                 <>
                   <Link
                     href="/register"
-                    className="hidden rounded-xl border border-cyan-500/30 bg-gradient-to-r from-cyan-500 to-cyan-600 px-5 py-2.5 text-sm font-semibold text-white shadow-md shadow-cyan-500/20 transition-all hover:shadow-lg hover:shadow-cyan-500/30 dark:from-cyan-600 dark:to-cyan-700 sm:inline-flex"
+                    className="hidden min-h-10 items-center rounded-xl bg-evergreen px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-evergreen focus-visible:ring-offset-2 sm:inline-flex"
                   >
                     Get started
                   </Link>
                   <Link
                     href="/login"
-                    className="rounded-xl border border-slate-200 bg-white px-5 py-2.5 text-sm font-semibold text-slate-700 shadow-sm transition-all hover:shadow-md dark:border-slate-800 dark:bg-slate-900/90 dark:text-slate-300 dark:hover:bg-slate-800"
+                    className="rounded-xl border border-line bg-white px-5 py-2.5 text-sm font-semibold text-ink transition-colors hover:border-evergreen dark:border-slate-800 dark:bg-slate-900/90 dark:text-slate-300 dark:hover:bg-slate-800"
                   >
                     Sign in
                   </Link>

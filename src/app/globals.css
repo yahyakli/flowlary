@@ -57,6 +57,16 @@
     background-color: hsl(var(--background));
     color: hsl(var(--foreground));
   }
+
+  h1,
+  h2 {
+    @apply font-display;
+    text-wrap: balance;
+  }
+
+  :where(button, a, input, select, textarea) {
+    -webkit-tap-highlight-color: transparent;
+  }
 }
 
 @layer components {
@@ -72,7 +82,7 @@
 
   /* Smooth transitions */
   .transition-smooth {
-    @apply transition-all duration-200 ease-in-out;
+    @apply transition-colors duration-200 ease-in-out;
   }
 
   /* Custom scrollbar */

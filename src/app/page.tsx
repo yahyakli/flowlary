@@ -1,45 +1,23 @@
 import { redirect } from "next/navigation";
-import { auth } from "@/lib/auth";
 import Link from "next/link";
-import { 
-  Banknote, 
-  Receipt, 
-  Target, 
-  Sparkles, 
-  ShieldCheck, 
-  Globe 
-} from "lucide-react";
+import { ArrowUpRight, CalendarDays, Check, ClipboardList, HandCoins, LockKeyhole } from "lucide-react";
+import { auth } from "@/lib/auth";
 
 const features = [
   {
-    title: "Salary Management",
-    description: "Built for your actual pay cycle, whether it's monthly, bi-weekly, or custom.",
-    icon: <Banknote className="size-6 text-cyan-500" />
+    icon: CalendarDays,
+    title: "Plan around payday",
+    description: "Keep expected pay, due dates, and targets together for the month ahead.",
   },
   {
-    title: "Expense Control",
-    description: "Categorize fixed bills and track variable daily spending with ease.",
-    icon: <Receipt className="size-6 text-emerald-500" />
+    icon: ClipboardList,
+    title: "Record what happened",
+    description: "Add income, expenses, payments, and contributions when you choose to record them.",
   },
   {
-    title: "Savings Goals",
-    description: "Visualize your progress toward big dreams with multi-objective tracking.",
-    icon: <Target className="size-6 text-violet-500" />
-  },
-  {
-    title: "AI Financial Health",
-    description: "Get a 0-100 health score and smart insights powered by advanced AI.",
-    icon: <Sparkles className="size-6 text-amber-500" />
-  },
-  {
-    title: "Privacy First",
-    description: "No bank account linking required. Your data remains fully under your control.",
-    icon: <ShieldCheck className="size-6 text-blue-500" />
-  },
-  {
-    title: "Currency Flex",
-    description: "Manage finances in any currency with localized formatting for global use.",
-    icon: <Globe className="size-6 text-pink-500" />
+    icon: HandCoins,
+    title: "Keep the choice yours",
+    description: "Plans never post transactions or move money. You decide what gets recorded.",
   },
 ];
 
@@ -49,98 +27,105 @@ export default async function Home() {
   if (session?.user) {
     redirect("/dashboard");
   }
+
   return (
-    <main className="relative min-h-screen overflow-x-hidden bg-slate-50 selection:bg-cyan-500/30 dark:bg-slate-950">
-      {/* Dynamic Background Orbs */}
-      <div className="pointer-events-none absolute inset-0 overflow-hidden">
-        <div className="absolute -top-[10%] -left-[10%] h-[50%] w-[50%] rounded-full bg-cyan-500/10 blur-[120px] dark:bg-cyan-400/5" />
-        <div className="absolute top-[20%] -right-[10%] h-[40%] w-[40%] rounded-full bg-violet-500/10 blur-[120px] dark:bg-violet-400/5" />
-        <div className="absolute bottom-[0%] left-[20%] h-[35%] w-[35%] rounded-full bg-emerald-500/10 blur-[120px] dark:bg-emerald-400/5" />
-        <div className="absolute -bottom-[10%] -right-[5%] h-[45%] w-[45%] rounded-full bg-orange-500/10 blur-[120px] dark:bg-orange-400/5" />
-      </div>
-
-      <div className="relative mx-auto w-[90%] max-w-[1600px] px-6 py-24 sm:px-10">
-        <section className="flex flex-col items-center text-center">
-          <div className="animate-in fade-in slide-in-from-top-4 duration-1000">
-            <span className="inline-flex items-center gap-2 rounded-full bg-cyan-500/10 px-4 py-1.5 text-xs font-bold uppercase tracking-[0.2em] text-cyan-600 ring-1 ring-inset ring-cyan-500/20 dark:text-cyan-400">
-              <span className="h-1.5 w-1.5 rounded-full bg-cyan-500 animate-pulse" />
-              The AI-Powered Budgeting Workspace
-            </span>
-          </div>
-          
-          <h1 className="mt-8 max-w-4xl text-5xl font-black tracking-tight text-slate-900 dark:text-white sm:text-7xl">
-            Tame your <span className="bg-gradient-to-r from-cyan-500 to-violet-500 bg-clip-text text-transparent">spending</span>, master your salary.
-          </h1>
-          
-          <p className="mt-8 max-w-2xl text-xl leading-relaxed text-slate-600 dark:text-slate-400">
-            Privacy-first personal finance for people who want clarity, not complexity. 
-            Flowlary helps you plan every cent without ever linking a bank account.
+    <main className="relative overflow-hidden bg-paper text-ink">
+      <section className="mx-auto grid min-h-[calc(100svh-72px)] w-full max-w-7xl items-center gap-14 px-6 py-16 sm:px-10 lg:grid-cols-[1.08fr_0.92fr] lg:gap-20 lg:px-14 lg:py-24">
+        <div className="max-w-2xl">
+          <p className="mb-6 inline-flex items-center gap-2 text-sm font-semibold text-evergreen">
+            <span className="size-2 rounded-full bg-lime" />
+            Your money, on your terms
           </p>
-
-          <div className="mt-12 flex flex-col gap-4 sm:flex-row">
+          <h1 className="max-w-[13ch] font-display text-5xl leading-[0.98] tracking-[-0.045em] text-ink sm:text-6xl lg:text-7xl">
+            Plan for payday. Record it when it happens.
+          </h1>
+          <p className="mt-7 max-w-xl text-lg leading-8 text-ink/70 sm:text-xl">
+            Flowlary helps you see expected income, upcoming commitments, and the money you actually recorded. Nothing is paid or added automatically.
+          </p>
+          <div className="mt-9 flex flex-wrap items-center gap-3">
             <Link
               href="/register"
-              className="inline-flex h-14 items-center justify-center rounded-2xl bg-slate-950 px-10 text-base font-bold text-white shadow-2xl shadow-slate-950/20 transition-all hover:scale-105 hover:bg-slate-800 dark:bg-white dark:text-slate-950 dark:hover:bg-slate-200"
+              className="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-evergreen px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-evergreen focus-visible:ring-offset-2 focus-visible:ring-offset-paper"
             >
-              Get Started for Free
+              Start your plan <ArrowUpRight aria-hidden="true" className="size-4" />
             </Link>
             <Link
               href="/login"
-              className="inline-flex h-14 items-center justify-center rounded-2xl border border-slate-200 bg-white px-10 text-base font-bold text-slate-950 transition-all hover:border-cyan-500/30 hover:bg-slate-50 dark:border-white/10 dark:bg-slate-900/50 dark:text-white dark:hover:bg-slate-900"
+              className="inline-flex min-h-12 items-center justify-center rounded-xl border border-line px-5 py-3 text-sm font-semibold text-ink transition-colors hover:border-evergreen hover:bg-white/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-evergreen focus-visible:ring-offset-2 focus-visible:ring-offset-paper"
             >
-              Sign In
+              Sign in
             </Link>
           </div>
-        </section>
+          <p className="mt-5 flex items-center gap-2 text-sm text-ink/60">
+            <LockKeyhole aria-hidden="true" className="size-4 text-evergreen" />
+            Manual entry. No bank connection required.
+          </p>
+        </div>
 
-        {/* Feature Grid */}
-        <section className="mt-32 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {features.map((feature, idx) => (
-            <div
-              key={feature.title}
-              className="group relative overflow-hidden rounded-[2.5rem] border border-slate-200/50 bg-white p-8 shadow-xl shadow-slate-950/5 transition-all hover:border-cyan-500/30 hover:shadow-cyan-500/5 dark:border-white/5 dark:bg-slate-900/40 dark:shadow-none"
-            >
-              <div className="flex flex-col gap-6">
-                <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-slate-50 transition-transform group-hover:scale-110 group-hover:rotate-3 dark:bg-slate-950">
-                  {feature.icon}
-                </div>
-                <div className="space-y-3">
-                  <h3 className="text-xl font-bold tracking-tight text-slate-900 dark:text-white">
-                    {feature.title}
-                  </h3>
-                  <p className="text-sm leading-relaxed text-slate-600 dark:text-slate-400">
-                    {feature.description}
-                  </p>
-                </div>
+        <div className="relative mx-auto w-full max-w-xl">
+          <div aria-hidden="true" className="absolute -right-12 -top-12 size-40 rounded-full bg-lime/35 blur-3xl" />
+          <div className="relative overflow-hidden rounded-[1.75rem] border border-line bg-white shadow-[0_24px_80px_-48px_rgba(23,42,37,0.35)]">
+            <div className="flex items-center justify-between border-b border-line px-5 py-4 sm:px-7">
+              <div>
+                <p className="text-sm font-semibold text-ink">A plan you control</p>
+                <p className="mt-1 text-xs text-ink/55">Planning stays separate from your ledger</p>
+              </div>
+              <span className="rounded-full bg-lime/30 px-3 py-1 text-xs font-semibold text-evergreen">Manual</span>
+            </div>
+            <div className="grid gap-0 sm:grid-cols-2">
+              <div className="p-5 sm:border-r sm:border-line sm:p-7">
+                <p className="text-xs font-semibold uppercase tracking-wide text-ink/50">Plan</p>
+                <h2 className="mt-2 font-display text-2xl text-ink">What you expect</h2>
+                <ul className="mt-5 space-y-3 text-sm text-ink/75">
+                  {["Expected income", "Bills and due dates", "Savings targets"].map((item) => (
+                    <li key={item} className="flex items-center gap-2.5">
+                      <span className="flex size-5 items-center justify-center rounded-full bg-paper text-evergreen">
+                        <Check aria-hidden="true" className="size-3" />
+                      </span>
+                      {item}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+              <div className="bg-paper/70 p-5 sm:p-7">
+                <p className="text-xs font-semibold uppercase tracking-wide text-ink/50">Record</p>
+                <h2 className="mt-2 font-display text-2xl text-ink">What happened</h2>
+                <ul className="mt-5 space-y-3 text-sm text-ink/75">
+                  {["Pay received", "Bill paid", "Goal contribution made"].map((item) => (
+                    <li key={item} className="flex items-center gap-2.5">
+                      <span className="size-2 rounded-full bg-evergreen" />
+                      {item}
+                    </li>
+                  ))}
+                </ul>
               </div>
             </div>
-          ))}
-        </section>
-        
-        {/* Social Proof / Footer area */}
-        <div className="mt-32 flex flex-col items-center border-t border-slate-200/60 pt-16 dark:border-white/10">
-          <p className="text-sm font-semibold tracking-wide text-slate-500 dark:text-slate-400">
-            Trusted by zero-debt enthusiasts worldwide
-          </p>
-          <div className="mt-10 flex flex-wrap justify-center gap-x-12 gap-y-8 px-4">
-            <span className="cursor-default text-2xl font-black tracking-tighter text-slate-900 opacity-70 transition-all duration-300 hover:scale-110 hover:opacity-100 hover:text-cyan-600 dark:text-white dark:opacity-70 dark:hover:opacity-100 dark:hover:text-cyan-400">
-              CURR<span className="text-cyan-500">€</span>NCY
-            </span>
-            <span className="cursor-default text-2xl font-black tracking-tighter text-slate-900 opacity-70 transition-all duration-300 hover:scale-110 hover:opacity-100 hover:text-emerald-600 dark:text-white dark:opacity-70 dark:hover:opacity-100 dark:hover:text-emerald-400">
-              SALARY<span className="text-emerald-500">.</span>IO
-            </span>
-            <span className="cursor-default text-2xl font-black tracking-tighter text-slate-900 opacity-70 transition-all duration-300 hover:scale-110 hover:opacity-100 hover:text-violet-600 dark:text-white dark:opacity-70 dark:hover:opacity-100 dark:hover:text-violet-400">
-              PLANNER<span className="text-violet-500">+</span>
-            </span>
-          </div>
-          
-          <div className="mt-20 text-center">
-            <p className="text-xs font-medium text-slate-400 dark:text-slate-600">
-              © 2026 Flowlary. All rights reserved. Precise budgeting for a clearer tomorrow.
-            </p>
+            <div className="border-t border-line px-5 py-4 text-sm text-ink/65 sm:px-7">
+              Flowlary records a change only after you make it.
+            </div>
           </div>
         </div>
-      </div>
+      </section>
+
+      <section className="border-t border-line bg-white/60">
+        <div className="mx-auto grid w-full max-w-7xl gap-x-12 gap-y-10 px-6 py-16 sm:px-10 lg:grid-cols-[0.8fr_1.2fr] lg:px-14 lg:py-20">
+          <div>
+            <p className="text-sm font-semibold text-evergreen">A calmer way to manage money</p>
+            <h2 className="mt-3 max-w-[15ch] font-display text-4xl leading-tight tracking-[-0.03em] text-ink sm:text-5xl">
+              Make a plan. Stay the one in charge.
+            </h2>
+          </div>
+          <div className="grid gap-8 sm:grid-cols-3">
+            {features.map(({ icon: Icon, title, description }) => (
+              <article key={title} className="border-t-2 border-evergreen/20 pt-4">
+                <Icon aria-hidden="true" className="size-5 text-evergreen" />
+                <h3 className="mt-4 text-base font-semibold text-ink">{title}</h3>
+                <p className="mt-2 text-sm leading-6 text-ink/65">{description}</p>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
     </main>
   );
 }
