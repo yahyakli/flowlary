@@ -2,9 +2,9 @@
 
 ## Scope and repository state
 
-This audit uses `release/v2` as the last complete application tree. The checked-out `master` branch currently points to commit `66a71e3` (`reset`), which deletes the app, package manifest, documentation, tests, and assets. The files still exist in Git history and on `release/v2`; they are absent from the current working tree. The branch named `release/v2` is therefore the usable baseline to revive from.
+This audit uses `release/v2` as the last complete application tree. The checked-out `master` branch points to commit `66a71e3` (`reset`), which deletes the app, package manifest, documentation, tests, and assets. I restored the `release/v2` files into the working directory and staged them with the remaster fixes. The branch still points to the reset commit until these staged changes are committed.
 
-The review is based on static inspection of that tree and its docs. I did not run the app or tests because the current checkout has no package manifest or source tree.
+The review is based on static inspection of that tree and its docs. I did not run the app or tests during the initial audit.
 
 ## What the original idea was
 
