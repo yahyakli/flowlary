@@ -71,6 +71,8 @@ Manual entry creates a retention problem: users need a reason to return and the 
 
 ## Suggested revived product
 
+**Manual-only rule from the owner:** Flowlary must not create transactions, deduct planned bills, accrue goal savings, or add expected salary automatically. Salary, bills, expenses, debt payments, and goal contributions are plans until the user records the real action. Recurring items may be reminders/templates only.
+
 ### Positioning
 
 **A calm payday planner that tells you what is already spoken for and what is safe to spend until your next income.** Manual-first, private by design, no bank connection required. Make the claim precise: “your data stays in your account; AI uses only the figures you choose to share” only if the implementation actually enforces that.

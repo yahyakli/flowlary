@@ -161,7 +161,7 @@ export default function GoalsPage() {
           <div className="mb-4 flex size-10 items-center justify-center rounded-xl bg-emerald-100 text-emerald-600 dark:bg-emerald-500/10 dark:text-emerald-400">
             <TrendingUp className="size-5" />
           </div>
-          <p className="text-xs font-medium text-slate-600 dark:text-slate-400">Monthly Contribution</p>
+          <p className="text-xs font-medium text-slate-600 dark:text-slate-400">Planned Monthly Contribution</p>
           <h3 className="mt-1 text-2xl font-black text-slate-900 dark:text-slate-50">
             {formatCurrency(stats.monthlyTotal)}
           </h3>
@@ -177,6 +177,10 @@ export default function GoalsPage() {
           </h3>
         </div>
       </div>
+
+      <p className="-mt-6 text-sm text-slate-500 dark:text-slate-400">
+        Planned contributions are estimates only. A goal balance changes when you record a contribution.
+      </p>
 
       <div className="grid gap-8 lg:grid-cols-3">
         {/* Main Content - 2/3 width */}

@@ -4,7 +4,6 @@ import { auth } from "@/lib/auth";
 import connectDB from "@/lib/db/mongoose";
 import { Goal } from "@/lib/db/models/Goal";
 import { goalSchema } from "@/lib/validations/goal.schema";
-import { ensureGoalContributions } from "@/lib/utils/rollover";
 
 function unauthorizedResponse() {
   return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
@@ -28,7 +27,6 @@ export async function GET(req: Request) {
 
     const now = new Date();
     await connectDB();
-    await ensureGoalContributions(session.user.id, now.getMonth() + 1, now.getFullYear());
 
     const goals = await Goal.find({ userId: session.user.id })
       .sort({ deadline: 1 })

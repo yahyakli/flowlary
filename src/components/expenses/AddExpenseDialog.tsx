@@ -245,6 +245,12 @@ export function AddExpenseDialog({ expense, trigger }: AddExpenseDialogProps) {
               ))}
             </div>
 
+            {type === "fixed" ? (
+              <p className="text-xs text-slate-500 dark:text-slate-400">
+                Fixed means this is a regular bill. Flowlary will not add it again; record each payment yourself.
+              </p>
+            ) : null}
+
             <div className="grid gap-4">
               {/* ── Title Input ── */}
               <div className="space-y-2">
