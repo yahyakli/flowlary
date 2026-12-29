@@ -66,7 +66,6 @@ See [`.env.example`](.env.example) for all required and optional variables. Key 
 | `NEXTAUTH_SECRET` / `AUTH_SECRET` | Session signing secret |
 | `NEXTAUTH_URL` | Base URL for callbacks |
 | `GROQ_API_KEY` | Server-side Groq API key |
-| `CRON_SECRET` | Authorizes the recurring-rules cron endpoint |
 
 ## Project Structure
 
@@ -75,7 +74,7 @@ src/
 ├── app/
 │   ├── (auth)/              # Login & register pages
 │   ├── (dashboard)/         # Dashboard, expenses, goals, debts, history, settings
-│   ├── api/                 # API routes (auth, salary, expenses, goals, debts, income, budgets, drafts, recurring-rules, ai, dashboard, cron)
+│   ├── api/                 # API routes (auth, salary, expenses, goals, debts, income, budgets, recurring-rules, ai, dashboard)
 │   └── layout.tsx           # Root layout
 ├── components/              # UI components (dashboard, expenses, debts, goals, layout, ui)
 ├── lib/

@@ -13,11 +13,20 @@ vi.mock("@/lib/db/models/Expense", () => ({
     deleteOne: vi.fn(),
   },
 }));
+vi.mock("@/lib/db/models/LedgerEntry", () => ({
+  LedgerEntry: { findOne: vi.fn() },
+}));
+vi.mock("@/lib/ledger/corrections", () => ({
+  deleteLedgerEntry: vi.fn(),
+  editLedgerEntry: vi.fn(),
+}));
 vi.mock("@/lib/ledger/postEntry", () => ({ postLedgerEntry: vi.fn() }));
 
 const { auth } = await import("@/lib/auth");
 const connectDB = (await import("@/lib/db/mongoose")).default;
 const { Expense } = await import("@/lib/db/models/Expense");
+const { LedgerEntry } = await import("@/lib/db/models/LedgerEntry");
+const { deleteLedgerEntry } = await import("@/lib/ledger/corrections");
 const { postLedgerEntry } = await import("@/lib/ledger/postEntry");
 const { GET: listExpenses, POST: createExpense } = await import("./route");
 const { GET: getExpense, PATCH: updateExpense, DELETE: deleteExpense } = await import("./[id]/route");
@@ -25,6 +34,8 @@ const { GET: getExpense, PATCH: updateExpense, DELETE: deleteExpense } = await i
 const mockedAuth = vi.mocked(auth);
 const mockedConnectDB = vi.mocked(connectDB);
 const mockedExpense = vi.mocked(Expense);
+const mockedLedgerEntry = vi.mocked(LedgerEntry);
+const mockedDeleteLedgerEntry = vi.mocked(deleteLedgerEntry);
 const mockedPostLedgerEntry = vi.mocked(postLedgerEntry);
 
 const userId = "64f1234d8f4a2f12a3456789";
@@ -137,7 +148,12 @@ describe("Expenses API routes", () => {
   });
 
   it("deletes an expense by id", async () => {
-    mockedExpense.findOneAndDelete.mockResolvedValueOnce(expensePayload);
+    mockedExpense.findOne.mockImplementationOnce(() => ({ lean: async () => expensePayload }) as any);
+    mockedLedgerEntry.findOne.mockImplementationOnce(() => ({
+      sort: () => ({ lean: async () => ({ _id: new mongoose.Types.ObjectId() }) }),
+    }) as any);
+    mockedDeleteLedgerEntry.mockResolvedValueOnce({} as any);
+    mockedExpense.deleteOne.mockResolvedValueOnce({ deletedCount: 1 } as any);
 
     const response = await deleteExpense(new Request("https://example.com"), {
       params: Promise.resolve({ id: expenseId.toString() }),

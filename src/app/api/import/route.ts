@@ -88,10 +88,10 @@ export async function POST(request: Request) {
     const userId = new mongoose.Types.ObjectId(session.user.id);
 
     const incomeRows: Record<string, unknown>[] = incomeSheet
-      ? XLSX.utils.sheet_to_json(incomeSheet).map(normalizeRowKeys)
+      ? XLSX.utils.sheet_to_json<Record<string, unknown>>(incomeSheet).map(normalizeRowKeys)
       : [];
     const expenseRows: Record<string, unknown>[] = expensesSheet
-      ? XLSX.utils.sheet_to_json(expensesSheet).map(normalizeRowKeys)
+      ? XLSX.utils.sheet_to_json<Record<string, unknown>>(expensesSheet).map(normalizeRowKeys)
       : [];
 
     const incomeResults: RowResult[] = [];

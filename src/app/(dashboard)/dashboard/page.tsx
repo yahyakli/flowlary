@@ -4,6 +4,7 @@ import { useEffect, useMemo, useState } from "react";
 import { CategoryBreakdownChart, MonthlyTrendChart } from "@/components/dashboard/DashboardCharts";
 import { BudgetStatus } from "@/components/dashboard/BudgetStatus";
 import { AddIncomeDialog } from "@/components/dashboard/AddIncomeDialog";
+import { SetSalaryDialog } from "@/components/dashboard/SetSalaryDialog";
 import { Skeleton } from "@/components/ui/skeleton";
 import { formatCurrency } from "@/lib/utils/currency";
 
@@ -21,6 +22,12 @@ interface TrendPoint {
   totalIncome: number;
   totalExpenses: number;
   netBalance: number;
+}
+
+interface MonthlyPlan {
+  expectedIncome: number;
+  debtPayments: number;
+  goalContributions: number;
 }
 
 function monthOptions() {
@@ -41,6 +48,11 @@ function DashboardPage() {
   const [trend, setTrend] = useState<TrendPoint[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
+  const [monthlyPlan, setMonthlyPlan] = useState<MonthlyPlan>({
+    expectedIncome: 0,
+    debtPayments: 0,
+    goalContributions: 0,
+  });
 
   useEffect(() => {
     const months = monthOptions();
@@ -56,20 +68,38 @@ function DashboardPage() {
       setError(null);
 
       try {
-        const [summaryResponse, trendResponse] = await Promise.all([
+        const [summaryResponse, trendResponse, salaryResponse, debtsResponse, goalsResponse] = await Promise.all([
           fetch(`/api/dashboard?month=${selectedMonth}`),
           fetch(`/api/dashboard/trend?months=6`),
+          fetch("/api/salary"),
+          fetch("/api/debts"),
+          fetch("/api/goals"),
         ]);
 
-        if (!summaryResponse.ok || !trendResponse.ok) {
+        if (!summaryResponse.ok || !trendResponse.ok || !salaryResponse.ok || !debtsResponse.ok || !goalsResponse.ok) {
           throw new Error("Unable to load dashboard data.");
         }
 
         const summaryData = await summaryResponse.json();
         const trendData = await trendResponse.json();
+        const salaryData = await salaryResponse.json();
+        const debtsData = await debtsResponse.json();
+        const goalsData = await goalsResponse.json();
+
+        const debts = debtsData.debts ?? [];
+        const goals = Array.isArray(goalsData) ? goalsData : [];
 
         setSummary(summaryData);
         setTrend(trendData);
+        setMonthlyPlan({
+          expectedIncome: salaryData.salary?.amount ?? 0,
+          debtPayments: debts
+            .filter((debt: { isCompleted?: boolean }) => !debt.isCompleted)
+            .reduce((sum: number, debt: { monthlyPayment?: number }) => sum + (debt.monthlyPayment ?? 0), 0),
+          goalContributions: goals
+            .filter((goal: { isCompleted?: boolean }) => !goal.isCompleted)
+            .reduce((sum: number, goal: { monthlyContribution?: number }) => sum + (goal.monthlyContribution ?? 0), 0),
+        });
       } catch (err) {
         setError(err instanceof Error ? err.message : "Unable to load dashboard data.");
         setSummary(null);
@@ -146,7 +176,7 @@ function DashboardPage() {
             <p className="text-sm font-semibold uppercase tracking-[0.24em] text-brand-600">Finance snapshot</p>
             <h1 className="mt-2 text-3xl font-semibold text-slate-900 dark:text-slate-50">Dashboard overview</h1>
             <p className="mt-2 max-w-2xl text-sm text-slate-600 dark:text-slate-400">
-              Review the selected month’s performance and the last six months of momentum.
+              Review transactions you recorded for this month. Planned salary and bills never change these totals automatically.
             </p>
           </div>
           <label className="flex flex-col gap-2 text-sm font-medium text-slate-700 dark:text-slate-300">
@@ -227,6 +257,35 @@ function DashboardPage() {
           </div>
         </div>
       </div>
+
+      <section className="rounded-[2rem] border border-cyan-200 bg-cyan-50/70 p-5 dark:border-cyan-900/60 dark:bg-cyan-950/20 sm:p-6">
+        <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
+          <div>
+            <h2 className="text-lg font-semibold text-slate-900 dark:text-slate-50">Monthly plan</h2>
+            <p className="mt-1 max-w-2xl text-sm text-slate-600 dark:text-slate-400">
+              Estimates only. Flowlary will not add salary, pay bills, or contribute to goals automatically.
+              Record each real transaction yourself.
+            </p>
+          </div>
+          <SetSalaryDialog />
+        </div>
+        <div className="mt-5 grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
+          {[
+            { label: "Expected salary", value: monthlyPlan.expectedIncome },
+            { label: "Planned debt payments", value: monthlyPlan.debtPayments },
+            { label: "Planned goal contributions", value: monthlyPlan.goalContributions },
+            {
+              label: "Plan before bills and daily spending",
+              value: monthlyPlan.expectedIncome - monthlyPlan.debtPayments - monthlyPlan.goalContributions,
+            },
+          ].map((item) => (
+            <div key={item.label} className="rounded-2xl border border-cyan-100 bg-white/80 p-4 dark:border-cyan-900/50 dark:bg-slate-950/40">
+              <p className="text-xs font-medium text-slate-500">{item.label}</p>
+              <p className="mt-2 text-xl font-semibold text-slate-900 dark:text-slate-50">{formatCurrency(item.value)}</p>
+            </div>
+          ))}
+        </div>
+      </section>
 
       {selectedMonth ? <BudgetStatus month={selectedMonth} /> : null}
     </section>

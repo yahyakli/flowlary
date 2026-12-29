@@ -23,6 +23,10 @@ export async function recordGoalContribution(
         throw new Error('Goal not found.');
       }
 
+      if (amount > goal.targetAmount - goal.currentSaved) {
+        throw new Error('Goal contribution exceeds the remaining target.');
+      }
+
       await postLedgerEntry(
         userId,
         {
@@ -36,6 +40,8 @@ export async function recordGoalContribution(
       );
 
       goal.currentSaved += amount;
+      goal.savedAmount = goal.currentSaved;
+      goal.isCompleted = goal.currentSaved >= goal.targetAmount;
       updatedGoal = await goal.save({ session });
     });
 

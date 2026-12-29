@@ -23,6 +23,10 @@ export async function recordDebtPayment(
         throw new Error('Debt not found.');
       }
 
+      if (amount > debt.currentBalance) {
+        throw new Error('Debt payment exceeds the current balance.');
+      }
+
       await postLedgerEntry(
         userId,
         {
@@ -37,6 +41,8 @@ export async function recordDebtPayment(
 
       // TODO: Confirm whether debt overpayments should be rejected; until then, negative balances are allowed.
       debt.currentBalance -= amount;
+      debt.remainingAmount = debt.currentBalance;
+      debt.isCompleted = debt.currentBalance <= 0;
       updatedDebt = await debt.save({ session });
     });
 

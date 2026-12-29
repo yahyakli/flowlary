@@ -23,6 +23,8 @@ export const expenseSchema = z.object({
   category: z.nativeEnum(ExpenseCategory),
   description: z.string().min(1, 'Description is required'),
   amount: z.number().positive('Amount must be positive'),
+  type: z.enum(['fixed', 'variable']).default('variable'),
+  dueDay: z.number().int().min(1).max(31).optional(),
   notes: z.string().optional(),
   attachmentUrl: z
     .string()

@@ -103,7 +103,7 @@ export function SetSalaryDialog() {
               Financial Foundation
             </DialogTitle>
             <p className="text-sm text-slate-500 dark:text-slate-400">
-              Configure your primary income and balance settings.
+              Save your expected pay and planning balance. These values do not change recorded money.
             </p>
           </DialogHeader>
         </div>
@@ -137,7 +137,7 @@ export function SetSalaryDialog() {
               {/* Current Balance */}
               <div className="space-y-2">
                 <Label htmlFor="initialBalance" className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-slate-500">
-                  <Coins className="size-3.5" /> Start Balance
+                  <Coins className="size-3.5" /> Planning Balance
                 </Label>
                 <Input
                   id="initialBalance"

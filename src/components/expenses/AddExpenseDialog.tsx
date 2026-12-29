@@ -152,6 +152,8 @@ export function AddExpenseDialog({ expense, trigger }: AddExpenseDialogProps) {
       description: data.description,
       amount: data.amount,
       notes: data.notes,
+      type: data.type ?? "variable",
+      dueDay: data.type === "fixed" ? data.dueDay : undefined,
     };
 
     if (isEditMode && expense?._id) {

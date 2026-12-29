@@ -23,8 +23,9 @@ export async function createExpenseEntry(
     amount: data.amount,
     notes: data.notes,
     title: data.description,
-    type: "variable",
+    type: data.type ?? "variable",
     isRecurring: false,
+    dueDay: data.type === "fixed" ? data.dueDay : undefined,
     month: date.getMonth() + 1,
     year: date.getFullYear(),
     tags: [],
@@ -35,6 +36,7 @@ export async function createExpenseEntry(
   try {
     await postLedgerEntry(userId, {
       type: "expense",
+      sourceRefId: expense._id,
       amountOut: data.amount,
       date,
       category: data.category,
