@@ -69,10 +69,8 @@ export function Navbar() {
             href={isAuthenticated ? "/dashboard" : "/"}
             className="inline-flex items-center gap-2 text-lg font-bold text-ink transition-colors dark:text-slate-50"
           >
-            <div className="flex size-8 items-center justify-center rounded-lg bg-evergreen">
-              <Image src="/logo.webp" alt="Flowlary" width={18} height={18} />
-            </div>
-            <span>Flowlary</span>
+            <Image src="/flowlary-mark.svg" alt="" width={34} height={34} />
+            <span className="font-display text-xl font-semibold tracking-tight">Flowlary</span>
           </Link>
         </div>
 

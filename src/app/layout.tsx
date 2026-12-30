@@ -11,8 +11,11 @@ import { SessionProvider } from "next-auth/react";
 import { ScrollToTop } from "@/components/layout/ScrollToTop";
 
 export const metadata: Metadata = {
-  title: "Flowlary",
-  description: "Salary-first personal finance with AI guidance.",
+  title: {
+    default: "Flowlary | Plan your money, your way",
+    template: "%s | Flowlary",
+  },
+  description: "Plan upcoming money and record changes when you choose. Your finances stay in your hands.",
 };
 
 export default function RootLayout({
@@ -26,18 +29,10 @@ export default function RootLayout({
       lang="en"
       className={cn("h-full antialiased font-sans")}
     >
-      <body suppressHydrationWarning className="min-h-full overflow-x-hidden bg-slate-50 text-slate-950 antialiased transition-colors duration-300 dark:bg-slate-950 dark:text-slate-50">
+      <body suppressHydrationWarning className="min-h-full overflow-x-hidden bg-paper text-ink antialiased transition-colors duration-300 dark:bg-[#111B17] dark:text-[#E8EFE8]">
         <ThemeProviderWrapper>
           <SessionProvider>
-            <div className="relative min-h-screen bg-slate-50 text-slate-950 transition-colors duration-300 dark:bg-slate-950 dark:text-slate-50">
-              <div className="pointer-events-none absolute left-1/2 top-0 h-[420px] w-[520px] -translate-x-1/2 rounded-full bg-cyan-400/20 blur-3xl dark:bg-cyan-400/15" />
-              <div className="pointer-events-none absolute right-0 top-24 h-[360px] w-[360px] rounded-full bg-violet-500/15 blur-3xl dark:bg-violet-500/10" />
-              <div className="pointer-events-none absolute left-10 bottom-10 h-[280px] w-[280px] rounded-full bg-fuchsia-500/10 blur-3xl dark:bg-fuchsia-500/10" />
-              <div className="pointer-events-none absolute left-16 top-36 h-56 w-56 rounded-full bg-emerald-400/15 blur-3xl dark:bg-emerald-400/10" />
-              <div className="pointer-events-none absolute right-20 bottom-28 h-52 w-52 rounded-full bg-orange-400/15 blur-3xl dark:bg-orange-400/10" />
-              <div className="pointer-events-none absolute left-[35%] top-[55%] h-44 w-44 rounded-full bg-sky-400/10 blur-3xl dark:bg-sky-400/10" />
-              <div className="pointer-events-none absolute right-[40%] bottom-14 h-40 w-40 rounded-full bg-pink-500/10 blur-3xl dark:bg-pink-500/12" />
-
+            <div className="relative flex min-h-screen flex-col bg-paper text-ink transition-colors duration-300 dark:bg-[#111B17] dark:text-[#E8EFE8]">
               <Navbar />
               <main className="relative flex-1">{children}</main>
               <Footer />
