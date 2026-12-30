@@ -12,7 +12,7 @@ import { Skeleton } from "@/components/ui/skeleton";
 
 function StatsCardSkeleton() {
   return (
-    <div className="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm dark:border-white/10 dark:bg-slate-900/50">
+    <div className="rounded-3xl border border-slate-200 bg-white p-4 shadow-sm sm:p-6 dark:border-white/10 dark:bg-slate-900/50">
       <Skeleton className="mb-4 size-12 rounded-2xl" />
       <Skeleton className="h-4 w-24" />
       <Skeleton className="mt-2 h-9 w-32" />
@@ -22,7 +22,7 @@ function StatsCardSkeleton() {
 
 function TransactionsSkeleton() {
   return (
-    <div className="rounded-[1.5rem] border border-slate-300 bg-white p-6 shadow-sm dark:border-slate-700 dark:bg-slate-900/50">
+    <div className="rounded-[1.5rem] border border-slate-300 bg-white p-4 shadow-sm sm:p-6 dark:border-slate-700 dark:bg-slate-900/50">
       <div className="mb-6 flex items-center justify-between">
         <div className="space-y-2">
           <Skeleton className="h-6 w-40" />
@@ -48,7 +48,7 @@ function TransactionsSkeleton() {
 
 function BudgetDonutSkeleton() {
   return (
-    <div className="flex flex-col items-center rounded-[1.5rem] border border-slate-300 bg-white p-6 shadow-sm dark:border-slate-700 dark:bg-slate-900/50">
+    <div className="flex flex-col items-center rounded-[1.5rem] border border-slate-300 bg-white p-4 shadow-sm sm:p-6 dark:border-slate-700 dark:bg-slate-900/50">
       <div className="mb-6 w-full space-y-2">
         <Skeleton className="h-6 w-40" />
         <Skeleton className="h-3 w-48" />

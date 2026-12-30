@@ -41,14 +41,14 @@ export function AuthShell({ eyebrow, title, description, children, footer }: Aut
           <p className="relative text-xs text-white/60">Plan ahead. Stay in charge.</p>
         </section>
 
-        <section className="flex items-center justify-center p-5 sm:p-10 lg:p-14">
+        <section className="flex items-center justify-center p-4 sm:p-10 lg:p-14">
           <div className="w-full max-w-md">
-            <Link href="/" className="mb-10 inline-flex items-center gap-2 text-sm font-semibold text-evergreen dark:text-[#C7DE78] lg:hidden">
+            <Link href="/" className="mb-7 inline-flex items-center gap-2 text-sm font-semibold text-evergreen sm:mb-10 dark:text-[#C7DE78] lg:hidden">
               <Image src="/flowlary-mark.png" alt="" width={32} height={32} />
               Flowlary
             </Link>
             <p className="text-sm font-semibold text-evergreen dark:text-[#C7DE78]">{eyebrow}</p>
-            <h1 className="mt-3 font-display text-4xl leading-tight tracking-[-0.03em] text-ink dark:text-[#F1F5EF] sm:text-5xl">{title}</h1>
+            <h1 className="mt-3 font-display text-3xl leading-tight tracking-[-0.03em] text-ink dark:text-[#F1F5EF] sm:text-5xl">{title}</h1>
             <p className="mt-3 text-sm leading-6 text-ink/65 dark:text-[#B2C0B6]">{description}</p>
             <div className="mt-8">{children}</div>
             <div className="mt-6 text-sm text-ink/65 dark:text-[#B2C0B6]">{footer}</div>

@@ -116,8 +116,8 @@ export function BudgetStatus({ month }: BudgetStatusProps) {
                 key={item._id}
                 className="rounded-2xl border border-slate-200 bg-slate-50/80 p-4 dark:border-slate-800 dark:bg-slate-950/60"
               >
-                <div className="mb-2 flex items-center justify-between">
-                  <div className="flex items-center gap-3">
+                <div className="mb-2 flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
+                  <div className="flex min-w-0 flex-wrap items-center gap-2 sm:gap-3">
                     <span className="text-sm font-medium text-slate-700 dark:text-slate-300">
                       {item.category}
                     </span>
@@ -127,7 +127,7 @@ export function BudgetStatus({ month }: BudgetStatusProps) {
                       {badge.label}
                     </span>
                   </div>
-                  <span className="text-sm font-semibold tabular-nums text-slate-900 dark:text-slate-50">
+                  <span className="text-xs font-semibold tabular-nums text-slate-900 sm:text-sm dark:text-slate-50">
                     {formatCurrency(item.spent)} / {formatCurrency(item.monthlyLimit)}
                   </span>
                 </div>
@@ -141,7 +141,7 @@ export function BudgetStatus({ month }: BudgetStatusProps) {
                   />
                 </div>
 
-                <div className="mt-1.5 flex justify-between text-xs tabular-nums text-slate-500">
+                <div className="mt-1.5 flex flex-wrap justify-between gap-x-3 gap-y-1 text-xs tabular-nums text-slate-500">
                   <span>
                     {item.percentage.toFixed(1)}% used
                   </span>

@@ -152,7 +152,7 @@ function DashboardPage() {
   if (loading && !summary) {
     return (
       <section className="space-y-8">
-        <div className="rounded-[2rem] border border-slate-200 bg-white p-6 shadow-sm dark:border-slate-800 dark:bg-slate-900/50">
+        <div className="rounded-[2rem] border border-slate-200 bg-white p-4 shadow-sm sm:p-6 dark:border-slate-800 dark:bg-slate-900/50">
           <Skeleton className="h-8 w-48" />
           <div className="mt-4 grid gap-4 md:grid-cols-2 xl:grid-cols-4">
             {[1, 2, 3, 4].map((item) => (

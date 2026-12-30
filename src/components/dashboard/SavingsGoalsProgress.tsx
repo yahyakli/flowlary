@@ -48,7 +48,7 @@ export function SavingsGoalsProgress({ goals }: SavingsGoalsProgressProps) {
   };
 
   return (
-    <div className="rounded-[1.5rem] border border-slate-300 bg-white p-6 shadow-sm transition-all hover:shadow-md dark:border-slate-700 dark:bg-slate-900/50">
+    <div className="rounded-[1.5rem] border border-slate-300 bg-white p-4 shadow-sm transition-all sm:p-6 hover:shadow-md dark:border-slate-700 dark:bg-slate-900/50">
       <div className="mb-6 flex items-center justify-between">
         <div>
           <h3 className="text-lg font-semibold text-slate-900 dark:text-slate-50">Savings Goals</h3>
@@ -88,8 +88,8 @@ export function SavingsGoalsProgress({ goals }: SavingsGoalsProgressProps) {
                   >
                     <Icon className="size-5" />
                   </div>
-                  <div>
-                    <p className="font-semibold text-slate-900 dark:text-slate-50">
+                  <div className="min-w-0">
+                    <p className="break-words font-semibold text-slate-900 dark:text-slate-50">
                       {goal.title}
                     </p>
                     <p className="text-xs tabular-nums text-slate-600 dark:text-slate-400">
@@ -103,11 +103,11 @@ export function SavingsGoalsProgress({ goals }: SavingsGoalsProgressProps) {
                   </p>
                   
                   {/* Action buttons */}
-                  <div className="mt-1 flex items-center gap-1 opacity-0 transition-opacity group-hover:opacity-100">
+                  <div className="mt-1 flex items-center gap-1 opacity-100 transition-opacity sm:opacity-0 sm:group-hover:opacity-100">
                     <AddGoalDialog 
                       goal={goal} 
                       trigger={
-                        <button className="p-1.5 text-slate-400 hover:text-violet-500 transition-colors">
+                        <button aria-label={`Edit ${goal.title}`} className="flex size-9 items-center justify-center rounded-lg text-slate-400 hover:bg-violet-50 hover:text-violet-500 transition-colors dark:hover:bg-violet-950/30">
                           <Pencil className="size-3.5" />
                         </button>
                       } 
@@ -122,7 +122,8 @@ export function SavingsGoalsProgress({ goals }: SavingsGoalsProgressProps) {
                           },
                         });
                       }}
-                      className="p-1.5 text-slate-400 hover:text-rose-500 transition-colors"
+                      aria-label={`Delete ${goal.title}`}
+                      className="flex size-9 items-center justify-center rounded-lg text-slate-400 hover:bg-rose-50 hover:text-rose-500 transition-colors dark:hover:bg-rose-950/30"
                     >
                       <Trash2 className="size-3.5" />
                     </button>
@@ -142,7 +143,7 @@ export function SavingsGoalsProgress({ goals }: SavingsGoalsProgressProps) {
               </div>
 
               {/* Metadata */}
-              <div className="flex items-center gap-4 text-xs text-slate-600 dark:text-slate-400">
+              <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-xs text-slate-600 dark:text-slate-400">
                 <div className="flex items-center gap-1.5">
                   <Calendar className="size-3.5" />
                   <span>
@@ -157,7 +158,7 @@ export function SavingsGoalsProgress({ goals }: SavingsGoalsProgressProps) {
                   <TrendingUp className="size-3.5" />
                   <span className="tabular-nums">{formatCurrency(goal.monthlyContribution)}/mo</span>
                 </div>
-                <div className="ml-auto font-medium tabular-nums">
+                <div className="ml-auto max-w-full break-words text-right font-medium tabular-nums">
                   {remaining > 0 ? `${formatCurrency(remaining)} remaining` : "Completed"}
                 </div>
               </div>

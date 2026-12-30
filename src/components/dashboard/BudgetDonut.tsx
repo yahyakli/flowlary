@@ -18,7 +18,7 @@ export function BudgetDonut({ data }: BudgetDonutProps) {
   const total = data.reduce((sum, item) => sum + item.amount, 0);
 
   return (
-    <div className="flex flex-col items-center rounded-[1.5rem] border border-slate-300 bg-white p-6 shadow-sm transition-all hover:shadow-md dark:border-slate-700 dark:bg-slate-900/50">
+    <div className="flex flex-col items-center rounded-[1.5rem] border border-slate-300 bg-white p-4 shadow-sm transition-all sm:p-6 hover:shadow-md dark:border-slate-700 dark:bg-slate-900/50">
       <div className="mb-6 w-full text-center lg:text-left">
         <h3 className="text-lg font-bold text-slate-900 dark:text-slate-50">Category Breakdown</h3>
         <p className="mt-1 text-xs text-slate-600 dark:text-slate-400">

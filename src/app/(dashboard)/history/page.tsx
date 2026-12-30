@@ -262,10 +262,10 @@ export default function HistoryPage() {
       <div>
         <div className="mb-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <h3 className="text-xl font-bold text-slate-900 dark:text-slate-50">Spending over time</h3>
-          <div className="flex items-center gap-2 rounded-xl border border-slate-200 bg-white p-1 dark:border-slate-800 dark:bg-slate-950 w-max">
+          <div className="flex w-full items-center justify-between gap-1 rounded-xl border border-slate-200 bg-white p-1 sm:w-max sm:gap-2 dark:border-slate-800 dark:bg-slate-950">
             <button
               onClick={() => setTimeRange(6)}
-              className={`rounded-lg px-3 py-1.5 text-xs font-bold transition-colors ${
+              className={`rounded-lg px-2.5 py-2 text-xs font-bold transition-colors sm:px-3 ${
                 timeRange === 6
                   ? "bg-slate-100 text-slate-900 dark:bg-slate-800 dark:text-slate-50"
                   : "text-slate-500 hover:text-slate-900 dark:hover:text-slate-50"
@@ -275,7 +275,7 @@ export default function HistoryPage() {
             </button>
             <button
               onClick={() => setTimeRange(12)}
-              className={`rounded-lg px-3 py-1.5 text-xs font-bold transition-colors ${
+              className={`rounded-lg px-2.5 py-2 text-xs font-bold transition-colors sm:px-3 ${
                 timeRange === 12
                   ? "bg-slate-100 text-slate-900 dark:bg-slate-800 dark:text-slate-50"
                   : "text-slate-500 hover:text-slate-900 dark:hover:text-slate-50"
@@ -285,7 +285,7 @@ export default function HistoryPage() {
             </button>
             <button
               onClick={() => setTimeRange(0)}
-              className={`rounded-lg px-3 py-1.5 text-xs font-bold transition-colors ${
+              className={`rounded-lg px-2.5 py-2 text-xs font-bold transition-colors sm:px-3 ${
                 timeRange === 0
                   ? "bg-slate-100 text-slate-900 dark:bg-slate-800 dark:text-slate-50"
                   : "text-slate-500 hover:text-slate-900 dark:hover:text-slate-50"
@@ -359,7 +359,7 @@ export default function HistoryPage() {
 
         <div className="space-y-6">
           <h3 className="text-xl font-bold text-slate-900 dark:text-slate-50">Global Stats</h3>
-          <div className="rounded-[1.5rem] border border-slate-300 bg-white p-6 shadow-sm dark:border-white/10 dark:bg-slate-900/50">
+          <div className="rounded-[1.5rem] border border-slate-300 bg-white p-4 shadow-sm sm:p-6 dark:border-white/10 dark:bg-slate-900/50">
             <div className="space-y-6">
               <div>
                 <p className="text-sm text-slate-500">Highest spending month</p>

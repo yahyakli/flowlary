@@ -169,11 +169,11 @@ export default function DebtsPage() {
                 return (
                   <div
                     key={id}
-                    className="group rounded-[1.5rem] border border-slate-200 bg-white p-6 shadow-sm transition-all hover:shadow-md dark:border-slate-800 dark:bg-slate-900/40"
+                    className="group rounded-[1.5rem] border border-slate-200 bg-white p-4 shadow-sm transition-all sm:p-6 hover:shadow-md dark:border-slate-800 dark:bg-slate-900/40"
                   >
                     <div className="mb-6 flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
-                      <div>
-                        <h4 className="text-lg font-bold text-slate-900 dark:text-slate-50">{debt.title}</h4>
+                      <div className="min-w-0">
+                        <h4 className="break-words text-lg font-bold text-slate-900 dark:text-slate-50">{debt.title}</h4>
                         <div className="mt-1 flex flex-wrap items-center gap-3 text-sm text-slate-600 dark:text-slate-400">
                           <span className="inline-flex items-center gap-1.5">
                             <Landmark className="size-3.5" />
@@ -221,7 +221,7 @@ export default function DebtsPage() {
                     <div className="flex flex-col gap-3 rounded-xl bg-slate-50 p-3 dark:bg-slate-950/50 sm:flex-row sm:items-center sm:justify-between">
                       <div className="flex items-center gap-2">
                         <Calendar className="size-4 text-slate-400" />
-                        <span className="text-sm font-medium text-slate-700 dark:text-slate-300">
+                        <span className="min-w-0 text-xs font-medium text-slate-700 sm:text-sm dark:text-slate-300">
                           {formatCurrencyMock(debt.monthlyPayment)}/mo
                           {monthsLeft !== Infinity && (
                             <span className="ml-1.5 text-slate-500">
@@ -268,11 +268,11 @@ export default function DebtsPage() {
                           <HandCoins className="size-4" />
                           {pendingId === id ? "Saving..." : "Pay"}
                         </button>
-                        <div className="flex items-center gap-1 opacity-0 transition-opacity group-hover:opacity-100 sm:opacity-100">
+                        <div className="flex items-center gap-1 opacity-100 transition-opacity sm:opacity-0 sm:group-hover:opacity-100">
                           <AddDebtDialog
                             debt={debt}
                             trigger={
-                              <button className="p-1.5 text-slate-400 hover:text-rose-500 transition-colors">
+                              <button aria-label={`Edit ${debt.title}`} className="flex size-9 items-center justify-center rounded-lg text-slate-400 hover:bg-rose-50 hover:text-rose-500 transition-colors dark:hover:bg-rose-950/30">
                                 <Pencil className="size-4" />
                               </button>
                             }
@@ -287,7 +287,8 @@ export default function DebtsPage() {
                                 },
                               });
                             }}
-                            className="p-1.5 text-slate-400 hover:text-rose-500 transition-colors"
+                            aria-label={`Delete ${debt.title}`}
+                            className="flex size-9 items-center justify-center rounded-lg text-slate-400 hover:bg-rose-50 hover:text-rose-500 transition-colors dark:hover:bg-rose-950/30"
                           >
                             <Trash2 className="size-4" />
                           </button>

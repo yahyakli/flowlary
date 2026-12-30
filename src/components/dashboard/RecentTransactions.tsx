@@ -135,7 +135,7 @@ export function RecentTransactions({
         return (
           <div
             key={id}
-            className="group flex items-center gap-4 rounded-2xl border border-slate-200 p-3 transition-all hover:border-slate-300 hover:bg-slate-50 dark:border-slate-700 dark:hover:border-slate-600 dark:hover:bg-slate-950/50"
+            className="group flex min-w-0 items-center gap-2 rounded-2xl border border-slate-200 p-2.5 transition-all hover:border-slate-300 hover:bg-slate-50 sm:gap-4 sm:p-3 dark:border-slate-700 dark:hover:border-slate-600 dark:hover:bg-slate-950/50"
           >
             <div
               className={`flex size-10 shrink-0 items-center justify-center rounded-xl ${
@@ -160,8 +160,8 @@ export function RecentTransactions({
               )}
             </div>
 
-            <div className="flex items-center gap-4">
-              <div className="flex items-center gap-2">
+            <div className="flex shrink-0 flex-col items-end gap-1 sm:flex-row sm:items-center sm:gap-4">
+              <div className="flex items-center gap-1 sm:gap-2">
                 {!hideGainIndicators && isIncome && (
                   <ArrowUpRight className="size-4 text-emerald-500" />
                 )}
@@ -169,7 +169,7 @@ export function RecentTransactions({
                   <ArrowDownRight className="size-4 text-slate-500 dark:text-slate-400" />
                 )}
                 <span
-                  className={`font-semibold ${
+                  className={`whitespace-nowrap text-xs font-semibold sm:text-sm ${
                     !hideGainIndicators && isIncome
                       ? "text-emerald-500"
                       : "text-slate-900 dark:text-slate-50"
@@ -181,11 +181,11 @@ export function RecentTransactions({
               </div>
               
               {showDelete && id && (
-                <div className="flex items-center gap-1">
+                <div className="flex items-center gap-0.5">
                   <AddExpenseDialog 
                     expense={transaction as any} 
                     trigger={
-                      <button className="p-2 text-slate-400 hover:text-emerald-500 transition-colors">
+                      <button aria-label={`Edit ${transaction.title}`} className="flex size-9 items-center justify-center rounded-lg text-slate-400 hover:bg-slate-100 hover:text-emerald-500 transition-colors dark:hover:bg-slate-800">
                         <Pencil className="size-4" />
                       </button>
                     }
@@ -202,7 +202,8 @@ export function RecentTransactions({
                         });
                       });
                     }}
-                    className="p-2 text-slate-400 hover:text-rose-500 transition-colors"
+                    aria-label={`Delete ${transaction.title}`}
+                    className="flex size-9 items-center justify-center rounded-lg text-slate-400 hover:bg-rose-50 hover:text-rose-500 transition-colors dark:hover:bg-rose-950/30"
                   >
                     <Trash2 className="size-4" />
                   </button>
@@ -218,8 +219,8 @@ export function RecentTransactions({
   if (noContainer) return transactionsList;
 
   return (
-    <div className="rounded-[1.5rem] border border-slate-300 bg-white p-6 shadow-sm transition-all hover:shadow-md dark:border-slate-700 dark:bg-slate-900/50">
-      <div className="mb-6 flex items-center justify-between">
+    <div className="rounded-[1.5rem] border border-slate-300 bg-white p-4 shadow-sm transition-all sm:p-6 hover:shadow-md dark:border-slate-700 dark:bg-slate-900/50">
+      <div className="mb-5 flex items-center justify-between sm:mb-6">
         <div>
           <h3 className="text-lg font-semibold text-slate-900 dark:text-slate-50">Recent Transactions</h3>
           <p className="mt-1 text-sm text-slate-600 dark:text-slate-400">
