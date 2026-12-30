@@ -4,6 +4,7 @@ import { buildInsightsPrompt } from '@/lib/ai/prompts'
 import connectDB from '@/lib/db/mongoose'
 import { MonthlySnapshot } from '@/lib/db/models/MonthlySnapshot'
 import { AiInsightsCache } from '@/lib/db/models/AiInsightsCache'
+import { generateText } from 'ai'
 import { z } from 'zod'
 
 const insightResponseSchema = z.object({
@@ -21,22 +22,14 @@ async function parseInsightsResponse(rawText: string) {
 async function generateInsightForSnapshots(monthlySnapshots: Array<{ month: string; totalIncome: number; totalExpenses: number; netBalance: number }>) {
   const model = await getGroqModel()
   const prompt = buildInsightsPrompt(monthlySnapshots)
-  const result = await model.doGenerate({
-    prompt: [{
-      role: 'user',
-      content: [{ type: 'text', text: prompt }],
-    }],
+  const result = await generateText({
+    model,
+    prompt,
     temperature: 0.1,
     maxOutputTokens: 400,
   })
-  const rawText = typeof result.text === 'string'
-    ? result.text
-    : result.content
-      ?.filter((part: { type: string }) => part.type === 'text')
-      .map((part: { text: string }) => part.text)
-      .join('') ?? '{}'
 
-  return await parseInsightsResponse(rawText)
+  return parseInsightsResponse(result.text)
 }
 
 export function GET(): Promise<Response>
@@ -99,6 +92,7 @@ export async function GET(request?: Request): Promise<Response> {
       return Response.json({ error: 'AI returned malformed insights data.' }, { status: 502 })
     }
 
+    console.error('AI insights request failed:', error)
     return Response.json({ error: (error as Error).message }, { status: 500 })
   }
 }
