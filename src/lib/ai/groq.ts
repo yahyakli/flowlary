@@ -46,7 +46,7 @@ export async function getGroqClient() {
  * and call the returned function. Provide a helper so callers can lazily
  * obtain the model and get a clear error if AI isn't configured.
  */
-export async function getGroqModel(modelName = 'llama-3.3-70b-versatile') {
+export async function getGroqModel(modelName = process.env.GROQ_MODEL || 'openai/gpt-oss-120b') {
   if (groqModelCache) return groqModelCache
   const client = await initializeClient()
   try {
