@@ -21,25 +21,22 @@ async function parseInsightsResponse(rawText: string) {
 async function generateInsightForSnapshots(monthlySnapshots: Array<{ month: string; totalIncome: number; totalExpenses: number; netBalance: number }>) {
   const model = await getGroqModel()
   const prompt = buildInsightsPrompt(monthlySnapshots)
-  const firstResult = await model.doGenerate({
-    inputFormat: 'prompt',
-    prompt,
+  const result = await model.doGenerate({
+    prompt: [{
+      role: 'user',
+      content: [{ type: 'text', text: prompt }],
+    }],
     temperature: 0.1,
-    maxTokens: 400,
+    maxOutputTokens: 400,
   })
+  const rawText = typeof result.text === 'string'
+    ? result.text
+    : result.content
+      ?.filter((part: { type: string }) => part.type === 'text')
+      .map((part: { text: string }) => part.text)
+      .join('') ?? '{}'
 
-  try {
-    return await parseInsightsResponse(firstResult.text ?? '{}')
-  } catch {
-    const retryResult = await model.doGenerate({
-      inputFormat: 'prompt',
-      prompt,
-      temperature: 0.1,
-      maxTokens: 400,
-    })
-
-    return await parseInsightsResponse(retryResult.text ?? '{}')
-  }
+  return await parseInsightsResponse(rawText)
 }
 
 export function GET(): Promise<Response>
