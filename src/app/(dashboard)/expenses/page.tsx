@@ -143,6 +143,13 @@ export default function ExpensesPage() {
     }));
   }, [currentMonthExpenses]);
 
+  const largestCategory = useMemo(() =>
+    categoryBreakdown.reduce<(typeof categoryBreakdown)[number] | null>(
+      (largest, category) => !largest || category.amount > largest.amount ? category : largest,
+      null,
+    ),
+  [categoryBreakdown]);
+
   if (isLoading && expenses.length === 0) {
     return (
       <section className="space-y-6 sm:space-y-8">
@@ -281,12 +288,16 @@ export default function ExpensesPage() {
           <BudgetDonut data={categoryBreakdown} />
 
           <div className="rounded-[1.5rem] border border-slate-300 bg-white p-4 shadow-sm sm:p-6 dark:border-slate-700 dark:bg-slate-900/50">
-            <h4 className="font-bold text-slate-900 dark:text-slate-50">Smart Tip</h4>
-            <p className="mt-2 text-sm text-slate-600 dark:text-slate-400">
-              {expenses.length > 0 
-                ? "Keep tracking your expenses to get personalized AI insights on your spending habits."
-                : "Add your first expense to see how Flowlary's AI can help you save more!"}
-            </p>
+            <h4 className="font-bold text-slate-900 dark:text-slate-50">This month&apos;s spending</h4>
+            {largestCategory ? (
+              <p className="mt-2 text-sm leading-6 text-slate-600 dark:text-slate-400">
+                <span className="font-semibold text-slate-900 dark:text-slate-100">{largestCategory.category}</span> is your largest recorded category at {formatCurrency(largestCategory.amount)}{totalExpenses > 0 ? ` (${Math.round((largestCategory.amount / totalExpenses) * 100)}% of this month’s expenses).` : "."}
+              </p>
+            ) : (
+              <p className="mt-2 text-sm leading-6 text-slate-600 dark:text-slate-400">
+                No expenses are recorded for {now.toLocaleString("default", { month: "long" })} yet. Add an expense to see a breakdown of this month&apos;s spending.
+              </p>
+            )}
           </div>
         </div>
       </div>

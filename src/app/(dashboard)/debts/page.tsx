@@ -51,6 +51,15 @@ export default function DebtsPage() {
     return { totalDebt, totalMonthly, avgInterest, activeDebts };
   }, [debts]);
 
+  const highestAprDebt = useMemo(() =>
+    debts
+      .filter((debt) => !debt.isCompleted)
+      .reduce<(typeof debts)[number] | null>(
+        (highest, debt) => !highest || debt.interestRate > highest.interestRate ? debt : highest,
+        null,
+      ),
+  [debts]);
+
   if (isLoading && debts.length === 0) {
     return (
       <section className="space-y-6 sm:space-y-8">
@@ -331,12 +340,16 @@ export default function DebtsPage() {
           </div>
 
           <div className="rounded-[1.5rem] border border-slate-300 bg-white p-4 shadow-sm sm:p-6 dark:border-slate-700 dark:bg-slate-900/50">
-            <h4 className="font-bold text-slate-900 dark:text-slate-50">Smart Tip</h4>
-            <p className="mt-2 text-sm text-slate-600 dark:text-slate-400">
-              {debts.length > 0
-                ? "Focus on debts with the highest interest rate first (Avalanche Method) to minimize total interest paid."
-                : "No active debts — you're in great shape! Keep building your savings."}
-            </p>
+            <h4 className="font-bold text-slate-900 dark:text-slate-50">Your highest APR debt</h4>
+            {highestAprDebt ? (
+              <p className="mt-2 text-sm leading-6 text-slate-600 dark:text-slate-400">
+                <span className="font-semibold text-slate-900 dark:text-slate-100">{highestAprDebt.title}</span> has the highest listed interest rate at {highestAprDebt.interestRate}% APR, with {formatCurrencyMock(highestAprDebt.currentBalance)} remaining and a listed monthly payment of {formatCurrencyMock(highestAprDebt.monthlyPayment)}.
+              </p>
+            ) : (
+              <p className="mt-2 text-sm leading-6 text-slate-600 dark:text-slate-400">
+                No active debts are recorded. If you add one, its balance, APR, and payment will appear here.
+              </p>
+            )}
           </div>
         </div>
       </div>
