@@ -4,6 +4,7 @@ import { FormEvent, useEffect, useRef, useState } from "react";
 import { Bot, Send, Sparkles, UserRound } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
+import { AIMessageContent } from "@/components/dashboard/AIMessageContent";
 
 type ChatRole = "user" | "assistant";
 interface ChatMessage {
@@ -85,7 +86,7 @@ export function AIChatPanel() {
   }
 
   return (
-    <section className="flex min-h-[440px] min-w-0 flex-col overflow-hidden rounded-[1.5rem] border border-line bg-white shadow-sm dark:border-[#304239] dark:bg-slate-900/50">
+    <section className="flex h-[min(680px,calc(100dvh-2rem))] min-h-[440px] min-w-0 flex-col overflow-hidden rounded-[1.5rem] border border-line bg-white shadow-sm dark:border-[#304239] dark:bg-slate-900/50">
       <div className="flex items-start gap-3 border-b border-line p-4 sm:p-5 dark:border-[#304239]">
         <div className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-evergreen/10 text-evergreen dark:bg-[#A8C96D]/10 dark:text-[#C7DE78]">
           <Sparkles aria-hidden="true" className="size-5" />
@@ -96,7 +97,7 @@ export function AIChatPanel() {
         </div>
       </div>
 
-      <div className="min-h-0 flex-1 space-y-3 overflow-y-auto p-4" role="log" aria-live="polite" aria-label="Conversation with Flowlary AI">
+      <div className="min-h-0 flex-1 space-y-3 overflow-x-hidden overflow-y-auto overscroll-contain p-4" role="log" aria-live="polite" aria-label="Conversation with Flowlary AI">
         {messages.length === 0 ? (
           <div className="flex min-h-40 flex-col items-center justify-center rounded-2xl border border-dashed border-line bg-paper/60 px-5 text-center dark:border-[#304239] dark:bg-[#202D27]/60">
             <Bot aria-hidden="true" className="size-7 text-evergreen dark:text-[#A8C96D]" />
@@ -110,9 +111,11 @@ export function AIChatPanel() {
                 <Bot aria-hidden="true" className="size-4" />
               </span>
             ) : null}
-            <p className={`max-w-[88%] whitespace-pre-wrap break-words rounded-2xl px-3.5 py-2.5 text-sm leading-6 ${message.role === "user" ? "bg-evergreen text-white dark:bg-[#A8C96D] dark:text-[#142018]" : "border border-line bg-paper text-ink dark:border-[#304239] dark:bg-[#202D27] dark:text-[#E8EFE8]"}`}>
-              {message.content || (isSending ? "Thinking…" : "")}
-            </p>
+            <div className={`max-w-[88%] min-w-0 rounded-2xl px-3.5 py-2.5 text-sm leading-6 ${message.role === "user" ? "whitespace-pre-wrap break-words bg-evergreen text-white dark:bg-[#A8C96D] dark:text-[#142018]" : "border border-line bg-paper text-ink dark:border-[#304239] dark:bg-[#202D27] dark:text-[#E8EFE8]"}`}>
+              {message.content ? (
+                message.role === "assistant" ? <AIMessageContent content={message.content} /> : message.content
+              ) : isSending ? "Thinking…" : ""}
+            </div>
             {message.role === "user" ? (
               <span className="mt-1 flex size-7 shrink-0 items-center justify-center rounded-lg bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-300">
                 <UserRound aria-hidden="true" className="size-4" />

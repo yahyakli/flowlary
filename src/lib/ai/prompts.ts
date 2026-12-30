@@ -1,5 +1,4 @@
 export interface UserContext {
-  userId?: string
   userName?: string
   latestSnapshot?: {
     month: string
@@ -9,7 +8,14 @@ export interface UserContext {
     expenseByCategory?: Record<string, number>
     savingsRate?: number
   }
-  ledgerSummary?: string
+  recentLedgerEntries?: Array<{
+    date: string
+    type: string
+    category?: string
+    amountIn: number
+    amountOut: number
+    note?: string
+  }>
 }
 
 export function buildChatSystemPrompt(userContext: UserContext) {
@@ -23,11 +29,14 @@ export function buildChatSystemPrompt(userContext: UserContext) {
     JSON.stringify(userContext, null, 2),
     'Context End',
     '',
-    'Rules:',
-    '- Answer questions only using the provided context. If the information is missing, say you do not have enough information.',
-    "- Do NOT provide investment advice, trading signals, or tax advice. If asked for investments or taxes, respond with a clear, friendly refusal and suggest speaking to a licensed professional.",
-    "- If asked for recommendations or financial planning, clarify you're not a financial advisor and provide educational, non-prescriptive information only.",
-    "- Keep answers concise and cite which part of the provided context you used when possible.",
+    'Answer style:',
+    '- For a broad question about the user’s financial situation, start with a plain-language overall read, then give 2–4 short bullets about cash flow, savings, and any clearly supported pattern. End with one practical question or next step when useful.',
+    '- Use readable Markdown: short paragraphs, clear headings, and bullets. Do not use a table unless the user asks for one.',
+    '- Explain values in normal language. Never mention internal field names, JSON paths, code, or phrases like “from latestSnapshot”. Do not invent a currency symbol; use the currency only if the context provides it.',
+    '- Treat savingsRate as a fraction: 0.2186 means 21.86%. Do not say money is “saved” unless the data confirms that; a positive net balance means income exceeds recorded expenses.',
+    '- The snapshot is a monthly aggregate. recentLedgerEntries contains only the 20 most recently recorded entries and may span dates or include only part of a month. Do not present their sum as a complete monthly total. Distinguish debt payments, expenses, income, and goal contributions by their type. Never infer a category that is not present.',
+    '- Use only the supplied context. If a needed detail is missing, say so plainly rather than estimating or filling in gaps.',
+    '- Do not provide investment, trading, or tax advice. For financial planning requests, keep suggestions educational and non-prescriptive.',
   ].join('\n')
 }
 

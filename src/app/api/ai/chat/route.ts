@@ -65,17 +65,7 @@ export async function POST(request: Request) {
       .limit(20)
       .lean()
 
-    const ledgerSummary = recentEntries
-      .map((entry) => {
-        const amount = entry.amountIn > 0 ? entry.amountIn : entry.amountOut
-        const direction = entry.amountIn > 0 ? 'in' : 'out'
-        const note = entry.note ? ` (${entry.note})` : ''
-        return `${entry.type}: ${direction} ${amount}${note}`
-      })
-      .join('; ')
-
     const userContext = {
-      userId: session.user.id,
       userName: session.user.name ?? undefined,
       latestSnapshot: latestSnapshot
         ? {
@@ -87,7 +77,14 @@ export async function POST(request: Request) {
             savingsRate: latestSnapshot.savingsRate ?? 0,
           }
         : undefined,
-      ledgerSummary: ledgerSummary || 'No recent ledger entries found.',
+      recentLedgerEntries: recentEntries.map((entry) => ({
+        date: new Date(entry.date).toISOString().slice(0, 10),
+        type: entry.type,
+        category: entry.category ?? undefined,
+        amountIn: entry.amountIn ?? 0,
+        amountOut: entry.amountOut ?? 0,
+        note: entry.note ?? undefined,
+      })),
     }
 
     const model = await getGroqModel()
