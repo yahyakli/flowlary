@@ -284,9 +284,9 @@ function DashboardPage() {
               value: monthlyPlan.expectedIncome - monthlyPlan.debtPayments - monthlyPlan.goalContributions,
             },
           ].map((item) => (
-            <div key={item.label} className="rounded-2xl border border-cyan-100 bg-white/80 p-4 dark:border-cyan-900/50 dark:bg-slate-950/40">
-              <p className="text-xs font-medium text-slate-500">{item.label}</p>
-              <p className="mt-2 text-xl font-semibold text-slate-900 dark:text-slate-50">{formatCurrency(item.value)}</p>
+            <div key={item.label} className="rounded-2xl border border-line bg-white/80 p-4 dark:border-[#304239] dark:bg-[#202D27]">
+              <p className="min-h-10 text-xs font-medium leading-5 text-slate-500">{item.label}</p>
+              <p className="finance-value mt-2 text-slate-900 dark:text-slate-50">{formatCurrency(item.value)}</p>
             </div>
           ))}
         </div>

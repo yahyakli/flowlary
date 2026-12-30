@@ -45,10 +45,10 @@ export function BudgetOverview({ summary }: BudgetOverviewProps) {
       {/* Budget bar */}
       <div className="mb-6">
         <div className="mb-2 flex justify-between text-sm">
-          <span className="font-medium text-slate-700 dark:text-slate-300">
+          <span className="font-medium tabular-nums text-slate-700 dark:text-slate-300">
             {formatCurrency(totalExpenses)} spent
           </span>
-          <span className="font-semibold text-slate-900 dark:text-slate-50">
+          <span className="font-semibold tabular-nums text-slate-900 dark:text-slate-50">
             {formatCurrency(summary.salary)}
           </span>
         </div>
@@ -75,7 +75,7 @@ export function BudgetOverview({ summary }: BudgetOverviewProps) {
           <div className="flex items-center justify-between">
             <div>
               <p className="text-xs font-medium text-slate-700 dark:text-slate-400">Fixed Expenses</p>
-              <p className="mt-1 text-lg font-bold text-slate-900 dark:text-slate-50">
+              <p className="finance-value finance-value-compact mt-1 text-slate-900 dark:text-slate-50">
                 {formatCurrency(summary.fixedExpenses)}
               </p>
             </div>
@@ -91,7 +91,7 @@ export function BudgetOverview({ summary }: BudgetOverviewProps) {
           <div className="flex items-center justify-between">
             <div>
               <p className="text-xs font-medium text-slate-700 dark:text-slate-400">Variable Spending</p>
-              <p className="mt-1 text-lg font-bold text-slate-900 dark:text-slate-50">
+              <p className="finance-value finance-value-compact mt-1 text-slate-900 dark:text-slate-50">
                 {formatCurrency(summary.variableExpenses)}
               </p>
             </div>
@@ -107,7 +107,7 @@ export function BudgetOverview({ summary }: BudgetOverviewProps) {
           <div className="flex items-center justify-between">
             <div>
               <p className="text-xs font-medium text-slate-700 dark:text-slate-400">Savings</p>
-              <p className="mt-1 text-lg font-bold text-slate-900 dark:text-slate-50">
+              <p className="finance-value finance-value-compact mt-1 text-slate-900 dark:text-slate-50">
                 {formatCurrency(summary.savingsContributions)}
               </p>
             </div>
@@ -123,7 +123,7 @@ export function BudgetOverview({ summary }: BudgetOverviewProps) {
           <div className="flex items-center justify-between">
             <div>
               <p className="text-xs font-medium text-slate-700 dark:text-slate-400">Debt Payments</p>
-              <p className="mt-1 text-lg font-bold text-slate-900 dark:text-slate-50">
+              <p className="finance-value finance-value-compact mt-1 text-slate-900 dark:text-slate-50">
                 {formatCurrency(summary.debtPayments)}
               </p>
             </div>

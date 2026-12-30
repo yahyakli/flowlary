@@ -114,32 +114,32 @@ export default function DebtsPage() {
 
       {/* Stats Cards */}
       <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-        <div className="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm dark:border-white/10 dark:bg-slate-900/50">
+        <div className="rounded-2xl border border-line bg-white p-4 shadow-sm dark:border-[#304239] dark:bg-[#18231F]">
           <div className="mb-4 flex size-12 items-center justify-center rounded-2xl bg-rose-100 text-rose-600 dark:bg-rose-500/10 dark:text-rose-400">
             <CreditCard className="size-6" />
           </div>
           <p className="text-sm font-medium text-slate-600 dark:text-slate-400">Total Outstanding</p>
-          <h3 className="mt-1 text-3xl font-black text-slate-900 dark:text-slate-50">
+          <h3 className="finance-value mt-2 text-slate-900 dark:text-slate-50">
             {formatCurrencyMock(stats.totalDebt)}
           </h3>
         </div>
 
-        <div className="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm dark:border-white/10 dark:bg-slate-900/50">
+        <div className="rounded-2xl border border-line bg-white p-4 shadow-sm dark:border-[#304239] dark:bg-[#18231F]">
           <div className="mb-4 flex size-12 items-center justify-center rounded-2xl bg-orange-100 text-orange-600 dark:bg-orange-500/10 dark:text-orange-400">
             <TrendingDown className="size-6" />
           </div>
           <p className="text-sm font-medium text-slate-600 dark:text-slate-400">Monthly Commitment</p>
-          <h3 className="mt-1 text-3xl font-black text-slate-900 dark:text-slate-50">
+          <h3 className="finance-value mt-2 text-slate-900 dark:text-slate-50">
             {formatCurrencyMock(stats.totalMonthly)}
           </h3>
         </div>
 
-        <div className="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm dark:border-white/10 dark:bg-slate-900/50">
+        <div className="rounded-2xl border border-line bg-white p-4 shadow-sm dark:border-[#304239] dark:bg-[#18231F]">
           <div className="mb-4 flex size-12 items-center justify-center rounded-2xl bg-blue-100 text-blue-600 dark:bg-blue-500/10 dark:text-blue-400">
             <AlertCircle className="size-6" />
           </div>
           <p className="text-sm font-medium text-slate-600 dark:text-slate-400">Avg. Interest Rate</p>
-          <h3 className="mt-1 text-3xl font-black text-slate-900 dark:text-slate-50">
+          <h3 className="finance-value mt-2 text-slate-900 dark:text-slate-50">
             {stats.avgInterest.toFixed(2)}%
           </h3>
         </div>
@@ -192,7 +192,7 @@ export default function DebtsPage() {
                         </div>
                       </div>
                       <div className="text-left sm:text-right">
-                        <p className="text-lg font-black text-slate-900 dark:text-slate-50">
+                        <p className="finance-value finance-value-compact text-slate-900 dark:text-slate-50">
                           {formatCurrencyMock(debt.currentBalance)}
                         </p>
                         <p className="text-xs text-slate-600 dark:text-slate-400">
@@ -308,11 +308,11 @@ export default function DebtsPage() {
             <div className="mt-4 space-y-4">
               <div className="rounded-2xl bg-slate-50 p-4 dark:bg-slate-950/50">
                 <p className="text-sm font-semibold text-slate-900 dark:text-slate-50">Active Debts</p>
-                <p className="mt-1 text-2xl font-black text-rose-500">{stats.activeDebts}</p>
+                <p className="finance-value mt-1 text-rose-500">{stats.activeDebts}</p>
               </div>
               <div className="rounded-2xl bg-slate-50 p-4 dark:bg-slate-950/50">
                 <p className="text-sm font-semibold text-slate-900 dark:text-slate-50">Total Paid So Far</p>
-                <p className="mt-1 text-2xl font-black text-emerald-500">
+                <p className="finance-value mt-1 text-emerald-700 dark:text-emerald-400">
                   {formatCurrencyMock(
                     debts.reduce((acc, d) => acc + (d.totalAmount - d.remainingAmount), 0)
                   )}

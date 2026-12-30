@@ -85,7 +85,7 @@ export function SummaryCards({ summary }: SummaryCardsProps) {
         return (
           <div
             key={card.title}
-            className="group relative overflow-hidden rounded-[1.5rem] border border-slate-300 bg-white p-6 shadow-sm transition-all hover:border-slate-400 hover:shadow-lg dark:border-slate-700 dark:bg-slate-900/50 dark:hover:border-slate-600"
+            className="group relative overflow-hidden rounded-2xl border border-line bg-white p-4 shadow-sm transition-all hover:shadow-md dark:border-[#304239] dark:bg-[#18231F]"
           >
             {/* Top gradient bar */}
             <div className={`absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-transparent via-${card.color}-500/30 to-transparent opacity-0 transition-opacity group-hover:opacity-100`} />
@@ -100,7 +100,7 @@ export function SummaryCards({ summary }: SummaryCardsProps) {
               <p className="text-sm font-medium text-slate-600 dark:text-slate-400">
                 {card.title}
               </p>
-              <p className="mt-2 text-3xl font-black tracking-tight text-slate-900 dark:text-slate-50">
+              <p className="finance-value mt-2 text-slate-900 dark:text-slate-50">
                 {formatCurrency(card.value, summary.currency)}
               </p>
               <p className="mt-2 text-xs text-slate-600 dark:text-slate-400">

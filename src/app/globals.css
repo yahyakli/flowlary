@@ -153,3 +153,19 @@
 .dark [class*="from-slate-900"] h2,
 .dark [class*="from-slate-900"] h3 { color: #F1F5EF !important; }
 .dark [class*="from-slate-900"] p { color: #B2C0B6; }
+
+.finance-value {
+  display: block;
+  min-width: 0;
+  max-width: 100%;
+  white-space: nowrap;
+  font-size: clamp(1rem, 1.65vw, 1.5rem);
+  font-weight: 650;
+  line-height: 1.2;
+  letter-spacing: -0.035em;
+  font-variant-numeric: tabular-nums;
+}
+
+.finance-value-compact {
+  font-size: clamp(0.95rem, 1.25vw, 1.2rem);
+}

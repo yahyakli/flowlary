@@ -64,7 +64,7 @@ export function BudgetDonut({ data }: BudgetDonutProps) {
           
           <div className="absolute flex flex-col items-center justify-center text-center z-10">
             <span className="text-xs font-medium text-slate-500 dark:text-slate-400">Total</span>
-            <span className="text-lg font-black text-slate-900 dark:text-slate-50">{formatCurrency(total)}</span>
+            <span className="finance-value finance-value-compact text-slate-900 dark:text-slate-50">{formatCurrency(total)}</span>
           </div>
         </div>
 

@@ -176,7 +176,7 @@ export function RecentTransactions({
                   }`}
                 >
                   {!hideGainIndicators && isIncome ? "+" : ""}
-                  {formatCurrency(Math.abs(transaction.amount))}
+                  <span className="tabular-nums">{formatCurrency(Math.abs(transaction.amount))}</span>
                 </span>
               </div>
               

@@ -127,7 +127,7 @@ export function BudgetStatus({ month }: BudgetStatusProps) {
                       {badge.label}
                     </span>
                   </div>
-                  <span className="text-sm font-semibold text-slate-900 dark:text-slate-50">
+                  <span className="text-sm font-semibold tabular-nums text-slate-900 dark:text-slate-50">
                     {formatCurrency(item.spent)} / {formatCurrency(item.monthlyLimit)}
                   </span>
                 </div>
@@ -141,7 +141,7 @@ export function BudgetStatus({ month }: BudgetStatusProps) {
                   />
                 </div>
 
-                <div className="mt-1.5 flex justify-between text-xs text-slate-500">
+                <div className="mt-1.5 flex justify-between text-xs tabular-nums text-slate-500">
                   <span>
                     {item.percentage.toFixed(1)}% used
                   </span>

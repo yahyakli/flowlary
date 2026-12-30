@@ -137,42 +137,42 @@ export default function GoalsPage() {
 
       {/* Stats Cards */}
       <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-        <div className="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm dark:border-white/10 dark:bg-slate-900/50">
+        <div className="rounded-2xl border border-line bg-white p-4 shadow-sm dark:border-[#304239] dark:bg-[#18231F]">
           <div className="mb-4 flex size-10 items-center justify-center rounded-xl bg-violet-100 text-violet-600 dark:bg-violet-500/10 dark:text-violet-400">
             <Trophy className="size-5" />
           </div>
           <p className="text-xs font-medium text-slate-600 dark:text-slate-400">Total Saved</p>
-          <h3 className="mt-1 text-2xl font-black text-slate-900 dark:text-slate-50">
+          <h3 className="finance-value mt-2 text-slate-900 dark:text-slate-50">
             {formatCurrency(stats.totalSaved)}
           </h3>
         </div>
 
-        <div className="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm dark:border-white/10 dark:bg-slate-900/50">
+        <div className="rounded-2xl border border-line bg-white p-4 shadow-sm dark:border-[#304239] dark:bg-[#18231F]">
           <div className="mb-4 flex size-10 items-center justify-center rounded-xl bg-cyan-100 text-cyan-600 dark:bg-cyan-500/10 dark:text-cyan-400">
             <Target className="size-5" />
           </div>
           <p className="text-xs font-medium text-slate-600 dark:text-slate-400">Overall Progress</p>
-          <h3 className="mt-1 text-2xl font-black text-slate-900 dark:text-slate-50">
+          <h3 className="finance-value mt-2 text-slate-900 dark:text-slate-50">
             {stats.averageProgress.toFixed(1)}%
           </h3>
         </div>
 
-        <div className="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm dark:border-white/10 dark:bg-slate-900/50">
+        <div className="rounded-2xl border border-line bg-white p-4 shadow-sm dark:border-[#304239] dark:bg-[#18231F]">
           <div className="mb-4 flex size-10 items-center justify-center rounded-xl bg-emerald-100 text-emerald-600 dark:bg-emerald-500/10 dark:text-emerald-400">
             <TrendingUp className="size-5" />
           </div>
           <p className="text-xs font-medium text-slate-600 dark:text-slate-400">Planned Monthly Contribution</p>
-          <h3 className="mt-1 text-2xl font-black text-slate-900 dark:text-slate-50">
+          <h3 className="finance-value mt-2 text-slate-900 dark:text-slate-50">
             {formatCurrency(stats.monthlyTotal)}
           </h3>
         </div>
 
-        <div className="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm dark:border-white/10 dark:bg-slate-900/50">
+        <div className="rounded-2xl border border-line bg-white p-4 shadow-sm dark:border-[#304239] dark:bg-[#18231F]">
           <div className="mb-4 flex size-10 items-center justify-center rounded-xl bg-pink-100 text-pink-600 dark:bg-pink-500/10 dark:text-pink-400">
             <Calendar className="size-5" />
           </div>
           <p className="text-xs font-medium text-slate-600 dark:text-slate-400">Active Goals</p>
-          <h3 className="mt-1 text-2xl font-black text-slate-900 dark:text-slate-50">
+          <h3 className="finance-value mt-2 text-slate-900 dark:text-slate-50">
             {stats.activeGoals}
           </h3>
         </div>
@@ -203,7 +203,7 @@ export default function GoalsPage() {
                     <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between sm:gap-4">
                       <div>
                         <p className="text-base font-semibold text-slate-900 dark:text-slate-50">{goal.title}</p>
-                        <p className="mt-1 text-sm text-slate-500">{formatCurrency(goal.currentSaved)} of {formatCurrency(goal.targetAmount)}</p>
+                        <p className="mt-1 text-sm tabular-nums text-slate-500">{formatCurrency(goal.currentSaved)} of {formatCurrency(goal.targetAmount)}</p>
                       </div>
                       <div className="self-start rounded-full bg-white px-3 py-1 text-sm font-semibold text-slate-700 shadow-sm dark:bg-slate-900 dark:text-slate-300">
                         {progress.toFixed(0)}%
@@ -213,7 +213,7 @@ export default function GoalsPage() {
                       <div className="h-2.5 rounded-full bg-gradient-to-r from-violet-500 to-cyan-500" style={{ width: `${Math.min(100, progress)}%` }} />
                     </div>
                     <div className="mt-4 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-                      <div className="text-sm text-slate-500">{formatCurrency(remaining)} remaining</div>
+                      <div className="text-sm tabular-nums text-slate-500">{formatCurrency(remaining)} remaining</div>
                       <button
                         type="button"
                         disabled={pendingId === id}

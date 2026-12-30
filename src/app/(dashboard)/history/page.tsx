@@ -345,7 +345,7 @@ export default function HistoryPage() {
                   </div>
                   <div className="flex items-center justify-between sm:justify-end gap-6">
                     <div className="text-left sm:text-right">
-                      <p className="text-lg sm:text-sm font-bold text-slate-900 dark:text-slate-50">
+                      <p className="finance-value finance-value-compact text-slate-900 dark:text-slate-50">
                         {formatCurrency(cycle.total)}
                       </p>
                       <p className="text-xs text-slate-500">Total Spent</p>
@@ -364,16 +364,16 @@ export default function HistoryPage() {
               <div>
                 <p className="text-sm text-slate-500">Highest spending month</p>
                 <p className="text-lg font-bold text-slate-900 dark:text-slate-50">{globalStats.highestMonth.name}</p>
-                <p className="text-sm text-rose-500">{formatCurrency(globalStats.highestMonth.amount)}</p>
+                <p className="finance-value finance-value-compact mt-1 text-rose-600 dark:text-rose-400">{formatCurrency(globalStats.highestMonth.amount)}</p>
               </div>
               <div>
                 <p className="text-sm text-slate-500">Lowest spending month</p>
                 <p className="text-lg font-bold text-slate-900 dark:text-slate-50">{globalStats.lowestMonth.name}</p>
-                <p className="text-sm text-emerald-500">{formatCurrency(globalStats.lowestMonth.amount)}</p>
+                <p className="finance-value finance-value-compact mt-1 text-emerald-700 dark:text-emerald-400">{formatCurrency(globalStats.lowestMonth.amount)}</p>
               </div>
               <div className="pt-4 border-t border-slate-100 dark:border-slate-800">
                 <p className="text-sm font-bold text-slate-900 dark:text-slate-50">Lifetime Savings</p>
-                <p className="text-2xl font-black text-blue-500">{formatCurrency(globalStats.lifetimeSavings)}</p>
+                <p className="finance-value mt-2 text-evergreen dark:text-[#C7DE78]">{formatCurrency(globalStats.lifetimeSavings)}</p>
               </div>
             </div>
           </div>

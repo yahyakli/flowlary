@@ -92,13 +92,13 @@ export function SavingsGoalsProgress({ goals }: SavingsGoalsProgressProps) {
                     <p className="font-semibold text-slate-900 dark:text-slate-50">
                       {goal.title}
                     </p>
-                    <p className="text-xs text-slate-600 dark:text-slate-400">
+                    <p className="text-xs tabular-nums text-slate-600 dark:text-slate-400">
                       {formatCurrency(goal.savedAmount)} of {formatCurrency(goal.targetAmount)}
                     </p>
                   </div>
                 </div>
                 <div className="flex flex-col items-end">
-                  <p className="text-lg font-black" style={{ color: goal.color }}>
+                  <p className="text-lg font-semibold tabular-nums" style={{ color: goal.color }}>
                     {progress.toFixed(0)}%
                   </p>
                   
@@ -155,9 +155,9 @@ export function SavingsGoalsProgress({ goals }: SavingsGoalsProgressProps) {
                 </div>
                 <div className="flex items-center gap-1.5">
                   <TrendingUp className="size-3.5" />
-                  <span>{formatCurrency(goal.monthlyContribution)}/mo</span>
+                  <span className="tabular-nums">{formatCurrency(goal.monthlyContribution)}/mo</span>
                 </div>
-                <div className="ml-auto font-medium">
+                <div className="ml-auto font-medium tabular-nums">
                   {remaining > 0 ? `${formatCurrency(remaining)} remaining` : "Completed"}
                 </div>
               </div>
