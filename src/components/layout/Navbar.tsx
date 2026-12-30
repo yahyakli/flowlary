@@ -47,9 +47,8 @@ export function Navbar() {
           {isAppRoute && (
             <Sheet open={isOpen} onOpenChange={setIsOpen}>
               <SheetTrigger asChild>
-                <Button variant="outline" className="h-10 gap-2 rounded-xl border-line bg-white px-3 text-ink shadow-none hover:bg-paper focus-visible:ring-evergreen dark:border-[#304239] dark:bg-[#18231F] dark:text-[#E8EFE8] dark:hover:bg-[#23332B] dark:focus-visible:ring-[#A8C96D] lg:hidden">
+                <Button variant="outline" aria-label="Open navigation menu" className="size-10 rounded-xl border-line bg-white p-0 text-ink shadow-none hover:bg-paper focus-visible:ring-evergreen dark:border-[#304239] dark:bg-[#18231F] dark:text-[#E8EFE8] dark:hover:bg-[#23332B] dark:focus-visible:ring-[#A8C96D] lg:hidden">
                   <Menu aria-hidden="true" className="size-4" />
-                  <span className="text-sm font-semibold">Menu</span>
                 </Button>
               </SheetTrigger>
               <SheetContent side="left" className="w-72 border-line bg-white p-6 dark:border-[#304239] dark:bg-[#18231F]">
@@ -91,14 +90,14 @@ export function Navbar() {
               {isAuthenticated ? (
                 <DropdownMenu>
                   <DropdownMenuTrigger asChild>
-                    <button className="flex items-center gap-2 rounded-full border border-slate-200 bg-slate-50 p-1 pr-3 transition-all hover:bg-slate-100 dark:border-slate-800 dark:bg-slate-900/90 dark:hover:bg-slate-800">
+                    <button aria-label={`Account menu${session?.user?.name ? ` for ${session.user.name}` : ""}`} className="flex items-center gap-2 rounded-full border border-slate-200 bg-slate-50 p-1 pr-2 transition-all hover:bg-slate-100 sm:pr-3 dark:border-slate-800 dark:bg-slate-900/90 dark:hover:bg-slate-800">
                       <Avatar className="size-8">
                         <AvatarImage src={session?.user?.image || ""} alt={session?.user?.name || ""} />
                         <AvatarFallback className="bg-cyan-500 text-xs text-white">
                           {getInitials(session?.user?.name)}
                         </AvatarFallback>
                       </Avatar>
-                  <span className="text-sm font-medium text-ink/75 dark:text-[#D3DED4]">
+                  <span className="hidden text-sm font-medium text-ink/75 sm:inline dark:text-[#D3DED4]">
                         {session?.user?.name?.split(" ")[0]}
                       </span>
                     </button>
@@ -126,7 +125,7 @@ export function Navbar() {
                   </Link>
                   <Link
                     href="/login"
-                    className="rounded-xl border border-line bg-white px-5 py-2.5 text-sm font-semibold text-ink transition-colors hover:border-evergreen dark:border-slate-800 dark:bg-slate-900/90 dark:text-slate-300 dark:hover:bg-slate-800"
+                    className="rounded-xl border border-line bg-white px-3 py-2.5 text-sm font-semibold text-ink transition-colors hover:border-evergreen sm:px-5 dark:border-slate-800 dark:bg-slate-900/90 dark:text-slate-300 dark:hover:bg-slate-800"
                   >
                     Sign in
                   </Link>

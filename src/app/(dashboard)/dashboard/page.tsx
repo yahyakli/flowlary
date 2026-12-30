@@ -198,7 +198,7 @@ function DashboardPage() {
           </label>
         </div>
 
-        <div className="mt-5 grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
+        <div className="mt-5 grid grid-cols-1 gap-3 min-[390px]:grid-cols-2 sm:gap-4 xl:grid-cols-4">
           {stats.map((stat) => (
             <div key={stat.label} className="flex min-w-0 flex-col rounded-2xl border border-line bg-paper/70 p-4 dark:border-[#304239] dark:bg-[#202D27]">
               <p className="text-xs font-semibold text-ink/60 dark:text-[#AEBBB1]">{stat.label}</p>
@@ -274,7 +274,7 @@ function DashboardPage() {
           </div>
           <SetSalaryDialog />
         </div>
-        <div className="mt-5 grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
+        <div className="mt-5 grid grid-cols-1 gap-3 min-[390px]:grid-cols-2 sm:gap-4 xl:grid-cols-4">
           {[
             { label: "Expected salary", value: monthlyPlan.expectedIncome },
             { label: "Planned debt payments", value: monthlyPlan.debtPayments },

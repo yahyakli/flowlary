@@ -159,7 +159,7 @@
   min-width: 0;
   max-width: 100%;
   white-space: nowrap;
-  font-size: clamp(1rem, 1.65vw, 1.5rem);
+  font-size: clamp(0.9rem, 1.65vw, 1.5rem);
   font-weight: 650;
   line-height: 1.2;
   letter-spacing: -0.035em;

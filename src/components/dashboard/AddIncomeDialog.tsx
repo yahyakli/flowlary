@@ -77,7 +77,7 @@ export function AddIncomeDialog() {
       </DialogTrigger>
       <DialogContent 
         showCloseButton={false}
-        className="sm:max-w-[480px] overflow-hidden rounded-[2.5rem] border-none bg-white p-0 shadow-2xl dark:bg-slate-950"
+        className="max-h-[90dvh] overflow-y-auto overscroll-contain rounded-[1.75rem] border-none bg-white p-0 shadow-2xl dark:bg-slate-950 sm:max-w-[480px] sm:rounded-[2.5rem]"
       >
         <DialogClose asChild>
           <button 
@@ -108,7 +108,7 @@ export function AddIncomeDialog() {
           </DialogHeader>
         </div>
 
-        <form onSubmit={handleSubmit(onSubmit)} className="space-y-6 p-8">
+        <form onSubmit={handleSubmit(onSubmit)} className="space-y-5 px-5 pb-5 pt-3 sm:space-y-6 sm:p-8">
           <div className="space-y-5">
             <div className="space-y-2">
               <Label htmlFor="title" className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-slate-500">

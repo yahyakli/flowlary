@@ -19,13 +19,13 @@ import {
 
 function HistorySkeleton() {
   return (
-    <section className="space-y-10">
-      <div className="relative overflow-hidden rounded-[2rem] bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900 p-8 shadow-2xl sm:p-10">
+    <section className="space-y-6 sm:space-y-8">
+      <div className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900 p-5 shadow-xl sm:rounded-[2rem] sm:p-8 lg:p-10">
         <div className="relative flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
           <div className="space-y-4">
             <Skeleton className="h-6 w-40 rounded-full bg-white/10" />
             <Skeleton className="h-12 w-64 bg-white/10" />
-            <Skeleton className="h-6 w-96 bg-white/10" />
+            <Skeleton className="h-6 w-56 sm:w-96 bg-white/10" />
           </div>
           <Skeleton className="h-12 w-36 rounded-2xl bg-white/10" />
         </div>
@@ -205,9 +205,9 @@ export default function HistoryPage() {
   }
 
   return (
-    <section className="space-y-10">
+    <section className="space-y-6 sm:space-y-8">
       {/* Hero Section */}
-      <div className="relative overflow-hidden rounded-[2rem] bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900 p-8 shadow-2xl sm:p-10">
+      <div className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900 p-5 shadow-xl sm:rounded-[2rem] sm:p-8 lg:p-10">
         <div className="absolute -left-20 -top-20 h-64 w-64 rounded-full bg-blue-500/20 blur-[100px]" />
         <div className="absolute -right-20 -bottom-20 h-64 w-64 rounded-full bg-indigo-600/20 blur-[100px]" />
 
@@ -217,10 +217,10 @@ export default function HistoryPage() {
               <span className="size-2 rounded-full bg-blue-400 animate-pulse" />
               Financial Records
             </div>
-            <h2 className="text-4xl font-black tracking-tight text-white sm:text-5xl">
+            <h2 className="text-3xl font-black tracking-tight text-white sm:text-4xl lg:text-5xl">
               History
             </h2>
-            <p className="max-w-xl text-lg text-slate-300">
+            <p className="max-w-xl text-base text-slate-300 sm:text-lg">
               Review your past performance and see how your habits have evolved.
             </p>
           </div>

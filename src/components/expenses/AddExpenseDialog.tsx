@@ -177,7 +177,7 @@ export function AddExpenseDialog({ expense, trigger }: AddExpenseDialogProps) {
 
       <DialogContent 
         showCloseButton={false}
-        className="gap-0 overflow-hidden rounded-[1.5rem] border-none bg-white p-0 shadow-2xl dark:bg-slate-950 sm:max-w-[420px]"
+        className="max-h-[90dvh] gap-0 overflow-y-auto overscroll-contain rounded-[1.5rem] border-none bg-white p-0 shadow-2xl dark:bg-slate-950 sm:max-w-[420px]"
       >
         <DialogClose asChild>
           <button 
@@ -199,7 +199,7 @@ export function AddExpenseDialog({ expense, trigger }: AddExpenseDialogProps) {
           />
         </div>
 
-        <div className="px-6 pb-6 pt-6">
+        <div className="px-4 pb-5 pt-5 sm:px-6 sm:pb-6 sm:pt-6">
           <DialogHeader className="mb-6 flex-row items-center justify-between space-y-0 pr-8">
             <div className="space-y-0.5">
               <p className="font-mono text-[9px] font-black uppercase tracking-[0.2em] text-emerald-600 dark:text-emerald-400">
@@ -397,7 +397,7 @@ export function AddExpenseDialog({ expense, trigger }: AddExpenseDialogProps) {
               <Button
                 type="submit"
                 disabled={isLoading}
-                className="group relative h-13 flex-[2] overflow-hidden rounded-xl bg-slate-950 px-6 py-3 text-sm font-black text-white shadow-2xl transition-all hover:scale-[1.01] hover:bg-slate-900 active:scale-[0.99] disabled:opacity-50 dark:bg-white dark:text-slate-950 dark:hover:bg-slate-100"
+                className="group relative h-12 min-h-12 flex-1 overflow-hidden rounded-xl bg-slate-950 px-4 py-3 text-sm font-black text-white shadow-2xl transition-all hover:bg-slate-900 active:scale-[0.99] disabled:opacity-50 sm:px-6 dark:bg-white dark:text-slate-950 dark:hover:bg-slate-100"
               >
                 {isLoading ? (
                   <div className="flex items-center gap-2">

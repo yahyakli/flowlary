@@ -179,7 +179,7 @@ export function AddGoalDialog({ goal, trigger }: GoalDialogProps) {
       </DialogTrigger>
       <DialogContent 
         showCloseButton={false}
-        className="sm:max-w-[500px] max-h-[90vh] overflow-hidden rounded-[2rem] border-none bg-white p-0 shadow-2xl dark:bg-slate-950 flex flex-col"
+        className="max-h-[90dvh] overflow-y-auto overscroll-contain rounded-[1.75rem] border-none bg-white p-0 shadow-2xl dark:bg-slate-950 sm:max-w-[500px] sm:rounded-[2rem]"
       >
         <DialogClose asChild>
           <button 
