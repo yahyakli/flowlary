@@ -107,12 +107,12 @@ export function AddDebtDialog({ debt, trigger }: DebtDialogProps) {
       </DialogTrigger>
       <DialogContent
         showCloseButton={false}
-        className="max-h-[90dvh] overflow-y-auto overscroll-contain rounded-[1.75rem] border-none bg-white p-0 shadow-2xl dark:bg-slate-950 sm:max-w-[500px] sm:rounded-[2rem]"
+        className="flex max-h-[90dvh] flex-col gap-0 overflow-hidden overscroll-contain rounded-[1.75rem] border-none bg-white p-0 shadow-2xl dark:bg-slate-950 sm:max-w-[500px] sm:rounded-[2rem]"
       >
         <DialogClose asChild>
           <button
             type="button"
-            className="absolute right-4 top-4 z-50 flex size-8 items-center justify-center rounded-full bg-white/20 text-white backdrop-blur-md transition-all hover:bg-white/30 hover:scale-110 active:scale-95"
+            className="absolute right-3 top-3 z-50 flex size-10 items-center justify-center rounded-full bg-white/20 text-white backdrop-blur-md transition-all hover:bg-white/30 hover:scale-110 active:scale-95"
             aria-label="Close dialog"
           >
             <X className="size-4" />
@@ -120,13 +120,13 @@ export function AddDebtDialog({ debt, trigger }: DebtDialogProps) {
         </DialogClose>
 
         {/* Header */}
-        <div className="relative h-16 w-full bg-gradient-to-r from-rose-600 to-orange-600 px-6 flex items-center">
+        <div className="relative h-16 w-full shrink-0 bg-gradient-to-r from-rose-600 to-orange-600 px-4 flex items-center sm:px-6">
           <div className="absolute -right-4 -top-4 size-24 rounded-full bg-white/10 blur-xl" />
           <Sparkles className="size-5 text-white/40" />
         </div>
 
         {/* Title Area */}
-        <div className="relative -mt-6 px-6">
+        <div className="relative -mt-6 shrink-0 px-4 sm:px-6">
           <div className="inline-flex size-12 items-center justify-center rounded-2xl bg-white shadow-lg dark:bg-slate-900">
             <CreditCard className="size-6 text-rose-600 dark:text-rose-400" />
           </div>
@@ -138,7 +138,7 @@ export function AddDebtDialog({ debt, trigger }: DebtDialogProps) {
         </div>
 
         {/* Scrollable Form Content */}
-        <div className="flex-1 overflow-y-auto custom-scrollbar px-6 py-4">
+        <div className="min-h-0 flex-1 overflow-y-auto custom-scrollbar px-4 py-4 sm:px-6">
           <form id="debt-form" onSubmit={handleSubmit(onSubmit, onError)} className="space-y-4">
             <div className="space-y-4">
               {/* Title */}
@@ -250,7 +250,7 @@ export function AddDebtDialog({ debt, trigger }: DebtDialogProps) {
         </div>
 
         {/* Fixed Footer */}
-        <div className="p-6 pt-2">
+        <div className="shrink-0 border-t border-slate-100 p-4 pt-3 dark:border-slate-800 sm:p-6 sm:pt-3">
           <Button
             form="debt-form"
             type="submit"

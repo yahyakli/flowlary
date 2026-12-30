@@ -30,19 +30,19 @@ export default async function Home() {
 
   return (
     <main className="relative overflow-hidden bg-paper text-ink transition-colors duration-300 dark:bg-[#111B17] dark:text-[#E8EFE8]">
-      <section className="mx-auto grid min-h-[calc(100svh-72px)] w-full max-w-7xl items-center gap-14 px-6 py-16 sm:px-10 lg:grid-cols-[1.08fr_0.92fr] lg:gap-20 lg:px-14 lg:py-24">
+      <section className="mx-auto grid min-h-[calc(100svh-72px)] w-full max-w-7xl items-center gap-10 px-4 py-12 sm:gap-14 sm:px-10 sm:py-16 lg:grid-cols-[1.08fr_0.92fr] lg:gap-20 lg:px-14 lg:py-24">
         <div className="max-w-2xl">
           <p className="mb-6 inline-flex items-center gap-2 text-sm font-semibold text-evergreen dark:text-[#C7DE78]">
             <span className="size-2 rounded-full bg-lime" />
             Your money, on your terms
           </p>
-          <h1 className="max-w-[13ch] font-display text-5xl leading-[0.98] tracking-[-0.045em] text-ink dark:text-[#F1F5EF] sm:text-6xl lg:text-7xl">
+          <h1 className="max-w-[13ch] font-display text-4xl leading-[1.02] tracking-[-0.045em] text-ink dark:text-[#F1F5EF] sm:text-6xl lg:text-7xl">
             Plan for payday. Record it when it happens.
           </h1>
-          <p className="mt-7 max-w-xl text-lg leading-8 text-ink/70 dark:text-[#B2C0B6] sm:text-xl">
+          <p className="mt-5 max-w-xl text-base leading-7 text-ink/70 dark:text-[#B2C0B6] sm:mt-7 sm:text-xl sm:leading-8">
             Flowlary helps you see expected income, upcoming commitments, and the money you actually recorded. Nothing is paid or added automatically.
           </p>
-          <div className="mt-9 flex flex-wrap items-center gap-3">
+          <div className="mt-7 flex flex-wrap items-center gap-3 sm:mt-9">
             <Link
               href="/register"
               className="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-evergreen px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-evergreen focus-visible:ring-offset-2 focus-visible:ring-offset-paper dark:bg-[#A8C96D] dark:text-[#142018] dark:hover:bg-[#BDD980] dark:focus-visible:ring-[#A8C96D] dark:focus-visible:ring-offset-[#111B17]"
@@ -108,10 +108,10 @@ export default async function Home() {
       </section>
 
       <section className="border-t border-line bg-white/60 dark:border-[#304239] dark:bg-[#151F1A]">
-        <div className="mx-auto grid w-full max-w-7xl gap-x-12 gap-y-10 px-6 py-16 sm:px-10 lg:grid-cols-[0.8fr_1.2fr] lg:px-14 lg:py-20">
+        <div className="mx-auto grid w-full max-w-7xl gap-x-12 gap-y-8 px-4 py-12 sm:gap-y-10 sm:px-10 sm:py-16 lg:grid-cols-[0.8fr_1.2fr] lg:px-14 lg:py-20">
           <div>
             <p className="text-sm font-semibold text-evergreen dark:text-[#C7DE78]">A calmer way to manage money</p>
-            <h2 className="mt-3 max-w-[15ch] font-display text-4xl leading-tight tracking-[-0.03em] text-ink dark:text-[#F1F5EF] sm:text-5xl">
+            <h2 className="mt-3 max-w-[15ch] font-display text-3xl leading-tight tracking-[-0.03em] text-ink dark:text-[#F1F5EF] sm:text-5xl">
               Make a plan. Stay the one in charge.
             </h2>
           </div>

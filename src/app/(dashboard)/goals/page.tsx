@@ -12,7 +12,7 @@ import { toast } from "sonner";
 
 function GoalStatsSkeleton() {
   return (
-    <div className="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm dark:border-white/10 dark:bg-slate-900/50">
+    <div className="rounded-3xl border border-slate-200 bg-white p-4 shadow-sm sm:p-6 dark:border-white/10 dark:bg-slate-900/50">
       <Skeleton className="mb-4 size-10 rounded-xl" />
       <Skeleton className="h-4 w-20" />
       <Skeleton className="mt-2 h-8 w-28" />
@@ -22,7 +22,7 @@ function GoalStatsSkeleton() {
 
 function GoalsListSkeleton() {
   return (
-    <div className="rounded-[1.5rem] border border-slate-300 bg-white p-6 shadow-sm dark:border-slate-700 dark:bg-slate-900/50">
+    <div className="rounded-[1.5rem] border border-slate-300 bg-white p-4 shadow-sm sm:p-6 dark:border-slate-700 dark:bg-slate-900/50">
       <div className="mb-6 space-y-2">
         <Skeleton className="h-6 w-40" />
         <Skeleton className="h-4 w-64" />
@@ -262,7 +262,7 @@ export default function GoalsPage() {
 
         {/* Sidebar - 1/3 width */}
         <div className="space-y-6">
-          <div className="rounded-[2rem] border border-slate-300 bg-white p-6 shadow-sm dark:border-white/10 dark:bg-slate-900/50">
+          <div className="rounded-[2rem] border border-slate-300 bg-white p-4 shadow-sm sm:p-6 dark:border-white/10 dark:bg-slate-900/50">
             <h3 className="text-lg font-bold text-slate-900 dark:text-slate-50">AI Strategy</h3>
             <div className="mt-4 space-y-4">
               <div className="rounded-2xl bg-slate-50 p-4 dark:bg-slate-950/50">

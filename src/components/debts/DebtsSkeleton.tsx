@@ -8,7 +8,7 @@ export function DebtsSkeleton() {
       {[1, 2, 3].map((i) => (
         <div
           key={i}
-          className="rounded-[1.5rem] border border-slate-200 bg-white p-6 shadow-sm dark:border-slate-800 dark:bg-slate-900/40"
+          className="rounded-[1.5rem] border border-slate-200 bg-white p-4 shadow-sm sm:p-6 dark:border-slate-800 dark:bg-slate-900/40"
         >
           <div className="mb-6 flex items-start justify-between">
             <div className="space-y-2">

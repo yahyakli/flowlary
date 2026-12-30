@@ -177,12 +177,12 @@ export function AddExpenseDialog({ expense, trigger }: AddExpenseDialogProps) {
 
       <DialogContent 
         showCloseButton={false}
-        className="max-h-[90dvh] gap-0 overflow-y-auto overscroll-contain rounded-[1.5rem] border-none bg-white p-0 shadow-2xl dark:bg-slate-950 sm:max-w-[420px]"
+        className="flex max-h-[90dvh] flex-col gap-0 overflow-hidden overscroll-contain rounded-[1.5rem] border-none bg-white p-0 shadow-2xl dark:bg-slate-950 sm:max-w-[420px]"
       >
         <DialogClose asChild>
           <button 
             type="button"
-            className="absolute right-4 top-4 z-50 flex size-8 items-center justify-center rounded-full bg-slate-100/50 text-slate-500 backdrop-blur-md transition-all hover:bg-slate-200 hover:text-slate-900 active:scale-90 dark:bg-slate-800/50 dark:text-slate-400 dark:hover:bg-slate-700 dark:hover:text-white"
+            className="absolute right-3 top-3 z-50 flex size-10 items-center justify-center rounded-full bg-slate-100/50 text-slate-500 backdrop-blur-md transition-all hover:bg-slate-200 hover:text-slate-900 active:scale-90 dark:bg-slate-800/50 dark:text-slate-400 dark:hover:bg-slate-700 dark:hover:text-white"
             aria-label="Close dialog"
           >
             <X className="size-4" />
@@ -199,7 +199,7 @@ export function AddExpenseDialog({ expense, trigger }: AddExpenseDialogProps) {
           />
         </div>
 
-        <div className="px-4 pb-5 pt-5 sm:px-6 sm:pb-6 sm:pt-6">
+        <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-4 pb-5 pt-5 sm:px-6 sm:pb-6 sm:pt-6">
           <DialogHeader className="mb-6 flex-row items-center justify-between space-y-0 pr-8">
             <div className="space-y-0.5">
               <p className="font-mono text-[9px] font-black uppercase tracking-[0.2em] text-emerald-600 dark:text-emerald-400">

@@ -25,7 +25,7 @@ export function HealthScore({ metrics }: HealthScoreProps) {
   const strokeDashoffset = circumference - (score / 100) * circumference;
 
   return (
-    <div className="rounded-[1.5rem] border border-slate-300 bg-white p-6 shadow-sm transition-all hover:shadow-md dark:border-slate-700 dark:bg-slate-900/50">
+    <div className="rounded-[1.5rem] border border-slate-300 bg-white p-4 shadow-sm transition-all sm:p-6 hover:shadow-md dark:border-slate-700 dark:bg-slate-900/50">
       <div className="mb-6">
         <h3 className="text-lg font-semibold text-slate-900 dark:text-slate-50">Financial Health</h3>
         <p className="mt-1 text-sm text-slate-600 dark:text-slate-400">

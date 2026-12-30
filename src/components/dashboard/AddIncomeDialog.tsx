@@ -77,12 +77,12 @@ export function AddIncomeDialog() {
       </DialogTrigger>
       <DialogContent 
         showCloseButton={false}
-        className="max-h-[90dvh] overflow-y-auto overscroll-contain rounded-[1.75rem] border-none bg-white p-0 shadow-2xl dark:bg-slate-950 sm:max-w-[480px] sm:rounded-[2.5rem]"
+        className="flex max-h-[90dvh] flex-col gap-0 overflow-hidden overscroll-contain rounded-[1.75rem] border-none bg-white p-0 shadow-2xl dark:bg-slate-950 sm:max-w-[480px] sm:rounded-[2.5rem]"
       >
         <DialogClose asChild>
           <button 
             type="button"
-            className="absolute right-6 top-6 z-50 flex size-9 items-center justify-center rounded-full bg-white/20 text-white backdrop-blur-md transition-all hover:bg-white/30 hover:scale-110 active:scale-95"
+            className="absolute right-3 top-3 z-50 flex size-10 items-center justify-center rounded-full bg-white/20 text-white backdrop-blur-md transition-all hover:bg-white/30 hover:scale-110 active:scale-95 sm:right-6 sm:top-6"
             aria-label="Close dialog"
           >
             <X className="size-5" />
@@ -108,10 +108,10 @@ export function AddIncomeDialog() {
           </DialogHeader>
         </div>
 
-        <form onSubmit={handleSubmit(onSubmit)} className="space-y-5 px-5 pb-5 pt-3 sm:space-y-6 sm:p-8">
+        <form onSubmit={handleSubmit(onSubmit)} className="min-h-0 flex-1 space-y-5 overflow-y-auto overscroll-contain px-5 pb-5 pt-3 sm:space-y-6 sm:p-8">
           <div className="space-y-5">
             <div className="space-y-2">
-              <Label htmlFor="title" className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-slate-500">
+              <Label htmlFor="source" className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-slate-500">
                 <Tag className="size-3.5" /> Income Source
               </Label>
               <Input

@@ -42,8 +42,8 @@ export function Navbar() {
 
   return (
     <header className="sticky top-0 z-50 border-b border-line bg-white/95 shadow-sm backdrop-blur dark:border-[#304239] dark:bg-[#111B17]/95">
-      <div className="mx-auto flex w-full max-w-[1600px] items-center justify-between gap-4 px-4 py-3 sm:px-6 lg:px-8">
-        <div className="flex items-center gap-4">
+      <div className="mx-auto flex w-full max-w-[1600px] items-center justify-between gap-3 px-3 py-3 sm:gap-4 sm:px-6 lg:px-8">
+        <div className="flex min-w-0 items-center gap-2 sm:gap-4">
           {isAppRoute && (
             <Sheet open={isOpen} onOpenChange={setIsOpen}>
               <SheetTrigger asChild>
@@ -65,14 +65,14 @@ export function Navbar() {
           
           <Link
             href={isAuthenticated ? "/dashboard" : "/"}
-            className="inline-flex items-center gap-2 text-lg font-bold text-ink transition-colors dark:text-slate-50"
+            className="inline-flex min-w-0 items-center gap-1.5 text-lg font-bold text-ink transition-colors sm:gap-2 sm:text-xl dark:text-slate-50"
           >
-            <Image src="/flowlary-mark.png" alt="" width={34} height={34} />
-            <span className="font-display text-xl font-semibold tracking-tight">Flowlary</span>
+            <Image src="/flowlary-mark.png" alt="" width={34} height={34} className="size-8 shrink-0 sm:size-[34px]" />
+            <span className="font-display text-lg font-semibold tracking-tight sm:text-xl">Flowlary</span>
           </Link>
         </div>
 
-        <div className="flex items-center gap-3">
+        <div className="flex shrink-0 items-center gap-2 sm:gap-3">
           {isLoading ? (
             <div className="flex items-center gap-3">
               {/* Theme Toggle Skeleton - matching the shape and border of the real button */}

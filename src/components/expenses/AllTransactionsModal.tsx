@@ -94,7 +94,7 @@ export function AllTransactionsModal({ isOpen, onClose }: AllTransactionsModalPr
 
   return (
     <Dialog open={isOpen} onOpenChange={onClose}>
-      <DialogContent className="max-h-[90dvh] max-w-3xl overflow-hidden flex flex-col p-0 rounded-[1.5rem] bg-white dark:bg-slate-950 border border-slate-200 dark:border-slate-800 shadow-2xl transition-all duration-300 sm:rounded-[2rem]">
+      <DialogContent className="max-h-[90dvh] max-w-3xl gap-0 overflow-hidden flex flex-col p-0 rounded-[1.5rem] bg-white dark:bg-slate-950 border border-slate-200 dark:border-slate-800 shadow-2xl transition-all duration-300 sm:rounded-[2rem]">
         <DialogHeader className="p-4 border-b border-slate-200 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-900/50 backdrop-blur-md sm:p-6">
           <DialogTitle className="text-2xl font-black text-slate-900 dark:text-white">All Transactions</DialogTitle>
           <div className="relative mt-4">
@@ -109,7 +109,7 @@ export function AllTransactionsModal({ isOpen, onClose }: AllTransactionsModalPr
           </div>
         </DialogHeader>
 
-        <div className="flex-1 overflow-y-auto p-4 space-y-6 scrollbar-hide bg-white sm:p-6 sm:space-y-10 dark:bg-slate-950">
+        <div className="min-h-0 flex-1 overflow-y-auto p-4 space-y-6 scrollbar-hide bg-white sm:p-6 sm:space-y-10 dark:bg-slate-950">
           {Object.keys(groupedExpenses).length === 0 && !isLoading && (
             <div className="flex flex-col items-center justify-center py-20 text-center">
               <div className="mb-4 flex size-16 items-center justify-center rounded-full bg-slate-100 dark:bg-slate-900">

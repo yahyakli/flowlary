@@ -280,7 +280,7 @@ export default function ExpensesPage() {
         <div className="space-y-8">
           <BudgetDonut data={categoryBreakdown} />
 
-          <div className="rounded-[1.5rem] border border-slate-300 bg-white p-6 shadow-sm dark:border-slate-700 dark:bg-slate-900/50">
+          <div className="rounded-[1.5rem] border border-slate-300 bg-white p-4 shadow-sm sm:p-6 dark:border-slate-700 dark:bg-slate-900/50">
             <h4 className="font-bold text-slate-900 dark:text-slate-50">Smart Tip</h4>
             <p className="mt-2 text-sm text-slate-600 dark:text-slate-400">
               {expenses.length > 0 

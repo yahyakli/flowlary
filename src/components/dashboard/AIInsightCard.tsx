@@ -58,7 +58,7 @@ const styleMap = {
 
 export function AIInsightCard({ insights = defaultInsights }: AIInsightCardProps) {
   return (
-    <div className="rounded-[1.5rem] border border-slate-300 bg-white p-6 shadow-sm transition-all hover:shadow-md dark:border-slate-700 dark:bg-slate-900/50">
+    <div className="rounded-[1.5rem] border border-slate-300 bg-white p-4 shadow-sm transition-all sm:p-6 hover:shadow-md dark:border-slate-700 dark:bg-slate-900/50">
       <div className="mb-6 flex items-center gap-2">
         <Sparkles className="size-5 text-violet-500" />
         <div>

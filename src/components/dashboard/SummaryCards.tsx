@@ -77,7 +77,7 @@ export function SummaryCards({ summary }: SummaryCardsProps) {
   };
 
   return (
-    <div className="grid gap-5 sm:grid-cols-2 xl:grid-cols-4">
+    <div className="grid gap-3 min-[390px]:grid-cols-2 sm:gap-5 xl:grid-cols-4">
       {cards.map((card) => {
         const Icon = card.icon;
         const colors = colorMap[card.color];

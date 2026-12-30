@@ -113,7 +113,7 @@ export default function SettingsPage() {
   };
 
   return (
-    <section className="space-y-10">
+    <section className="space-y-6 sm:space-y-8">
       {/* Hero Section */}
       <div className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900 p-5 shadow-xl sm:rounded-[2rem] sm:p-8 lg:p-10">
         <div className="absolute -left-20 -top-20 h-64 w-64 rounded-full bg-slate-500/20 blur-[100px]" />

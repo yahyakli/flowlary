@@ -24,7 +24,7 @@ import { applyOptimisticDebtPayment } from "@/lib/utils/optimistic";
 
 function DebtStatsSkeleton() {
   return (
-    <div className="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm dark:border-white/10 dark:bg-slate-900/50">
+    <div className="rounded-3xl border border-slate-200 bg-white p-4 shadow-sm sm:p-6 dark:border-white/10 dark:bg-slate-900/50">
       <Skeleton className="mb-4 size-12 rounded-2xl" />
       <Skeleton className="h-4 w-24" />
       <Skeleton className="mt-2 h-9 w-32" />
@@ -150,7 +150,7 @@ export default function DebtsPage() {
           <h3 className="text-xl font-bold text-slate-900 dark:text-slate-50">Active Debts</h3>
 
           {debts.length === 0 ? (
-            <div className="flex flex-col items-center justify-center rounded-[1.5rem] border border-dashed border-slate-300 p-12 text-center dark:border-slate-700">
+            <div className="flex flex-col items-center justify-center rounded-[1.5rem] border border-dashed border-slate-300 p-8 text-center sm:p-12 dark:border-slate-700">
               <div className="flex size-16 items-center justify-center rounded-2xl bg-slate-50 text-slate-400 dark:bg-slate-950">
                 <CreditCard className="size-8" />
               </div>
@@ -304,7 +304,7 @@ export default function DebtsPage() {
 
         {/* Sidebar - Summary */}
         <div className="space-y-6">
-          <div className="rounded-[2rem] border border-slate-300 bg-white p-6 shadow-sm dark:border-white/10 dark:bg-slate-900/50">
+          <div className="rounded-[2rem] border border-slate-300 bg-white p-4 shadow-sm sm:p-6 dark:border-white/10 dark:bg-slate-900/50">
             <h3 className="text-lg font-bold text-slate-900 dark:text-slate-50">Debt Summary</h3>
             <div className="mt-4 space-y-4">
               <div className="rounded-2xl bg-slate-50 p-4 dark:bg-slate-950/50">
@@ -330,7 +330,7 @@ export default function DebtsPage() {
             </div>
           </div>
 
-          <div className="rounded-[1.5rem] border border-slate-300 bg-white p-6 shadow-sm dark:border-slate-700 dark:bg-slate-900/50">
+          <div className="rounded-[1.5rem] border border-slate-300 bg-white p-4 shadow-sm sm:p-6 dark:border-slate-700 dark:bg-slate-900/50">
             <h4 className="font-bold text-slate-900 dark:text-slate-50">Smart Tip</h4>
             <p className="mt-2 text-sm text-slate-600 dark:text-slate-400">
               {debts.length > 0

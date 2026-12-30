@@ -220,7 +220,7 @@ function DashboardPage() {
       </div>
 
       {error ? (
-        <div className="rounded-[2rem] border border-amber-200 bg-amber-50 p-6 text-sm text-amber-800 dark:border-amber-900/50 dark:bg-amber-950/30 dark:text-amber-300">
+        <div className="rounded-[2rem] border border-amber-200 bg-amber-50 p-4 text-sm text-amber-800 sm:p-6 dark:border-amber-900/50 dark:bg-amber-950/30 dark:text-amber-300">
           {error}
         </div>
       ) : null}
@@ -244,7 +244,7 @@ function DashboardPage() {
           </div>
         </div>
 
-        <div className="rounded-[2rem] border border-slate-200 bg-white p-6 shadow-sm dark:border-slate-800 dark:bg-slate-900/50">
+        <div className="rounded-[2rem] border border-slate-200 bg-white p-4 shadow-sm sm:p-6 dark:border-slate-800 dark:bg-slate-900/50">
           <div className="flex items-center justify-between">
             <div>
               <h2 className="text-lg font-semibold text-slate-900 dark:text-slate-50">Last 6 months</h2>
