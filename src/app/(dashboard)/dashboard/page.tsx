@@ -170,21 +170,21 @@ function DashboardPage() {
 
   return (
     <section className="space-y-8">
-      <div className="rounded-[2rem] border border-slate-200 bg-white p-4 shadow-sm sm:p-6 dark:border-slate-800 dark:bg-slate-900/50">
-        <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
-          <div>
-            <p className="text-sm font-semibold uppercase tracking-[0.24em] text-brand-600">Finance snapshot</p>
-            <h1 className="mt-2 text-3xl font-semibold text-slate-900 dark:text-slate-50">Dashboard overview</h1>
-            <p className="mt-2 max-w-2xl text-sm text-slate-600 dark:text-slate-400">
-              Review transactions you recorded for this month. Planned salary and bills never change these totals automatically.
+      <div className="rounded-[1.75rem] border border-line bg-white p-4 shadow-sm sm:p-6 lg:p-7 dark:border-[#304239] dark:bg-[#18231F]">
+        <div className="flex flex-col gap-5 border-b border-line pb-5 dark:border-[#304239] sm:flex-row sm:items-end sm:justify-between">
+          <div className="min-w-0">
+            <p className="text-xs font-bold uppercase tracking-[0.18em] text-evergreen dark:text-[#C7DE78]">Finance snapshot</p>
+            <h1 className="mt-2 text-3xl font-semibold tracking-tight text-ink dark:text-[#F1F5EF]">Dashboard overview</h1>
+            <p className="mt-2 max-w-2xl text-sm leading-6 text-ink/65 dark:text-[#AEBBB1]">
+              Income and expenses you recorded for the selected month. Your plan never changes these totals automatically.
             </p>
           </div>
-          <label className="flex flex-col gap-2 text-sm font-medium text-slate-700 dark:text-slate-300">
-            Month
+          <label className="flex shrink-0 flex-col gap-2 text-xs font-semibold text-ink/65 dark:text-[#B8C6BB] sm:min-w-40">
+            Select month
             <select
               value={selectedMonth}
               onChange={(event) => setSelectedMonth(event.target.value)}
-              className="rounded-2xl border border-slate-300 bg-slate-50 px-4 py-3 text-sm shadow-sm outline-none ring-0 focus:border-brand-400 dark:border-slate-700 dark:bg-slate-800"
+              className="h-11 rounded-xl border border-line bg-paper px-3 text-sm font-semibold text-ink shadow-none outline-none focus-visible:ring-2 focus-visible:ring-evergreen dark:border-[#3B5045] dark:bg-[#202D27] dark:text-[#F1F5EF] dark:focus-visible:ring-[#A8C96D]"
             >
               {monthOptionsList.map((entry) => {
                 const [value, label] = entry.split(":");
@@ -198,17 +198,22 @@ function DashboardPage() {
           </label>
         </div>
 
-        <div className="mt-6 grid gap-8 lg:grid-cols-3">
-          <div className="lg:col-span-2 grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
-            {stats.map((stat) => (
-              <div key={stat.label} className="rounded-2xl border border-slate-200 bg-slate-50/80 p-4 dark:border-slate-800 dark:bg-slate-950/60">
-                <p className="text-sm text-slate-500">{stat.label}</p>
-                <p className="mt-3 text-2xl font-semibold text-slate-900 dark:text-slate-50">{stat.value}</p>
-                <p className="mt-2 text-xs text-slate-500">{stat.hint}</p>
-              </div>
-            ))}
+        <div className="mt-5 grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
+          {stats.map((stat) => (
+            <div key={stat.label} className="flex min-w-0 flex-col rounded-2xl border border-line bg-paper/70 p-4 dark:border-[#304239] dark:bg-[#202D27]">
+              <p className="text-xs font-semibold text-ink/60 dark:text-[#AEBBB1]">{stat.label}</p>
+              <p className="mt-3 whitespace-nowrap text-[clamp(1.1rem,1.8vw,1.55rem)] font-semibold leading-tight tracking-tight tabular-nums text-ink dark:text-[#F1F5EF]">{stat.value}</p>
+              <p className="mt-2 text-xs leading-5 text-ink/55 dark:text-[#9BAAA0]">{stat.hint}</p>
+            </div>
+          ))}
+        </div>
+
+        <div className="mt-4 flex flex-col gap-3 rounded-2xl border border-line bg-white p-3 dark:border-[#304239] dark:bg-[#17221D] sm:flex-row sm:items-center sm:justify-between sm:px-4">
+          <div className="px-1">
+            <p className="text-sm font-semibold text-ink dark:text-[#F1F5EF]">Record income</p>
+            <p className="mt-1 text-xs leading-5 text-ink/60 dark:text-[#AEBBB1]">Add it yourself when the money arrives.</p>
           </div>
-          <div className="w-full sm:max-w-[280px]">
+          <div className="w-full sm:w-64">
             <AddIncomeDialog />
           </div>
         </div>
