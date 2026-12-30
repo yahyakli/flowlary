@@ -36,8 +36,8 @@ export function Navbar() {
   }
 
   return (
-    <header className="sticky top-0 z-50 border-b border-slate-300 bg-white shadow-sm dark:border-white/10 dark:bg-slate-950/90">
-      <div className="mx-auto flex w-[90%] max-w-[1600px] items-center justify-between gap-4 px-4 py-4 sm:px-6 lg:px-8">
+    <header className="sticky top-0 z-50 border-b border-line bg-white/95 shadow-sm backdrop-blur dark:border-[#304239] dark:bg-[#111B17]/95">
+      <div className="mx-auto flex w-full max-w-[1600px] items-center justify-between gap-4 px-4 py-3 sm:px-6 lg:px-8">
         <div className="flex items-center gap-4">
           {!isLoading && isAuthenticated && (
             <Sheet open={isOpen} onOpenChange={setIsOpen}>
@@ -47,10 +47,10 @@ export function Navbar() {
                   <span className="sr-only">Toggle navigation</span>
                 </Button>
               </SheetTrigger>
-              <SheetContent side="left" className="w-72 p-6 dark:bg-slate-950">
+              <SheetContent side="left" className="w-72 border-line bg-white p-6 dark:border-[#304239] dark:bg-[#18231F]">
                 <SheetHeader className="mb-8 items-start px-2">
                   <SheetTitle className="flex items-center gap-2 text-xl font-bold">
-                    <SparklesIcon className="size-6 text-cyan-500" />
+                    <SparklesIcon className="size-6 text-evergreen dark:text-[#C7DE78]" />
                     Flowlary
                   </SheetTitle>
                 </SheetHeader>
@@ -101,7 +101,7 @@ export function Navbar() {
                           {getInitials(session?.user?.name)}
                         </AvatarFallback>
                       </Avatar>
-                      <span className="text-sm font-medium text-slate-700 dark:text-slate-300">
+                  <span className="text-sm font-medium text-ink/75 dark:text-[#D3DED4]">
                         {session?.user?.name?.split(" ")[0]}
                       </span>
                     </button>
