@@ -2,7 +2,8 @@
 
 import { useState } from "react"
 import Link from "next/link"
-import { LogOut, SparklesIcon, Menu } from "lucide-react"
+import { usePathname } from "next/navigation"
+import { LogOut, Menu } from "lucide-react"
 import { ThemeToggle } from "@/components/ui/theme-toggle"
 import { useSession, signOut } from "next-auth/react"
 import { Button } from "@/components/ui/button"
@@ -25,10 +26,14 @@ import Image from "next/image"
 import { Skeleton } from "@/components/ui/skeleton"
 
 export function Navbar() {
+  const pathname = usePathname()
   const { data: session, status } = useSession()
   const isAuthenticated = status === "authenticated"
   const isLoading = status === "loading"
   const [isOpen, setIsOpen] = useState(false)
+  const isAppRoute = ["/dashboard", "/expenses", "/goals", "/debts", "/history", "/settings"].some(
+    (route) => pathname === route || pathname.startsWith(`${route}/`)
+  )
 
   const getInitials = (name: string | null | undefined) => {
     if (!name) return "U"
@@ -39,18 +44,18 @@ export function Navbar() {
     <header className="sticky top-0 z-50 border-b border-line bg-white/95 shadow-sm backdrop-blur dark:border-[#304239] dark:bg-[#111B17]/95">
       <div className="mx-auto flex w-full max-w-[1600px] items-center justify-between gap-4 px-4 py-3 sm:px-6 lg:px-8">
         <div className="flex items-center gap-4">
-          {!isLoading && isAuthenticated && (
+          {isAppRoute && (
             <Sheet open={isOpen} onOpenChange={setIsOpen}>
               <SheetTrigger asChild>
-                <Button variant="ghost" size="icon" className="lg:hidden rounded-xl">
-                  <Menu className="size-5" />
-                  <span className="sr-only">Toggle navigation</span>
+                <Button variant="outline" className="h-10 gap-2 rounded-xl border-line bg-white px-3 text-ink shadow-none hover:bg-paper focus-visible:ring-evergreen dark:border-[#304239] dark:bg-[#18231F] dark:text-[#E8EFE8] dark:hover:bg-[#23332B] dark:focus-visible:ring-[#A8C96D] lg:hidden">
+                  <Menu aria-hidden="true" className="size-4" />
+                  <span className="text-sm font-semibold">Menu</span>
                 </Button>
               </SheetTrigger>
               <SheetContent side="left" className="w-72 border-line bg-white p-6 dark:border-[#304239] dark:bg-[#18231F]">
                 <SheetHeader className="mb-8 items-start px-2">
                   <SheetTitle className="flex items-center gap-2 text-xl font-bold">
-                    <SparklesIcon className="size-6 text-evergreen dark:text-[#C7DE78]" />
+                    <Image src="/flowlary-mark.svg" alt="" width={30} height={30} />
                     Flowlary
                   </SheetTitle>
                 </SheetHeader>
@@ -59,12 +64,6 @@ export function Navbar() {
             </Sheet>
           )}
           
-          {isLoading && (
-            <div className="lg:hidden">
-              <Skeleton className="size-9 rounded-xl" />
-            </div>
-          )}
-
           <Link
             href={isAuthenticated ? "/dashboard" : "/"}
             className="inline-flex items-center gap-2 text-lg font-bold text-ink transition-colors dark:text-slate-50"
