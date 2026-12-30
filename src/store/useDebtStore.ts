@@ -13,7 +13,7 @@ interface DebtState {
   deleteDebt: (id: string) => Promise<void>;
 }
 
-export const useDebtStore = create<DebtState>((set, get) => ({
+export const useDebtStore = create<DebtState>((set) => ({
   debts: [],
   isLoading: true,
   error: null,
@@ -25,9 +25,11 @@ export const useDebtStore = create<DebtState>((set, get) => ({
       if (!response.ok) throw new Error('Failed to fetch debts');
 
       const data = await response.json();
-      set({ debts: data || [], isLoading: false });
-    } catch (error: any) {
-      set({ error: error.message, isLoading: false });
+      const debts = Array.isArray(data) ? data : data?.debts;
+      if (!Array.isArray(debts)) throw new Error('Unexpected debts response');
+      set({ debts, isLoading: false });
+    } catch (error) {
+      set({ error: error instanceof Error ? error.message : 'Failed to fetch debts', isLoading: false });
       toast.error('Could not load debts');
     }
   },
@@ -46,15 +48,18 @@ export const useDebtStore = create<DebtState>((set, get) => ({
         throw new Error(errorData.error || 'Failed to add debt');
       }
 
-      const newDebt = await response.json();
+      const result = await response.json();
+      const newDebt = result?.debt ?? result;
+      if (!newDebt || typeof newDebt !== 'object') throw new Error('Unexpected debt response');
       set((state) => ({
         debts: [newDebt, ...state.debts],
         isLoading: false,
       }));
       toast.success('Debt added successfully');
-    } catch (error: any) {
-      set({ error: error.message, isLoading: false });
-      toast.error(error.message);
+    } catch (error) {
+      const message = error instanceof Error ? error.message : 'Failed to add debt';
+      set({ error: message, isLoading: false });
+      toast.error(message);
     }
   },
 
@@ -75,14 +80,15 @@ export const useDebtStore = create<DebtState>((set, get) => ({
       const updatedDebt = await response.json();
       set((state) => ({
         debts: state.debts.map((d) =>
-          (d._id as any).toString() === id ? updatedDebt : d
+          d._id.toString() === id ? updatedDebt : d
         ),
         isLoading: false,
       }));
       toast.success('Debt updated successfully');
-    } catch (error: any) {
-      set({ error: error.message, isLoading: false });
-      toast.error(error.message);
+    } catch (error) {
+      const message = error instanceof Error ? error.message : 'Failed to update debt';
+      set({ error: message, isLoading: false });
+      toast.error(message);
     }
   },
 
@@ -95,10 +101,10 @@ export const useDebtStore = create<DebtState>((set, get) => ({
       if (!response.ok) throw new Error('Failed to delete debt');
 
       set((state) => ({
-        debts: state.debts.filter((d) => (d._id as any).toString() !== id),
+        debts: state.debts.filter((d) => d._id.toString() !== id),
       }));
       toast.success('Debt deleted');
-    } catch (error: any) {
+    } catch {
       toast.error('Could not delete debt');
     }
   },

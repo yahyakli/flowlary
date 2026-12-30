@@ -15,7 +15,7 @@ export function Footer() {
       <div className="mx-auto grid max-w-[1600px] gap-10 px-4 py-12 sm:px-6 md:grid-cols-[1.4fr_0.7fr_1fr] lg:px-8 lg:py-14">
         <div className="max-w-md">
           <Link href="/" className="inline-flex items-center gap-3 rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-evergreen focus-visible:ring-offset-4 dark:focus-visible:ring-[#A8C96D] dark:focus-visible:ring-offset-[#18231F]">
-            <Image src="/flowlary-mark.svg" alt="" width={40} height={40} />
+            <Image src="/flowlary-mark.png" alt="" width={40} height={40} />
             <span className="font-display text-2xl font-semibold tracking-tight text-ink dark:text-[#F1F5EF]">Flowlary</span>
           </Link>
           <p className="mt-4 max-w-sm text-sm leading-6 text-ink/65 dark:text-[#AEBBB1]">

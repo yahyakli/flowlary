@@ -13,7 +13,7 @@ interface ExpenseState {
   deleteExpense: (id: string) => Promise<void>;
 }
 
-export const useExpenseStore = create<ExpenseState>((set, get) => ({
+export const useExpenseStore = create<ExpenseState>((set) => ({
   expenses: [],
   isLoading: true,
   error: null,
@@ -30,10 +30,11 @@ export const useExpenseStore = create<ExpenseState>((set, get) => ({
       
       const data = await response.json();
       // Handle both old array format and new object format with pagination
-      const expenses = Array.isArray(data) ? data : data.expenses;
-      set({ expenses: expenses || [], isLoading: false });
-    } catch (error: any) {
-      set({ error: error.message, isLoading: false });
+      const expenses = Array.isArray(data) ? data : data?.expenses;
+      if (!Array.isArray(expenses)) throw new Error('Unexpected expenses response');
+      set({ expenses, isLoading: false });
+    } catch (error) {
+      set({ error: error instanceof Error ? error.message : 'Failed to fetch expenses', isLoading: false });
       toast.error('Could not load expenses');
     }
   },
@@ -52,15 +53,18 @@ export const useExpenseStore = create<ExpenseState>((set, get) => ({
         throw new Error(errorData.error || 'Failed to add expense');
       }
 
-      const newExpense = await response.json();
+      const result = await response.json();
+      const newExpense = result?.expense ?? result;
+      if (!newExpense || typeof newExpense !== 'object') throw new Error('Unexpected expense response');
       set((state) => ({
         expenses: [newExpense, ...state.expenses],
         isLoading: false,
       }));
       toast.success('Expense added successfully');
-    } catch (error: any) {
-      set({ error: error.message, isLoading: false });
-      toast.error(error.message);
+    } catch (error) {
+      const message = error instanceof Error ? error.message : 'Failed to add expense';
+      set({ error: message, isLoading: false });
+      toast.error(message);
     }
   },
 
@@ -86,9 +90,10 @@ export const useExpenseStore = create<ExpenseState>((set, get) => ({
         isLoading: false,
       }));
       toast.success('Expense updated successfully');
-    } catch (error: any) {
-      set({ error: error.message, isLoading: false });
-      toast.error(error.message);
+    } catch (error) {
+      const message = error instanceof Error ? error.message : 'Failed to update expense';
+      set({ error: message, isLoading: false });
+      toast.error(message);
     }
   },
 
@@ -104,7 +109,7 @@ export const useExpenseStore = create<ExpenseState>((set, get) => ({
         expenses: state.expenses.filter((e) => e._id.toString() !== id),
       }));
       toast.success('Expense deleted');
-    } catch (error: any) {
+    } catch {
       toast.error('Could not delete expense');
     }
   },

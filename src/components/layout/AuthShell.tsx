@@ -19,7 +19,7 @@ export function AuthShell({ eyebrow, title, description, children, footer }: Aut
           <div aria-hidden="true" className="absolute -right-28 -top-20 size-80 rounded-full border border-white/10" />
           <div aria-hidden="true" className="absolute -bottom-32 -left-24 size-96 rounded-full border border-white/10" />
           <Link href="/" className="relative inline-flex items-center gap-3 text-lg font-semibold text-white">
-            <Image src="/flowlary-mark.svg" alt="" width={38} height={38} />
+            <Image src="/flowlary-mark.png" alt="" width={38} height={38} />
             Flowlary
           </Link>
           <div className="relative max-w-md">
@@ -44,7 +44,7 @@ export function AuthShell({ eyebrow, title, description, children, footer }: Aut
         <section className="flex items-center justify-center p-5 sm:p-10 lg:p-14">
           <div className="w-full max-w-md">
             <Link href="/" className="mb-10 inline-flex items-center gap-2 text-sm font-semibold text-evergreen dark:text-[#C7DE78] lg:hidden">
-              <Image src="/flowlary-mark.svg" alt="" width={32} height={32} />
+              <Image src="/flowlary-mark.png" alt="" width={32} height={32} />
               Flowlary
             </Link>
             <p className="text-sm font-semibold text-evergreen dark:text-[#C7DE78]">{eyebrow}</p>

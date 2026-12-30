@@ -55,7 +55,7 @@ export function Navbar() {
               <SheetContent side="left" className="w-72 border-line bg-white p-6 dark:border-[#304239] dark:bg-[#18231F]">
                 <SheetHeader className="mb-8 items-start px-2">
                   <SheetTitle className="flex items-center gap-2 text-xl font-bold">
-                    <Image src="/flowlary-mark.svg" alt="" width={30} height={30} />
+                    <Image src="/flowlary-mark.png" alt="" width={30} height={30} />
                     Flowlary
                   </SheetTitle>
                 </SheetHeader>
@@ -68,7 +68,7 @@ export function Navbar() {
             href={isAuthenticated ? "/dashboard" : "/"}
             className="inline-flex items-center gap-2 text-lg font-bold text-ink transition-colors dark:text-slate-50"
           >
-            <Image src="/flowlary-mark.svg" alt="" width={34} height={34} />
+            <Image src="/flowlary-mark.png" alt="" width={34} height={34} />
             <span className="font-display text-xl font-semibold tracking-tight">Flowlary</span>
           </Link>
         </div>
