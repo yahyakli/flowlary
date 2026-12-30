@@ -1,103 +1,147 @@
 "use client";
 
-import { Lightbulb, AlertTriangle, Trophy, Sparkles } from "lucide-react";
+import { useEffect, useState } from "react";
+import { AlertTriangle, Lightbulb, RefreshCw, Sparkles, TrendingUp } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { Skeleton } from "@/components/ui/skeleton";
 
-interface Insight {
-  type: "tip" | "warning" | "achievement";
-  message: string;
+interface AIInsight {
+  trend: string;
+  anomalies: string[];
+  suggestion: string;
 }
 
-interface AIInsightCardProps {
-  insights?: Insight[];
-}
+export function AIInsightCard() {
+  const [insight, setInsight] = useState<AIInsight | null>(null);
+  const [hasData, setHasData] = useState(true);
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+  const [hasRequested, setHasRequested] = useState(false);
+  const [retryCount, setRetryCount] = useState(0);
 
-const defaultInsights: Insight[] = [
-  {
-    type: "tip",
-    message: "You're spending 12% less on food this month compared to last. Keep it up!",
-  },
-  {
-    type: "warning",
-    message: "Your transport costs increased 18% this week. Consider tracking to identify the cause.",
-  },
-  {
-    type: "achievement",
-    message: "Emergency fund is 65% complete! At current rate, you'll reach your goal 2 months early.",
-  },
-];
+  useEffect(() => {
+    if (!hasRequested) return;
+    const controller = new AbortController();
 
-const iconMap = {
-  tip: Lightbulb,
-  warning: AlertTriangle,
-  achievement: Trophy,
-};
+    async function loadInsight() {
+      setLoading(true);
+      setError(null);
+      try {
+        const refreshParam = retryCount > 0 ? "?refresh=1" : "";
+        const response = await fetch(`/api/ai/insights${refreshParam}`, { signal: controller.signal });
+        const data = await response.json();
+        if (!response.ok) {
+          if (response.status === 429 && typeof data.error === "string") throw new Error(data.error);
+          throw new Error(data.error || "Unable to load AI insights.");
+        }
+        setInsight(data.insight);
+        setHasData(data.hasData !== false);
+      } catch (err) {
+        if (controller.signal.aborted) return;
+        setError(err instanceof Error ? err.message : "Unable to load AI insights.");
+      } finally {
+        if (!controller.signal.aborted) setLoading(false);
+      }
+    }
 
-const styleMap = {
-  tip: {
-    bg: "bg-amber-50 dark:bg-amber-500/10",
-    border: "border-amber-200 dark:border-amber-500/20",
-    icon: "text-amber-500",
-    badge: "bg-amber-100 text-amber-700 dark:bg-amber-500/20 dark:text-amber-300",
-    label: "Smart Tip",
-  },
-  warning: {
-    bg: "bg-red-50 dark:bg-red-500/10",
-    border: "border-red-200 dark:border-red-500/20",
-    icon: "text-red-500",
-    badge: "bg-red-100 text-red-700 dark:bg-red-500/20 dark:text-red-300",
-    label: "Alert",
-  },
-  achievement: {
-    bg: "bg-emerald-50 dark:bg-emerald-500/10",
-    border: "border-emerald-200 dark:border-emerald-500/20",
-    icon: "text-emerald-500",
-    badge: "bg-emerald-100 text-emerald-700 dark:bg-emerald-500/20 dark:text-emerald-300",
-    label: "Achievement",
-  },
-};
+    void loadInsight();
+    return () => controller.abort();
+  }, [hasRequested, retryCount]);
 
-export function AIInsightCard({ insights = defaultInsights }: AIInsightCardProps) {
   return (
-    <div className="rounded-[1.5rem] border border-slate-300 bg-white p-4 shadow-sm transition-all sm:p-6 hover:shadow-md dark:border-slate-700 dark:bg-slate-900/50">
-      <div className="mb-6 flex items-center gap-2">
-        <Sparkles className="size-5 text-violet-500" />
-        <div>
-          <h3 className="text-lg font-semibold text-slate-900 dark:text-slate-50">AI Insights</h3>
-          <p className="mt-1 text-sm text-slate-600 dark:text-slate-400">
-            Personalized observations based on your spending
+    <section className="min-w-0 rounded-[1.5rem] border border-violet-200 bg-white p-4 shadow-sm sm:p-6 dark:border-violet-900/50 dark:bg-slate-900/50">
+      <div className="flex items-start gap-3">
+        <div className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-violet-100 text-violet-600 dark:bg-violet-500/10 dark:text-violet-300">
+          <Sparkles aria-hidden="true" className="size-5" />
+        </div>
+        <div className="min-w-0">
+          <h2 className="text-lg font-semibold text-slate-900 dark:text-slate-50">AI insights</h2>
+          <p className="mt-1 text-sm leading-5 text-slate-600 dark:text-slate-400">
+            A short read of your recorded monthly activity.
           </p>
         </div>
+        {!loading && !error && hasRequested && insight ? (
+          <Button
+            type="button"
+            variant="outline"
+            size="icon"
+            aria-label="Refresh AI insights"
+            title="Refresh AI insights"
+            className="size-10 shrink-0 rounded-xl"
+            onClick={() => setRetryCount((count) => count + 1)}
+          >
+            <RefreshCw aria-hidden="true" className="size-4" />
+          </Button>
+        ) : null}
       </div>
 
-      <div className="space-y-4">
-        {insights.map((insight, index) => {
-          const Icon = iconMap[insight.type];
-          const style = styleMap[insight.type];
-
-          return (
-            <div
-              key={index}
-              className={`rounded-2xl border ${style.border} ${style.bg} p-4 transition-all hover:scale-[1.01]`}
-            >
-              <div className="flex items-start gap-3">
-                <div className={`flex size-9 shrink-0 items-center justify-center rounded-xl ${style.bg}`}>
-                  <Icon className={`size-5 ${style.icon}`} />
-                </div>
-                <div className="flex-1">
-                  <div className="mb-1">
-                    <span className={`inline-block rounded-full px-2.5 py-0.5 text-xs font-semibold ${style.badge}`}>
-                      {style.label}
-                    </span>
-                  </div>
-                  <p className="text-sm font-medium leading-relaxed text-slate-800 dark:text-slate-200">
-                    {insight.message}
-                  </p>
-                </div>
+      {!hasRequested ? (
+        <div className="mt-5 rounded-2xl border border-dashed border-violet-200 bg-violet-50/50 p-4 dark:border-violet-900/40 dark:bg-violet-950/10">
+          <p className="text-sm leading-6 text-slate-700 dark:text-slate-300">
+            Insights are only requested when you choose to review them. Flowlary reuses the saved result when it is still current.
+          </p>
+          <Button type="button" className="mt-3 min-h-10 rounded-xl bg-violet-600 text-white hover:bg-violet-700" onClick={() => setHasRequested(true)}>
+            <Sparkles aria-hidden="true" className="size-4" />
+            Review insights
+          </Button>
+        </div>
+      ) : loading ? (
+        <div className="mt-5 space-y-3" aria-label="Loading AI insights">
+          <Skeleton className="h-20 rounded-2xl" />
+          <Skeleton className="h-24 rounded-2xl" />
+        </div>
+      ) : error ? (
+        <div role="status" className="mt-5 rounded-2xl border border-amber-200 bg-amber-50 p-4 text-sm leading-6 text-amber-900 dark:border-amber-900/50 dark:bg-amber-950/30 dark:text-amber-200">
+          <p>{error.includes("GROQ_API_KEY") ? "AI isn’t configured on the server yet." : error.includes("wait a minute") ? error : "AI insights are temporarily unavailable."}</p>
+          {!error.includes("wait a minute") ? (
+            <Button type="button" variant="outline" size="sm" className="mt-3" onClick={() => setRetryCount((count) => count + 1)}>
+              <RefreshCw aria-hidden="true" className="size-3.5" />
+              Try again
+            </Button>
+          ) : null}
+        </div>
+      ) : !hasData ? (
+        <div className="mt-5 rounded-2xl border border-dashed border-line bg-paper/60 p-4 text-sm leading-6 text-ink/65 dark:border-[#304239] dark:bg-[#202D27]/60 dark:text-[#AEBBB1]">
+          Record some income and expenses to get insights based on your monthly activity.
+        </div>
+      ) : insight ? (
+        <div className="mt-5 space-y-3">
+          <article className="rounded-2xl border border-violet-200 bg-violet-50/80 p-4 dark:border-violet-900/40 dark:bg-violet-950/20">
+            <div className="flex items-start gap-2.5">
+              <TrendingUp aria-hidden="true" className="mt-0.5 size-4 shrink-0 text-violet-600 dark:text-violet-300" />
+              <div>
+                <h3 className="text-xs font-bold uppercase tracking-wide text-violet-700 dark:text-violet-300">Trend</h3>
+                <p className="mt-1 text-sm leading-6 text-slate-800 dark:text-slate-200">{insight.trend}</p>
               </div>
             </div>
-          );
-        })}
-      </div>
-    </div>
+          </article>
+
+          {insight.anomalies.length > 0 ? (
+            <article className="rounded-2xl border border-amber-200 bg-amber-50/80 p-4 dark:border-amber-900/40 dark:bg-amber-950/20">
+              <div className="flex items-start gap-2.5">
+                <AlertTriangle aria-hidden="true" className="mt-0.5 size-4 shrink-0 text-amber-600 dark:text-amber-300" />
+                <div>
+                  <h3 className="text-xs font-bold uppercase tracking-wide text-amber-700 dark:text-amber-300">Worth a look</h3>
+                  <ul className="mt-1 space-y-1 text-sm leading-6 text-slate-800 dark:text-slate-200">
+                    {insight.anomalies.map((anomaly, index) => <li key={`${index}-${anomaly}`}>{anomaly}</li>)}
+                  </ul>
+                </div>
+              </div>
+            </article>
+          ) : null}
+
+          <article className="rounded-2xl border border-emerald-200 bg-emerald-50/80 p-4 dark:border-emerald-900/40 dark:bg-emerald-950/20">
+            <div className="flex items-start gap-2.5">
+              <Lightbulb aria-hidden="true" className="mt-0.5 size-4 shrink-0 text-emerald-700 dark:text-emerald-300" />
+              <div>
+                <h3 className="text-xs font-bold uppercase tracking-wide text-emerald-800 dark:text-emerald-300">Suggestion</h3>
+                <p className="mt-1 text-sm leading-6 text-slate-800 dark:text-slate-200">{insight.suggestion}</p>
+              </div>
+            </div>
+          </article>
+          <p className="text-xs leading-5 text-slate-500 dark:text-slate-400">Informational only, based on data you recorded.</p>
+        </div>
+      ) : null}
+    </section>
   );
 }

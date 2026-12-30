@@ -42,7 +42,9 @@ async function generateInsightForSnapshots(monthlySnapshots: Array<{ month: stri
   }
 }
 
-export async function GET() {
+export function GET(): Promise<Response>
+export function GET(request: Request): Promise<Response>
+export async function GET(request?: Request): Promise<Response> {
   const session = await auth()
   if (!session?.user?.id) {
     return Response.json({ error: 'Unauthorized' }, { status: 401 })
@@ -51,15 +53,35 @@ export async function GET() {
   try {
     await connectDB()
 
-    const freshCache = await AiInsightsCache.findOne({ userId: session.user.id }).lean()
-    if (freshCache && freshCache.createdAt && Date.now() - new Date(freshCache.createdAt).getTime() < 24 * 60 * 60 * 1000) {
-      return Response.json({ insight: freshCache.result, cached: true })
+    const forceRefresh = request
+      ? new URL(request.url).searchParams.get('refresh') === '1'
+      : false
+    const cacheQuery = AiInsightsCache.findOne({ userId: session.user.id })
+    const newestCacheQuery = typeof (cacheQuery as any).sort === 'function'
+      ? (cacheQuery as any).sort({ createdAt: -1 })
+      : cacheQuery
+    const freshCache = await newestCacheQuery.lean()
+    if (freshCache?.createdAt) {
+      const cacheAge = Date.now() - new Date(freshCache.createdAt).getTime()
+      if (forceRefresh && cacheAge < 60_000) {
+        return Response.json(
+          { error: 'Please wait a minute before refreshing insights again.' },
+          { status: 429, headers: { 'Retry-After': '60' } }
+        )
+      }
+      if (!forceRefresh && cacheAge < 24 * 60 * 60 * 1000) {
+        return Response.json({ insight: freshCache.result, cached: true })
+      }
     }
 
     const monthlySnapshots = await MonthlySnapshot.find({ userId: session.user.id })
       .sort({ month: -1 })
       .limit(6)
       .lean()
+
+    if (monthlySnapshots.length === 0) {
+      return Response.json({ insight: null, cached: false, hasData: false })
+    }
 
     const insight = await generateInsightForSnapshots(monthlySnapshots.map((snapshot) => ({
       month: snapshot.month,

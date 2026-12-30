@@ -7,6 +7,8 @@ import { AddIncomeDialog } from "@/components/dashboard/AddIncomeDialog";
 import { SetSalaryDialog } from "@/components/dashboard/SetSalaryDialog";
 import { Skeleton } from "@/components/ui/skeleton";
 import { formatCurrency } from "@/lib/utils/currency";
+import { AIInsightCard } from "@/components/dashboard/AIInsightCard";
+import { AIChatPanel } from "@/components/dashboard/AIChatPanel";
 
 interface DashboardSummary {
   month: string;
@@ -261,6 +263,11 @@ function DashboardPage() {
             )}
           </div>
         </div>
+      </div>
+
+      <div className="grid min-w-0 gap-6 xl:grid-cols-2">
+        <AIInsightCard />
+        <AIChatPanel />
       </div>
 
       <section className="rounded-[2rem] border border-cyan-200 bg-cyan-50/70 p-5 dark:border-cyan-900/60 dark:bg-cyan-950/20 sm:p-6">

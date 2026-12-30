@@ -7,8 +7,16 @@ import { MonthlySnapshot } from '@/lib/db/models/MonthlySnapshot'
 import { LedgerEntry } from '@/lib/db/models/LedgerEntry'
 import { z } from 'zod'
 
+const chatMessageSchema = z.object({
+  role: z.enum(['user', 'assistant']),
+  content: z.string().trim().min(1).max(2000),
+})
+
 const chatRequestSchema = z.object({
-  message: z.string().trim().min(1).max(2000),
+  message: z.string().trim().min(1).max(2000).optional(),
+  messages: z.array(chatMessageSchema).max(12).optional(),
+}).refine((value) => Boolean(value.message || value.messages?.length), {
+  message: 'Enter a message to continue.',
 })
 
 const rateLimitStore = (globalThis as typeof globalThis & {
@@ -86,7 +94,9 @@ export async function POST(request: Request) {
     const result = streamText({
       model,
       system: buildChatSystemPrompt(userContext),
-      messages: [{ role: 'user', content: parsed.message }],
+      messages: parsed.messages?.length
+        ? parsed.messages
+        : [{ role: 'user' as const, content: parsed.message! }],
       temperature: 0.2,
       maxOutputTokens: 400,
     })
