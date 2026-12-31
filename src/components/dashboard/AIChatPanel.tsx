@@ -1,11 +1,14 @@
 "use client";
 
 import { T, useLocale } from "@/components/locale-provider";
-import { FormEvent, useEffect, useRef, useState } from "react";
+import { FormEvent, lazy, Suspense, useEffect, useRef, useState } from "react";
 import { Bot, Send, Sparkles, UserRound } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
 import { AIMessageContent } from "@/components/dashboard/AIMessageContent";
+import { Skeleton } from "@/components/ui/skeleton";
+
+const AIInsightCard = lazy(() => import("@/components/dashboard/AIInsightCard").then(m => ({ default: m.AIInsightCard })));
 
 type ChatRole = "user" | "assistant";
 interface ChatMessage {
@@ -24,15 +27,8 @@ export function AIChatPanel() {
   const [draft, setDraft] = useState("");
   const [isSending, setIsSending] = useState(false);
   const messagesRef = useRef<HTMLDivElement>(null);
-  const sectionRef = useRef<HTMLElement>(null);
-  useEffect(() => {
-    const section = sectionRef.current;
-    const handleWheel = (event: WheelEvent) => {
-      if (!messagesRef.current?.contains(event.target as Node)) event.preventDefault();
-    };
-    section?.addEventListener("wheel", handleWheel, { passive: false });
-    return () => section?.removeEventListener("wheel", handleWheel);
-  }, []);
+  const [view, setView] = useState<"chat" | "insights">("chat");
+  const [openedInsights, setOpenedInsights] = useState(false);
   const [used, setUsed] = useState<number | null>(null);
   const [limit, setLimit] = useState(5);
 
@@ -114,7 +110,7 @@ export function AIChatPanel() {
   }
 
   return (
-    <section ref={sectionRef} className="flex h-[min(680px,calc(100dvh-2rem))] min-h-[440px] min-w-0 flex-col overflow-hidden rounded-[1.5rem] border border-line bg-white shadow-sm dark:border-[#304239] dark:bg-slate-900/50">
+    <section className="flex h-[min(560px,calc(100dvh-2rem))] min-h-[360px] min-w-0 flex-col overflow-hidden rounded-[1.5rem] border border-line bg-white shadow-sm dark:border-[#304239] dark:bg-slate-900/50">
       <div className="flex items-start gap-3 border-b border-line p-4 sm:p-5 dark:border-[#304239]">
         <div className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-evergreen/10 text-evergreen dark:bg-[#A8C96D]/10 dark:text-[#C7DE78]">
           <Sparkles aria-hidden="true" className="size-5" />
@@ -126,6 +122,15 @@ export function AIChatPanel() {
         </div>
       </div>
 
+      <div className="flex gap-2 border-b border-line px-4 py-2 dark:border-[#304239]" aria-label={tr("Ask Flowlary")}>
+        <Button type="button" size="sm" variant={view === "chat" ? "default" : "outline"} aria-pressed={view === "chat"} onClick={() => setView("chat")}>
+          <T>Ask Flowlary</T>
+        </Button>
+        <Button type="button" size="sm" variant={view === "insights" ? "default" : "outline"} aria-pressed={view === "insights"} onClick={() => { setOpenedInsights(true); setView("insights"); }}>
+          <Sparkles aria-hidden="true" className="size-4" /><T>AI insights</T>
+        </Button>
+      </div>
+      <div className={view === "chat" ? "flex min-h-0 flex-1 flex-col" : "hidden"}>
       <div ref={messagesRef} className="min-h-0 flex-1 space-y-3 overflow-x-hidden overflow-y-auto overscroll-contain cursor-ns-resize p-4" role="log" aria-live="polite" aria-label={tr("Conversation with Flowlary AI")}>
         {messages.length === 0 ? (
           <div className="flex min-h-40 flex-col items-center justify-center rounded-2xl border border-dashed border-line bg-paper/60 px-5 text-center dark:border-[#304239] dark:bg-[#202D27]/60">
@@ -188,6 +193,10 @@ export function AIChatPanel() {
         <T> · Enter to send · Ctrl + Enter for a new line</T>
       </p>
       <p className="px-4 pb-3 text-[11px] leading-4 text-ink/50 dark:text-[#9BAAA0]"><T>Uses your latest monthly snapshot and recent ledger entries. Educational only.</T></p>
+      </div>
+      {openedInsights && <div className={view === "insights" ? "min-h-0 flex-1 overflow-y-auto overscroll-contain" : "hidden"}>
+        <Suspense fallback={<Skeleton className="m-4 h-24 rounded-2xl" />}><AIInsightCard embedded /></Suspense>
+      </div>}
     </section>
   );
 }

@@ -3,15 +3,32 @@
 import { MoneyText } from "@/components/money-text";
 import { T, useLocale } from "@/components/locale-provider";
 import { localeTags, type Locale } from "@/lib/i18n/locale";
-import { useEffect, useMemo, useState } from "react";
-import { CategoryBreakdownChart, MonthlyTrendChart } from "@/components/dashboard/DashboardCharts";
-import { BudgetStatus } from "@/components/dashboard/BudgetStatus";
+import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
+import dynamic from "next/dynamic";
 import { AddIncomeDialog } from "@/components/dashboard/AddIncomeDialog";
 import { SetSalaryDialog } from "@/components/dashboard/SetSalaryDialog";
 import { Skeleton } from "@/components/ui/skeleton";
 import { formatCurrency } from "@/lib/utils/currency";
-import { AIInsightCard } from "@/components/dashboard/AIInsightCard";
-import { AIChatPanel } from "@/components/dashboard/AIChatPanel";
+
+const ChartLoading = () => <Skeleton className="h-[280px] rounded-3xl" />;
+const CategoryBreakdownChart = dynamic(() => import("@/components/dashboard/DashboardCharts").then(m => m.CategoryBreakdownChart), { ssr: false, loading: ChartLoading });
+const MonthlyTrendChart = dynamic(() => import("@/components/dashboard/DashboardCharts").then(m => m.MonthlyTrendChart), { ssr: false, loading: ChartLoading });
+const AIChatPanel = dynamic(() => import("@/components/dashboard/AIChatPanel").then(m => m.AIChatPanel), { ssr: false, loading: () => <Skeleton className="h-64 rounded-3xl" /> });
+const BudgetStatus = dynamic(() => import("@/components/dashboard/BudgetStatus").then(m => m.BudgetStatus), { ssr: false, loading: () => <Skeleton className="h-24 rounded-3xl" /> });
+
+function ViewportSection({ children }: { children: ReactNode }) {
+  const ref = useRef<HTMLDivElement>(null);
+  const [visible, setVisible] = useState(false);
+  useEffect(() => {
+    if (!ref.current || typeof IntersectionObserver === "undefined") { setVisible(true); return; }
+    const observer = new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting) { setVisible(true); observer.disconnect(); }
+    }, { rootMargin: "400px" });
+    observer.observe(ref.current);
+    return () => observer.disconnect();
+  }, []);
+  return <div ref={ref}>{visible ? children : <div className="h-16" aria-hidden="true" />}</div>;
+}
 
 interface DashboardSummary {
   month: string;
@@ -50,11 +67,17 @@ function monthOptions(locale: Locale = "en") {
 function DashboardPage() {
   const { locale } = useLocale();
   const [revision, setRevision] = useState(0);
-  const [selectedMonth, setSelectedMonth] = useState<string>("");
-  const [summary, setSummary] = useState<DashboardSummary | null>(null);
+  const [selectedMonth, setSelectedMonth] = useState(() => {
+    const now = new Date();
+    return `${now.getUTCFullYear()}-${String(now.getUTCMonth() + 1).padStart(2, "0")}`;
+  });
+  const [loadedSummary, setSummary] = useState<DashboardSummary | null>(null);
+  const summary = loadedSummary?.month === selectedMonth ? loadedSummary : null;
   const [trend, setTrend] = useState<TrendPoint[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
+  const [planError, setPlanError] = useState(false);
+  const [trendError, setTrendError] = useState(false);
   const [monthlyPlan, setMonthlyPlan] = useState<MonthlyPlan>({
     expectedIncome: 0,
     debtPayments: 0,
@@ -62,62 +85,36 @@ function DashboardPage() {
   });
 
   useEffect(() => {
-    const months = monthOptions();
-    const latestMonth = months[0]?.split(":")[0] ?? "";
-    setSelectedMonth(latestMonth);
-  }, []);
+    const controller = new AbortController();
+    setLoading(true);
+    setError(null);
+    void fetch(`/api/dashboard?month=${selectedMonth}`, { signal: controller.signal })
+      .then(response => { if (!response.ok) throw new Error("Unable to load dashboard data."); return response.json(); })
+      .then(data => { if (!controller.signal.aborted) setSummary(data); })
+      .catch(() => { if (!controller.signal.aborted) setError("Unable to load dashboard data."); })
+      .finally(() => { if (!controller.signal.aborted) setLoading(false); });
+    return () => controller.abort();
+  }, [selectedMonth, revision]);
 
   useEffect(() => {
-    if (!selectedMonth) return;
-
-    async function loadDashboard() {
-      setLoading(true);
-      setError(null);
-
-      try {
-        const [summaryResponse, trendResponse, salaryResponse, debtsResponse, goalsResponse] = await Promise.all([
-          fetch(`/api/dashboard?month=${selectedMonth}`),
-          fetch(`/api/dashboard/trend?months=6`),
-          fetch("/api/salary"),
-          fetch("/api/debts"),
-          fetch("/api/goals"),
-        ]);
-
-        if (!summaryResponse.ok || !trendResponse.ok || !salaryResponse.ok || !debtsResponse.ok || !goalsResponse.ok) {
-          throw new Error("Unable to load dashboard data.");
-        }
-
-        const summaryData = await summaryResponse.json();
-        const trendData = await trendResponse.json();
-        const salaryData = await salaryResponse.json();
-        const debtsData = await debtsResponse.json();
-        const goalsData = await goalsResponse.json();
-
-        const debts = debtsData.debts ?? [];
-        const goals = Array.isArray(goalsData) ? goalsData : [];
-
-        setSummary(summaryData);
-        setTrend(trendData);
-        setMonthlyPlan({
-          expectedIncome: salaryData.salary?.amount ?? 0,
-          debtPayments: debts
-            .filter((debt: { isCompleted?: boolean }) => !debt.isCompleted)
-            .reduce((sum: number, debt: { monthlyPayment?: number }) => sum + (debt.monthlyPayment ?? 0), 0),
-          goalContributions: goals
-            .filter((goal: { isCompleted?: boolean }) => !goal.isCompleted)
-            .reduce((sum: number, goal: { monthlyContribution?: number }) => sum + (goal.monthlyContribution ?? 0), 0),
-        });
-      } catch (err) {
-        setError(err instanceof Error ? err.message : "Unable to load dashboard data.");
-        setSummary(null);
-        setTrend([]);
-      } finally {
-        setLoading(false);
-      }
-    }
-
-    loadDashboard();
-  }, [selectedMonth, revision]);
+    const controller = new AbortController();
+    setPlanError(false);
+    setTrendError(false);
+    const get = async (url: string) => {
+      const response = await fetch(url, { signal: controller.signal });
+      if (!response.ok) throw new Error("Unable to load dashboard data.");
+      return response.json();
+    };
+    void get("/api/dashboard/trend?months=6").then(data => {
+      if (!controller.signal.aborted) setTrend(data);
+    }).catch(() => { if (!controller.signal.aborted) setTrendError(true); });
+    void get("/api/dashboard/plan")
+      .then((data: MonthlyPlan) => {
+        if (controller.signal.aborted) return;
+        setMonthlyPlan(data);
+      }).catch(() => { if (!controller.signal.aborted) setPlanError(true); });
+    return () => controller.abort();
+  }, [revision]);
 
   const categoryData = useMemo(() => {
     if (!summary?.expenseByCategory) return [];
@@ -131,7 +128,7 @@ function DashboardPage() {
       .sort((a, b) => b.value - a.value);
   }, [summary]);
 
-  const monthOptionsList = monthOptions(locale);
+  const monthOptionsList = useMemo(() => monthOptions(locale), [locale]);
 
   const stats = [
     {
@@ -156,7 +153,7 @@ function DashboardPage() {
     },
   ];
 
-  if (loading && !summary) {
+  if (loading && !loadedSummary) {
     return (
       <section className="space-y-8">
         <div className="rounded-[2rem] border border-slate-200 bg-white p-4 shadow-sm sm:p-6 dark:border-slate-800 dark:bg-slate-900/50">
@@ -228,7 +225,7 @@ function DashboardPage() {
 
       {error ? (
         <div className="rounded-[2rem] border border-amber-200 bg-amber-50 p-4 text-sm text-amber-800 sm:p-6 dark:border-amber-900/50 dark:bg-amber-950/30 dark:text-amber-300">
-          {error}
+          {error} <button type="button" className="ms-2 underline" onClick={() => setRevision(v => v + 1)}><T>Try again</T></button>
         </div>
       ) : null}
 
@@ -259,7 +256,9 @@ function DashboardPage() {
             </div>
           </div>
           <div className="mt-4">
-            {trend.length > 0 ? (
+            {trendError ? (
+              <button type="button" className="text-sm underline" onClick={() => setRevision(v => v + 1)}><T>Try again</T></button>
+            ) : trend.length > 0 ? (
               <MonthlyTrendChart data={trend} />
             ) : (
               <div className="flex h-[280px] items-center justify-center rounded-3xl border border-dashed border-slate-300 bg-slate-50/60 text-sm text-slate-500 dark:border-slate-700 dark:bg-slate-900/40"><T>
@@ -270,10 +269,7 @@ function DashboardPage() {
         </div>
       </div>
 
-      <div className="grid min-w-0 gap-6 xl:grid-cols-2">
-        <AIInsightCard />
-        <AIChatPanel />
-      </div>
+      <ViewportSection><AIChatPanel /></ViewportSection>
 
       <section className="rounded-[2rem] border border-cyan-200 bg-cyan-50/70 p-5 dark:border-cyan-900/60 dark:bg-cyan-950/20 sm:p-6">
         <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
@@ -286,7 +282,7 @@ function DashboardPage() {
           </div>
           <SetSalaryDialog />
         </div>
-        <div className="mt-5 grid grid-cols-1 gap-3 min-[390px]:grid-cols-2 sm:gap-4 xl:grid-cols-4">
+        {planError ? <button type="button" className="mt-4 text-sm underline" onClick={() => setRevision(v => v + 1)}><T>Try again</T></button> : <div className="mt-5 grid grid-cols-1 gap-3 min-[390px]:grid-cols-2 sm:gap-4 xl:grid-cols-4">
           {[
             { label: "Expected salary", value: monthlyPlan.expectedIncome },
             { label: "Planned debt payments", value: monthlyPlan.debtPayments },
@@ -301,10 +297,10 @@ function DashboardPage() {
               <p className="finance-value mt-2 text-slate-900 dark:text-slate-50"><MoneyText value={formatCurrency(item.value)} /></p>
             </div>
           ))}
-        </div>
+        </div>}
       </section>
 
-      {selectedMonth ? <BudgetStatus month={selectedMonth} /> : null}
+      {selectedMonth ? <ViewportSection><BudgetStatus key={`${selectedMonth}-${revision}`} month={selectedMonth} /></ViewportSection> : null}
     </section>
   );
 }

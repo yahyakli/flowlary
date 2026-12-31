@@ -14,6 +14,7 @@ export async function GET(request: Request) {
   }
 
   await connectDB();
+  const userId = session.user.id;
 
   const url = new URL(request.url);
   let monthsParam = url.searchParams.get('months');
@@ -31,9 +32,12 @@ export async function GET(request: Request) {
   const snapshots = typeof (findQuery as any).exec === 'function' ? await (findQuery as any).exec() : await findQuery;
 
   const map = new Map<string, any>();
-  for (const raw of snapshots || []) {
-    const s = await refreshSnapshot(session.user.id, raw);
-    map.set(s.month, s);
+  // Older snapshots may require a ledger rebuild. Bound concurrent rebuilds
+  // while avoiding a full database round trip sequence for every month.
+  const rows: Array<{ _id?: unknown; month: string; totalsVersion?: number }> = snapshots || [];
+  for (let i = 0; i < rows.length; i += 3) {
+    const refreshed = await Promise.all(rows.slice(i, i + 3).map(raw => refreshSnapshot(userId, raw)));
+    for (const snapshot of refreshed) map.set(snapshot.month, snapshot);
   }
 
   const results = monthsList.map((m) => {

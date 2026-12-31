@@ -12,7 +12,7 @@ interface AIInsight {
   suggestion: string;
 }
 
-export function AIInsightCard() {
+export function AIInsightCard({ embedded = false }: { embedded?: boolean }) {
   const { t: tr, locale } = useLocale();
   const [insight, setInsight] = useState<AIInsight | null>(null);
   const [hasData, setHasData] = useState(true);
@@ -56,7 +56,7 @@ export function AIInsightCard() {
   }, [hasRequested, retryCount, locale]);
 
   return (
-    <section className="min-w-0 rounded-[1.5rem] border border-violet-200 bg-white p-4 shadow-sm sm:p-6 dark:border-violet-900/50 dark:bg-slate-900/50">
+    <section className={embedded ? "min-w-0 p-4 sm:p-5" : "min-w-0 rounded-[1.5rem] border border-violet-200 bg-white p-4 shadow-sm sm:p-6 dark:border-violet-900/50 dark:bg-slate-900/50"}>
       <div className="flex items-start gap-3">
         <div className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-violet-100 text-violet-600 dark:bg-violet-500/10 dark:text-violet-300">
           <Sparkles aria-hidden="true" className="size-5" />
