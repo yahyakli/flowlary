@@ -1,5 +1,6 @@
 "use client";
 
+import { MoneyText } from "@/components/money-text";
 import { T, useLocale } from "@/components/locale-provider";
 import { formatDateTime } from "@/lib/utils/dateTime";
 import { useExpenseStore } from "@/store/useExpenseStore";
@@ -179,7 +180,7 @@ export function RecentTransactions({
                   }`}
                 >
                   <T>{!hideGainIndicators && isIncome ? "+" : ""}</T>
-                  <span className="tabular-nums">{formatCurrency(Math.abs(transaction.amount))}</span>
+                  <span className="tabular-nums"><MoneyText value={formatCurrency(Math.abs(transaction.amount))} /></span>
                 </span>
               </div>
               

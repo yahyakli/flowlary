@@ -1,5 +1,6 @@
 "use client";
 
+import { MoneyText } from "@/components/money-text";
 import { T, useLocale } from "@/components/locale-provider";
 import { formatDateTime, formatMonthYear } from "@/lib/utils/dateTime";
 
@@ -361,7 +362,7 @@ export default function HistoryPage() {
                   <div className="flex items-center justify-between sm:justify-end gap-6">
                     <div className="text-start sm:text-end">
                       <p className="finance-value finance-value-compact text-slate-900 dark:text-slate-50">
-                        {formatCurrency(cycle.total)}
+                        <MoneyText value={formatCurrency(cycle.total)} />
                       </p>
                       <p className="text-xs text-slate-500"><T>Total Spent</T></p>
                     </div>
@@ -379,16 +380,16 @@ export default function HistoryPage() {
               <div>
                 <p className="text-sm text-slate-500"><T>Highest spending month</T></p>
                 <p className="text-lg font-bold text-slate-900 dark:text-slate-50">{localizeCycle(globalStats.highestMonth.name)}</p>
-                <p className="finance-value finance-value-compact mt-1 text-rose-600 dark:text-rose-400">{formatCurrency(globalStats.highestMonth.amount)}</p>
+                <p className="finance-value finance-value-compact mt-1 text-rose-600 dark:text-rose-400"><MoneyText value={formatCurrency(globalStats.highestMonth.amount)} /></p>
               </div>
               <div>
                 <p className="text-sm text-slate-500"><T>Lowest spending month</T></p>
                 <p className="text-lg font-bold text-slate-900 dark:text-slate-50">{localizeCycle(globalStats.lowestMonth.name)}</p>
-                <p className="finance-value finance-value-compact mt-1 text-emerald-700 dark:text-emerald-400">{formatCurrency(globalStats.lowestMonth.amount)}</p>
+                <p className="finance-value finance-value-compact mt-1 text-emerald-700 dark:text-emerald-400"><MoneyText value={formatCurrency(globalStats.lowestMonth.amount)} /></p>
               </div>
               <div className="pt-4 border-t border-slate-100 dark:border-slate-800">
                 <p className="text-sm font-bold text-slate-900 dark:text-slate-50"><T>Lifetime Savings</T></p>
-                <p className="finance-value mt-2 text-evergreen dark:text-[#C7DE78]">{formatCurrency(globalStats.lifetimeSavings)}</p>
+                <p className="finance-value mt-2 text-evergreen dark:text-[#C7DE78]"><MoneyText value={formatCurrency(globalStats.lifetimeSavings)} /></p>
               </div>
             </div>
           </div>

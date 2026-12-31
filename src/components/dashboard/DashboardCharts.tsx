@@ -1,4 +1,5 @@
 import { T, useLocale } from "@/components/locale-provider";
+import { MoneyText } from "@/components/money-text";
 import { ResponsiveContainer, PieChart, Pie, Cell, Tooltip, CartesianGrid, LineChart, Line, XAxis, YAxis, BarChart, Bar } from 'recharts'
 import { formatCurrency } from '@/lib/utils/currency'
 
@@ -21,7 +22,7 @@ export function CategoryBreakdownChart({ data }: { data: Array<{ name: string; v
               <Cell key={entry.name} fill={entry.color} />
             ))}
           </Pie>
-          <Tooltip formatter={(value: any) => formatCurrency(Number(value ?? 0))} />
+          <Tooltip formatter={(value: any) => <MoneyText value={formatCurrency(Number(value ?? 0))} />} />
         </PieChart>
       </ResponsiveContainer>
     </div>
@@ -48,7 +49,7 @@ export function MonthlyTrendChart({ data }: { data: Array<{ month: string; total
               ? new Intl.DateTimeFormat(locale, { month: "short", timeZone: "UTC" }).format(new Date(value + "-15T12:00:00Z"))
               : value} />
           <YAxis width={42} tick={{ fontSize: 10 }} tickLine={false} axisLine={false} />
-          <Tooltip formatter={(value: any) => formatCurrency(Number(value ?? 0))} />
+          <Tooltip formatter={(value: any) => <MoneyText value={formatCurrency(Number(value ?? 0))} />} />
           <Bar dataKey="totalIncome" name={t("Total Income")} fill="#f97316" radius={[8, 8, 0, 0]} />
           <Bar dataKey="totalExpenses" name={t("Total Expenses")} fill="#8b5cf6" radius={[8, 8, 0, 0]} />
         </BarChart>

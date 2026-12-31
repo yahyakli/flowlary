@@ -1,5 +1,6 @@
 "use client";
 
+import { MoneyText } from "@/components/money-text";
 import { T } from "@/components/locale-provider";
 import { formatCurrency } from "@/lib/mock-data";
 import { CheckCircle2, AlertCircle } from "lucide-react";
@@ -47,10 +48,10 @@ export function BudgetOverview({ summary }: BudgetOverviewProps) {
       <div className="mb-6">
         <div className="mb-2 flex justify-between text-sm">
           <span className="font-medium tabular-nums text-slate-700 dark:text-slate-300">
-            {formatCurrency(totalExpenses)}<T> spent
+            <MoneyText value={formatCurrency(totalExpenses)} /><T> spent
           </T></span>
           <span className="font-semibold tabular-nums text-slate-900 dark:text-slate-50">
-            {formatCurrency(summary.salary)}
+            <MoneyText value={formatCurrency(summary.salary)} />
           </span>
         </div>
         <div className="h-4 overflow-hidden rounded-full bg-slate-100 dark:bg-slate-800">
@@ -77,7 +78,7 @@ export function BudgetOverview({ summary }: BudgetOverviewProps) {
             <div>
               <p className="text-xs font-medium text-slate-700 dark:text-slate-400"><T>Fixed Expenses</T></p>
               <p className="finance-value finance-value-compact mt-1 text-slate-900 dark:text-slate-50">
-                {formatCurrency(summary.fixedExpenses)}
+                <MoneyText value={formatCurrency(summary.fixedExpenses)} />
               </p>
             </div>
             <div className="rounded-full bg-cyan-100 px-3 py-1.5 dark:bg-cyan-500/10">
@@ -93,7 +94,7 @@ export function BudgetOverview({ summary }: BudgetOverviewProps) {
             <div>
               <p className="text-xs font-medium text-slate-700 dark:text-slate-400"><T>Variable Spending</T></p>
               <p className="finance-value finance-value-compact mt-1 text-slate-900 dark:text-slate-50">
-                {formatCurrency(summary.variableExpenses)}
+                <MoneyText value={formatCurrency(summary.variableExpenses)} />
               </p>
             </div>
             <div className="rounded-full bg-violet-100 px-3 py-1.5 dark:bg-violet-500/10">
@@ -109,7 +110,7 @@ export function BudgetOverview({ summary }: BudgetOverviewProps) {
             <div>
               <p className="text-xs font-medium text-slate-700 dark:text-slate-400"><T>Savings</T></p>
               <p className="finance-value finance-value-compact mt-1 text-slate-900 dark:text-slate-50">
-                {formatCurrency(summary.savingsContributions)}
+                <MoneyText value={formatCurrency(summary.savingsContributions)} />
               </p>
             </div>
             <div className="rounded-full bg-emerald-100 px-3 py-1.5 dark:bg-emerald-500/10">
@@ -125,7 +126,7 @@ export function BudgetOverview({ summary }: BudgetOverviewProps) {
             <div>
               <p className="text-xs font-medium text-slate-700 dark:text-slate-400"><T>Debt Payments</T></p>
               <p className="finance-value finance-value-compact mt-1 text-slate-900 dark:text-slate-50">
-                {formatCurrency(summary.debtPayments)}
+                <MoneyText value={formatCurrency(summary.debtPayments)} />
               </p>
             </div>
             <div className="rounded-full bg-amber-100 px-3 py-1.5 dark:bg-amber-500/10">

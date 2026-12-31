@@ -1,5 +1,6 @@
 "use client";
 
+import { MoneyText } from "@/components/money-text";
 import { formatCurrency } from "@/lib/mock-data";
 import { Wallet, TrendingUp, PiggyBank, DollarSign, ArrowUpRight, ArrowDownRight } from "lucide-react";
 
@@ -101,7 +102,7 @@ export function SummaryCards({ summary }: SummaryCardsProps) {
                 {card.title}
               </p>
               <p className="finance-value mt-2 text-slate-900 dark:text-slate-50">
-                {formatCurrency(card.value, summary.currency)}
+                <MoneyText value={formatCurrency(card.value, summary.currency)} />
               </p>
               <p className="mt-2 text-xs text-slate-600 dark:text-slate-400">
                 {card.description}

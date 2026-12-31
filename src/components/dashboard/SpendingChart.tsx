@@ -1,6 +1,7 @@
 "use client";
 
 import { T } from "@/components/locale-provider";
+import { MoneyText } from "@/components/money-text";
 import {
   BarChart,
   Bar,
@@ -70,7 +71,7 @@ export function SpendingChart({ data }: SpendingChartProps) {
                 dx={-8}
               />
               <Tooltip
-                formatter={(value: unknown) => typeof value === 'number' ? formatCurrency(value) : String(value)}
+                formatter={(value: unknown) => typeof value === 'number' ? <MoneyText value={formatCurrency(value)} /> : String(value)}
                 contentStyle={{
                   backgroundColor: 'hsl(0 0% 100%)',
                   border: '1px solid hsl(214.3 31.8% 85%)',

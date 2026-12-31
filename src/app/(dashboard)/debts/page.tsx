@@ -1,5 +1,6 @@
 "use client";
 
+import { MoneyText } from "@/components/money-text";
 import { T, useLocale } from "@/components/locale-provider";
 import { monthsRemaining } from "@/lib/i18n/translate";
 import { useEffect, useMemo, useState } from "react";
@@ -132,7 +133,7 @@ export default function DebtsPage() {
           </div>
           <p className="text-sm font-medium text-slate-600 dark:text-slate-400"><T>Total Outstanding</T></p>
           <h3 className="finance-value mt-2 text-slate-900 dark:text-slate-50">
-            {formatCurrencyMock(stats.totalDebt)}
+            <MoneyText value={formatCurrencyMock(stats.totalDebt)} />
           </h3>
         </div>
 
@@ -142,7 +143,7 @@ export default function DebtsPage() {
           </div>
           <p className="text-sm font-medium text-slate-600 dark:text-slate-400"><T>Monthly Commitment</T></p>
           <h3 className="finance-value mt-2 text-slate-900 dark:text-slate-50">
-            {formatCurrencyMock(stats.totalMonthly)}
+            <MoneyText value={formatCurrencyMock(stats.totalMonthly)} />
           </h3>
         </div>
 
@@ -205,10 +206,10 @@ export default function DebtsPage() {
                       </div>
                       <div className="text-start sm:text-end">
                         <p className="finance-value finance-value-compact text-slate-900 dark:text-slate-50">
-                          {formatCurrencyMock(debt.currentBalance)}
+                          <MoneyText value={formatCurrencyMock(debt.currentBalance)} />
                         </p>
                         <p className="text-xs text-slate-600 dark:text-slate-400"><T>
-                          of </T>{formatCurrencyMock(debt.originalAmount)}
+                          of </T><MoneyText value={formatCurrencyMock(debt.originalAmount)} />
                         </p>
                       </div>
                     </div>
@@ -219,7 +220,7 @@ export default function DebtsPage() {
                           {Math.min(100, Math.max(0, progress)).toFixed(0)}<T>% Paid Off
                         </T></span>
                         <span className="text-slate-500">
-                          {formatCurrencyMock(paidOff)}<T> paid
+                          <MoneyText value={formatCurrencyMock(paidOff)} /><T> paid
                         </T></span>
                       </div>
                       <div className="h-2 rounded-full bg-slate-100 dark:bg-slate-800">
@@ -234,7 +235,7 @@ export default function DebtsPage() {
                       <div className="flex items-center gap-2">
                         <Calendar className="size-4 text-slate-400" />
                         <span className="min-w-0 text-xs font-medium text-slate-700 sm:text-sm dark:text-slate-300">
-                          {formatCurrencyMock(debt.monthlyPayment)}<T>/mo
+                          <MoneyText value={formatCurrencyMock(debt.monthlyPayment)} /><T>/mo
                           </T>{monthsLeft !== Infinity && (
                             <span className="ms-1.5 text-slate-500">
                               · {monthsRemaining(monthsLeft, locale)}</span>
@@ -325,9 +326,9 @@ export default function DebtsPage() {
               <div className="rounded-2xl bg-slate-50 p-4 dark:bg-slate-950/50">
                 <p className="text-sm font-semibold text-slate-900 dark:text-slate-50"><T>Total Paid So Far</T></p>
                 <p className="finance-value mt-1 text-emerald-700 dark:text-emerald-400">
-                  {formatCurrencyMock(
+                  <MoneyText value={formatCurrencyMock(
                     debts.reduce((acc, d) => acc + (d.totalAmount - d.remainingAmount), 0)
-                  )}
+                  )} />
                 </p>
               </div>
               <div className="rounded-2xl bg-slate-50 p-4 dark:bg-slate-950/50">
@@ -345,7 +346,7 @@ export default function DebtsPage() {
             <h4 className="font-bold text-slate-900 dark:text-slate-50"><T>Your highest APR debt</T></h4>
             {highestAprDebt ? (
               <p className="mt-2 text-sm leading-6 text-slate-600 dark:text-slate-400">
-                <span className="font-semibold text-slate-900 dark:text-slate-100">{highestAprDebt.title}</span><T> has the highest listed interest rate at </T>{highestAprDebt.interestRate}<T>% APR, with </T>{formatCurrencyMock(highestAprDebt.currentBalance)}<T> remaining and a listed monthly payment of </T>{formatCurrencyMock(highestAprDebt.monthlyPayment)}.
+                <span className="font-semibold text-slate-900 dark:text-slate-100">{highestAprDebt.title}</span><T> has the highest listed interest rate at </T>{highestAprDebt.interestRate}<T>% APR, with </T><MoneyText value={formatCurrencyMock(highestAprDebt.currentBalance)} /><T> remaining and a listed monthly payment of </T><MoneyText value={formatCurrencyMock(highestAprDebt.monthlyPayment)} />.
               </p>
             ) : (
               <p className="mt-2 text-sm leading-6 text-slate-600 dark:text-slate-400"><T>

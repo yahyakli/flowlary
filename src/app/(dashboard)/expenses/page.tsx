@@ -1,5 +1,6 @@
 "use client";
 
+import { MoneyText } from "@/components/money-text";
 import { T, useLocale } from "@/components/locale-provider";
 import { formatMonthName } from "@/lib/utils/dateTime";
 import { useState, useEffect, useMemo } from "react";
@@ -223,7 +224,7 @@ export default function ExpensesPage() {
           </div>
           <p className="min-h-10 text-sm font-medium leading-5 text-slate-600 dark:text-slate-400"><T>Total Expenses</T> · {formatMonthName(now, locale)}</p>
           <h3 className="finance-value mt-2 text-slate-900 dark:text-slate-50">
-            {formatCurrency(totalExpenses)}
+            <MoneyText value={formatCurrency(totalExpenses)} />
           </h3>
         </div>
 
@@ -233,7 +234,7 @@ export default function ExpensesPage() {
           </div>
           <p className="min-h-10 text-sm font-medium leading-5 text-slate-600 dark:text-slate-400"><T>Fixed Commitments</T> · {formatMonthName(now, locale)}</p>
           <h3 className="finance-value mt-2 text-slate-900 dark:text-slate-50">
-            {formatCurrency(fixedExpenses)}
+            <MoneyText value={formatCurrency(fixedExpenses)} />
           </h3>
         </div>
 
@@ -243,7 +244,7 @@ export default function ExpensesPage() {
           </div>
           <p className="min-h-10 text-sm font-medium leading-5 text-slate-600 dark:text-slate-400"><T>Variable Spending</T> · {formatMonthName(now, locale)}</p>
           <h3 className="finance-value mt-2 text-slate-900 dark:text-slate-50">
-            {formatCurrency(variableExpenses)}
+            <MoneyText value={formatCurrency(variableExpenses)} />
           </h3>
         </div>
       </div>
@@ -294,7 +295,7 @@ export default function ExpensesPage() {
             <h4 className="font-bold text-slate-900 dark:text-slate-50"><T>This month&apos;s spending</T></h4>
             {largestCategory ? (
               <p className="mt-2 text-sm leading-6 text-slate-600 dark:text-slate-400">
-                <span className="font-semibold text-slate-900 dark:text-slate-100">{largestCategory.category}</span><T> is your largest recorded category at </T>{formatCurrency(largestCategory.amount)}<T>{totalExpenses > 0 ? ` (${Math.round((largestCategory.amount / totalExpenses) * 100)}% of this month’s expenses).` : "."}</T>
+                <span className="font-semibold text-slate-900 dark:text-slate-100">{largestCategory.category}</span><T> is your largest recorded category at </T><MoneyText value={formatCurrency(largestCategory.amount)} /><T>{totalExpenses > 0 ? ` (${Math.round((largestCategory.amount / totalExpenses) * 100)}% of this month’s expenses).` : "."}</T>
               </p>
             ) : (
                 <p className="mt-2 text-sm leading-6 text-slate-600 dark:text-slate-400">

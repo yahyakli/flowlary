@@ -1,5 +1,6 @@
 "use client";
 
+import { MoneyText } from "@/components/money-text";
 import { T, useLocale } from "@/components/locale-provider";
 import { monthsRemaining } from "@/lib/i18n/translate";
 import { formatCurrency } from "@/lib/mock-data";
@@ -96,7 +97,7 @@ export function SavingsGoalsProgress({ goals }: SavingsGoalsProgressProps) {
                       {goal.title}
                     </p>
                     <p className="text-xs tabular-nums text-slate-600 dark:text-slate-400">
-                      {formatCurrency(goal.savedAmount)}<T> of </T>{formatCurrency(goal.targetAmount)}
+                      <MoneyText value={formatCurrency(goal.savedAmount)} /><T> of </T><MoneyText value={formatCurrency(goal.targetAmount)} />
                     </p>
                   </div>
                 </div>
@@ -156,10 +157,10 @@ export function SavingsGoalsProgress({ goals }: SavingsGoalsProgressProps) {
                 </div>
                 <div className="flex items-center gap-1.5">
                   <TrendingUp className="size-3.5" />
-                  <span className="tabular-nums">{formatCurrency(goal.monthlyContribution)}<T>/mo</T></span>
+                  <span className="tabular-nums"><MoneyText value={formatCurrency(goal.monthlyContribution)} /><T>/mo</T></span>
                 </div>
                 <div className="ms-auto max-w-full break-words text-end font-medium tabular-nums">
-                  {remaining > 0 ? <>{formatCurrency(remaining)} {t("remaining")}</> : t("Completed")}
+                  {remaining > 0 ? <><MoneyText value={formatCurrency(remaining)} /> {t("remaining")}</> : t("Completed")}
                 </div>
               </div>
             </div>

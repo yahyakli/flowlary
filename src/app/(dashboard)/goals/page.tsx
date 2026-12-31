@@ -1,5 +1,6 @@
 "use client";
 
+import { MoneyText } from "@/components/money-text";
 import { T } from "@/components/locale-provider";
 import { useEffect, useMemo, useState } from "react";
 import { SavingsGoalsProgress } from "@/components/dashboard/SavingsGoalsProgress";
@@ -144,7 +145,7 @@ export default function GoalsPage() {
           </div>
           <p className="text-xs font-medium text-slate-600 dark:text-slate-400"><T>Total Saved</T></p>
           <h3 className="finance-value mt-2 text-slate-900 dark:text-slate-50">
-            {formatCurrency(stats.totalSaved)}
+            <MoneyText value={formatCurrency(stats.totalSaved)} />
           </h3>
         </div>
 
@@ -164,7 +165,7 @@ export default function GoalsPage() {
           </div>
           <p className="text-xs font-medium text-slate-600 dark:text-slate-400"><T>Planned Monthly Contribution</T></p>
           <h3 className="finance-value mt-2 text-slate-900 dark:text-slate-50">
-            {formatCurrency(stats.monthlyTotal)}
+            <MoneyText value={formatCurrency(stats.monthlyTotal)} />
           </h3>
         </div>
 
@@ -204,7 +205,7 @@ export default function GoalsPage() {
                     <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between sm:gap-4">
                       <div>
                         <p className="text-base font-semibold text-slate-900 dark:text-slate-50">{goal.title}</p>
-                        <p className="mt-1 text-sm tabular-nums text-slate-500">{formatCurrency(goal.currentSaved)}<T> of </T>{formatCurrency(goal.targetAmount)}</p>
+                        <p className="mt-1 text-sm tabular-nums text-slate-500"><MoneyText value={formatCurrency(goal.currentSaved)} /><T> of </T><MoneyText value={formatCurrency(goal.targetAmount)} /></p>
                       </div>
                       <div className="self-start rounded-full bg-white px-3 py-1 text-sm font-semibold text-slate-700 shadow-sm dark:bg-slate-900 dark:text-slate-300">
                         {progress.toFixed(0)}%
@@ -214,7 +215,7 @@ export default function GoalsPage() {
                       <div className="h-2.5 rounded-full bg-gradient-to-r from-violet-500 to-cyan-500" style={{ width: `${Math.min(100, progress)}%` }} />
                     </div>
                     <div className="mt-4 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-                      <div className="text-sm tabular-nums text-slate-500">{formatCurrency(remaining)}<T> remaining</T></div>
+                      <div className="text-sm tabular-nums text-slate-500"><MoneyText value={formatCurrency(remaining)} /><T> remaining</T></div>
                       <button
                         type="button"
                         disabled={pendingId === id}

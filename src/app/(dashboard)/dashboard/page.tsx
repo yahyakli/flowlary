@@ -1,5 +1,6 @@
 "use client";
 
+import { MoneyText } from "@/components/money-text";
 import { T, useLocale } from "@/components/locale-provider";
 import { localeTags, type Locale } from "@/lib/i18n/locale";
 import { useEffect, useMemo, useState } from "react";
@@ -208,7 +209,7 @@ function DashboardPage() {
           {stats.map((stat) => (
             <div key={stat.label} className="flex min-w-0 flex-col rounded-2xl border border-line bg-paper/70 p-4 dark:border-[#304239] dark:bg-[#202D27]">
               <p className="text-xs font-semibold text-ink/60 dark:text-[#AEBBB1]"><T>{stat.label}</T></p>
-              <p className="mt-3 whitespace-nowrap text-[clamp(1.1rem,1.8vw,1.55rem)] font-semibold leading-tight tracking-tight tabular-nums text-ink dark:text-[#F1F5EF]">{stat.value}</p>
+              <p className="mt-3 whitespace-nowrap text-[clamp(1.1rem,1.8vw,1.55rem)] font-semibold leading-tight tracking-tight tabular-nums text-ink dark:text-[#F1F5EF]"><MoneyText value={stat.value} /></p>
               <p className="mt-2 text-xs leading-5 text-ink/55 dark:text-[#9BAAA0]"><T>{stat.hint}</T></p>
             </div>
           ))}
@@ -297,7 +298,7 @@ function DashboardPage() {
           ].map((item) => (
             <div key={item.label} className="rounded-2xl border border-line bg-white/80 p-4 dark:border-[#304239] dark:bg-[#202D27]">
               <p className="min-h-10 text-xs font-medium leading-5 text-slate-500"><T>{item.label}</T></p>
-              <p className="finance-value mt-2 text-slate-900 dark:text-slate-50">{formatCurrency(item.value)}</p>
+              <p className="finance-value mt-2 text-slate-900 dark:text-slate-50"><MoneyText value={formatCurrency(item.value)} /></p>
             </div>
           ))}
         </div>

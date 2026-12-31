@@ -1,5 +1,6 @@
 "use client";
 
+import { MoneyText } from "@/components/money-text";
 import { T, useLocale } from "@/components/locale-provider";
 import {
   PieChart,
@@ -51,7 +52,7 @@ export function BudgetDonut({ data }: BudgetDonutProps) {
                 ))}
               </Pie>
               <Tooltip
-                formatter={(value: any) => formatCurrency(Number(value))}
+                formatter={(value: any) => <MoneyText value={formatCurrency(Number(value))} />}
                 contentStyle={{
                   backgroundColor: 'rgba(255, 255, 255, 0.95)',
                   border: 'none',
@@ -66,7 +67,7 @@ export function BudgetDonut({ data }: BudgetDonutProps) {
           
           <div className="absolute flex flex-col items-center justify-center text-center z-10">
             <span className="text-xs font-medium text-slate-500 dark:text-slate-400"><T>Total</T></span>
-            <span className="finance-value finance-value-compact text-slate-900 dark:text-slate-50">{formatCurrency(total)}</span>
+            <span className="finance-value finance-value-compact text-slate-900 dark:text-slate-50"><MoneyText value={formatCurrency(total)} /></span>
           </div>
         </div>
 

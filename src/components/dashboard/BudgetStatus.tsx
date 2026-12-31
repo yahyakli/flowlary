@@ -1,5 +1,6 @@
 "use client";
 
+import { MoneyText } from "@/components/money-text";
 import { T, useLocale } from "@/components/locale-provider";
 import { useEffect, useState } from "react";
 import { Skeleton } from "@/components/ui/skeleton";
@@ -130,7 +131,7 @@ export function BudgetStatus({ month }: BudgetStatusProps) {
                     </span>
                   </div>
                   <span className="text-xs font-semibold tabular-nums text-slate-900 sm:text-sm dark:text-slate-50">
-                    {formatCurrency(item.spent)} / {formatCurrency(item.monthlyLimit)}
+                    <MoneyText value={formatCurrency(item.spent)} /> / <MoneyText value={formatCurrency(item.monthlyLimit)} />
                   </span>
                 </div>
 
@@ -148,9 +149,7 @@ export function BudgetStatus({ month }: BudgetStatusProps) {
                     {item.percentage.toFixed(1)}<T>% used
                   </T></span>
                   <span>
-                    {item.remaining >= 0
-                      ? `${formatCurrency(item.remaining)} ${t("remaining")}`
-                      : `${formatCurrency(Math.abs(item.remaining))} ${t("over limit")}`}
+                    <MoneyText value={formatCurrency(Math.abs(item.remaining))} /> {t(item.remaining >= 0 ? "remaining" : "over limit")}
                   </span>
                 </div>
               </div>
