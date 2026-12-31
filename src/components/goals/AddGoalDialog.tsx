@@ -1,5 +1,6 @@
 "use client";
 
+import { T, useLocale } from "@/components/locale-provider";
 import { parseAmount } from "@/lib/utils/amount";
 
 import { useState, useMemo } from "react";
@@ -8,7 +9,7 @@ import { z } from "zod";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { goalSchema, GoalSchema } from "@/lib/validations/goal.schema";
 import { useGoalStore } from "@/store/useGoalStore";
-import { toast } from "sonner";
+import { toast } from "@/lib/i18n/notifications";
 import {
   Dialog,
   DialogContent,
@@ -66,6 +67,7 @@ interface GoalDialogProps {
 }
 
 export function AddGoalDialog({ goal, trigger }: GoalDialogProps) {
+  const { t: tr } = useLocale();
   const [open, setOpen] = useState(false);
   const addGoal = useGoalStore((state) => state.addGoal);
   const updateGoal = useGoalStore((state) => state.updateGoal);
@@ -173,9 +175,9 @@ export function AddGoalDialog({ goal, trigger }: GoalDialogProps) {
       <DialogTrigger asChild>
         {trigger || (
           <button className="group inline-flex items-center justify-center gap-2 rounded-2xl bg-violet-500 px-6 py-3.5 text-sm font-bold text-white shadow-lg shadow-violet-500/20 transition-all hover:scale-105 hover:bg-violet-400 hover:shadow-violet-400/30 active:scale-95">
-            <Plus className="size-4" />
+            <Plus className="size-4" /><T>
             New Goal
-          </button>
+          </T></button>
         )}
       </DialogTrigger>
       <DialogContent 
@@ -185,8 +187,8 @@ export function AddGoalDialog({ goal, trigger }: GoalDialogProps) {
         <DialogClose asChild>
           <button 
             type="button"
-            className="absolute right-3 top-3 z-50 flex size-10 items-center justify-center rounded-full bg-white/20 text-white backdrop-blur-md transition-all hover:bg-white/30 hover:scale-110 active:scale-95"
-            aria-label="Close dialog"
+            className="absolute end-3 top-3 z-50 flex size-10 items-center justify-center rounded-full bg-white/20 text-white backdrop-blur-md transition-all hover:bg-white/30 hover:scale-110 active:scale-95"
+            aria-label={tr("Close dialog")}
           >
             <X className="size-4" />
           </button>
@@ -204,9 +206,9 @@ export function AddGoalDialog({ goal, trigger }: GoalDialogProps) {
             <Target className="size-6 text-violet-600 dark:text-violet-400" />
           </div>
           <DialogHeader className="mt-2">
-            <DialogTitle className="text-2xl font-black tracking-tight text-slate-900 dark:text-white leading-tight">
+            <DialogTitle className="text-2xl font-black tracking-tight text-slate-900 dark:text-white leading-tight"><T>
               Create New Goal
-            </DialogTitle>
+            </T></DialogTitle>
           </DialogHeader>
         </div>
 
@@ -216,24 +218,24 @@ export function AddGoalDialog({ goal, trigger }: GoalDialogProps) {
             <div className="space-y-4">
               {/* Title */}
               <div className="space-y-1.5">
-                <Label htmlFor="name" className="text-[10px] font-bold uppercase tracking-wider text-slate-500">
+                <Label htmlFor="name" className="text-[10px] font-bold uppercase tracking-wider text-slate-500"><T>
                   Goal Title
-                </Label>
+                </T></Label>
                 <Input
                   id="name"
-                  placeholder="e.g., New Laptop, Vacation..."
+                  placeholder={tr("e.g., New Laptop, Vacation...")}
                   className="h-10 rounded-xl border-slate-200 bg-slate-50 px-4 font-bold dark:border-slate-800 dark:bg-slate-900 text-sm"
                   {...register("name")}
                 />
-                {errors.name && <p className="text-[10px] font-bold text-rose-500">{errors.name.message}</p>}
+                {errors.name && <p className="text-[10px] font-bold text-rose-500"><T>{errors.name.message}</T></p>}
               </div>
 
               {/* Amounts Row */}
               <div className="grid gap-4 sm:grid-cols-2">
                 <div className="space-y-1.5">
-                  <Label htmlFor="targetAmount" className="text-[10px] font-bold uppercase tracking-wider text-slate-500">
+                  <Label htmlFor="targetAmount" className="text-[10px] font-bold uppercase tracking-wider text-slate-500"><T>
                     Target (MAD)
-                  </Label>
+                  </T></Label>
                   <Input
                     id="targetAmount"
                     type="number"
@@ -241,12 +243,12 @@ export function AddGoalDialog({ goal, trigger }: GoalDialogProps) {
                     className="h-10 rounded-xl border-slate-200 bg-slate-50 px-4 font-bold dark:border-slate-800 dark:bg-slate-900 text-sm"
                     {...register("targetAmount", { setValueAs: parseAmount })}
                   />
-                  {errors.targetAmount && <p className="text-[10px] font-bold text-rose-500">{errors.targetAmount.message}</p>}
+                  {errors.targetAmount && <p className="text-[10px] font-bold text-rose-500"><T>{errors.targetAmount.message}</T></p>}
                 </div>
                 <div className="space-y-1.5">
-                  <Label htmlFor="currentSaved" className="text-[10px] font-bold uppercase tracking-wider text-slate-500">
+                  <Label htmlFor="currentSaved" className="text-[10px] font-bold uppercase tracking-wider text-slate-500"><T>
                     Initial (MAD)
-                  </Label>
+                  </T></Label>
                   <Input
                     id="currentSaved"
                     type="number"
@@ -260,9 +262,9 @@ export function AddGoalDialog({ goal, trigger }: GoalDialogProps) {
               {/* Contribution & Auto-Calculation */}
               <div className="grid gap-4 sm:grid-cols-2">
                 <div className="space-y-1.5">
-                  <Label htmlFor="monthlyContribution" className="text-[10px] font-bold uppercase tracking-wider text-slate-500">
+                  <Label htmlFor="monthlyContribution" className="text-[10px] font-bold uppercase tracking-wider text-slate-500"><T>
                     Monthly Plan
-                  </Label>
+                  </T></Label>
                   <Input
                     id="monthlyContribution"
                     type="number"
@@ -270,23 +272,23 @@ export function AddGoalDialog({ goal, trigger }: GoalDialogProps) {
                     className="h-10 rounded-xl border-slate-200 bg-slate-50 px-4 font-bold dark:border-slate-800 dark:bg-slate-900 text-sm"
                     {...register("monthlyContribution", { setValueAs: parseAmount })}
                   />
-                  {errors.monthlyContribution && <p className="text-[10px] font-bold text-rose-500">{errors.monthlyContribution.message}</p>}
+                  {errors.monthlyContribution && <p className="text-[10px] font-bold text-rose-500"><T>{errors.monthlyContribution.message}</T></p>}
                 </div>
 
                 <div className="space-y-1.5">
-                  <Label className="text-[10px] font-bold uppercase tracking-wider text-slate-500">
+                  <Label className="text-[10px] font-bold uppercase tracking-wider text-slate-500"><T>
                     Estimated Finish
-                  </Label>
+                  </T></Label>
                   <div className="flex h-10 items-center gap-2 rounded-xl border border-slate-100 bg-slate-50/50 px-4 text-sm font-bold text-slate-900 dark:border-slate-800 dark:bg-slate-900/50 dark:text-slate-100">
                     <CalendarDays className="size-4 text-violet-500" />
-                    {estimatedDeadline ? format(estimatedDeadline, 'MMM yyyy') : 'Set contribution'}
+                    <T>{estimatedDeadline ? format(estimatedDeadline, 'MMM yyyy') : 'Set contribution'}</T>
                   </div>
                 </div>
               </div>
 
               {/* Customization */}
               <div className="space-y-2.5">
-                <Label className="text-[10px] font-bold uppercase tracking-wider text-slate-500">Icon & Color</Label>
+                <Label className="text-[10px] font-bold uppercase tracking-wider text-slate-500"><T>Icon & Color</T></Label>
                 <div className="flex flex-wrap gap-1.5">
                   {ICONS.map((item) => (
                     <button

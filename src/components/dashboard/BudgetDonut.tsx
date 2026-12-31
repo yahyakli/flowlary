@@ -1,5 +1,6 @@
 "use client";
 
+import { T, useLocale } from "@/components/locale-provider";
 import {
   PieChart,
   Pie,
@@ -15,15 +16,16 @@ interface BudgetDonutProps {
 }
 
 export function BudgetDonut({ data }: BudgetDonutProps) {
+  const { t } = useLocale();
   const total = data.reduce((sum, item) => sum + item.amount, 0);
 
   return (
     <div className="flex flex-col items-center rounded-[1.5rem] border border-slate-300 bg-white p-4 shadow-sm transition-all sm:p-6 hover:shadow-md dark:border-slate-700 dark:bg-slate-900/50">
-      <div className="mb-6 w-full text-center lg:text-left">
-        <h3 className="text-lg font-bold text-slate-900 dark:text-slate-50">Category Breakdown</h3>
-        <p className="mt-1 text-xs text-slate-600 dark:text-slate-400">
+      <div className="mb-6 w-full text-center lg:text-start">
+        <h3 className="text-lg font-bold text-slate-900 dark:text-slate-50"><T>Category Breakdown</T></h3>
+        <p className="mt-1 text-xs text-slate-600 dark:text-slate-400"><T>
           Monthly spending distribution
-        </p>
+        </T></p>
       </div>
 
       <div className="flex w-full flex-col items-center gap-6">
@@ -31,7 +33,7 @@ export function BudgetDonut({ data }: BudgetDonutProps) {
           <ResponsiveContainer width="100%" height="100%" className="z-20">
             <PieChart>
               <Pie
-                data={data}
+                data={data.map(item => ({ ...item, category: t(item.category) }))}
                 cx="50%"
                 cy="50%"
                 innerRadius={65}
@@ -63,7 +65,7 @@ export function BudgetDonut({ data }: BudgetDonutProps) {
           </ResponsiveContainer>
           
           <div className="absolute flex flex-col items-center justify-center text-center z-10">
-            <span className="text-xs font-medium text-slate-500 dark:text-slate-400">Total</span>
+            <span className="text-xs font-medium text-slate-500 dark:text-slate-400"><T>Total</T></span>
             <span className="finance-value finance-value-compact text-slate-900 dark:text-slate-50">{formatCurrency(total)}</span>
           </div>
         </div>
@@ -78,7 +80,7 @@ export function BudgetDonut({ data }: BudgetDonutProps) {
                   style={{ backgroundColor: item.color }}
                 />
                 <span className="flex-1 truncate text-xs font-medium text-slate-700 dark:text-slate-300">
-                  {item.category}
+                  {t(item.category)}
                 </span>
                 <span className="text-xs font-bold text-slate-900 dark:text-slate-50">
                   {percentage}%

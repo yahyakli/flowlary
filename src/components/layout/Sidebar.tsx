@@ -1,5 +1,7 @@
 "use client"
 
+import { LanguageSwitch } from "./LanguageSwitch";
+import { T } from "@/components/locale-provider";
 import Link from "next/link"
 import { usePathname } from "next/navigation"
 import { cn } from "@/lib/utils"
@@ -24,20 +26,25 @@ const navItems = [
 ]
 
 interface SidebarProps {
+  publicMenu?: boolean
   onItemClick?: () => void;
 }
 
-export function Sidebar({ onItemClick }: SidebarProps) {
+export function Sidebar({ onItemClick, publicMenu = false }: SidebarProps) {
   const pathname = usePathname()
 
   return (
     <nav className="space-y-1">
       <div className="mb-6 rounded-xl border border-line bg-paper p-4 dark:border-[#304239] dark:bg-[#202D27]">
-        <p className="font-semibold text-ink dark:text-[#F1F5EF]">Your money plan</p>
-        <p className="mt-2 text-xs leading-5 text-ink/65 dark:text-[#AEBBB1]">Plan ahead, then record changes when you choose.</p>
+        <p className="font-semibold text-ink dark:text-[#F1F5EF]"><T>Your money plan</T></p>
+        <p className="mt-2 text-xs leading-5 text-ink/65 dark:text-[#AEBBB1]"><T>Plan ahead, then record changes when you choose.</T></p>
       </div>
 
-      {navItems.map((item) => {
+      {(publicMenu ? [
+        { href: "/", label: "Home", icon: LayoutDashboard },
+        { href: "/login", label: "Sign in", icon: CreditCard },
+        { href: "/register", label: "Get started", icon: BookOpen },
+      ] : navItems).map((item) => {
         const Icon = item.icon
         const isActive = pathname === item.href
 
@@ -57,11 +64,12 @@ export function Sidebar({ onItemClick }: SidebarProps) {
               "size-5 transition-transform duration-200 group-hover:scale-110",
               isActive ? "text-white dark:text-[#142018]" : "text-ink/55 group-hover:text-ink dark:text-[#8FA095] dark:group-hover:text-[#D3DED4]"
             )} />
-            {item.label}
-            {isActive && <div className="ml-auto size-2 rounded-full bg-white/80 dark:bg-[#142018]/60" />}
+            <T>{item.label}</T>
+            {isActive && <div className="ms-auto size-2 rounded-full bg-white/80 dark:bg-[#142018]/60" />}
           </Link>
         )
       })}
+      <LanguageSwitch />
     </nav>
   )
 }

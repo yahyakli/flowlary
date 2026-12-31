@@ -1,5 +1,7 @@
 "use client";
 
+import { T, useLocale } from "@/components/locale-provider";
+import { localeTags, type Locale } from "@/lib/i18n/locale";
 import { useEffect, useMemo, useState } from "react";
 import { CategoryBreakdownChart, MonthlyTrendChart } from "@/components/dashboard/DashboardCharts";
 import { BudgetStatus } from "@/components/dashboard/BudgetStatus";
@@ -32,19 +34,20 @@ interface MonthlyPlan {
   goalContributions: number;
 }
 
-function monthOptions() {
+function monthOptions(locale: Locale = "en") {
   const now = new Date();
   const options: string[] = [];
   for (let i = 0; i < 12; i += 1) {
     const d = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth() - i, 1));
     const value = `${d.getUTCFullYear()}-${String(d.getUTCMonth() + 1).padStart(2, "0")}`;
-    const label = d.toLocaleDateString("en", { month: "short", year: "numeric" });
+    const label = d.toLocaleDateString(localeTags[locale], { timeZone: "UTC", month: "short", year: "numeric" });
     options.push(`${value}:${label}`);
   }
   return options;
 }
 
 function DashboardPage() {
+  const { locale } = useLocale();
   const [revision, setRevision] = useState(0);
   const [selectedMonth, setSelectedMonth] = useState<string>("");
   const [summary, setSummary] = useState<DashboardSummary | null>(null);
@@ -127,7 +130,7 @@ function DashboardPage() {
       .sort((a, b) => b.value - a.value);
   }, [summary]);
 
-  const monthOptionsList = monthOptions();
+  const monthOptionsList = monthOptions(locale);
 
   const stats = [
     {
@@ -176,15 +179,15 @@ function DashboardPage() {
       <div className="rounded-[1.75rem] border border-line bg-white p-4 shadow-sm sm:p-6 lg:p-7 dark:border-[#304239] dark:bg-[#18231F]">
         <div className="flex flex-col gap-5 border-b border-line pb-5 dark:border-[#304239] sm:flex-row sm:items-end sm:justify-between">
           <div className="min-w-0">
-            <p className="text-xs font-bold uppercase tracking-[0.18em] text-evergreen dark:text-[#C7DE78]">Finance snapshot</p>
-            <h1 className="mt-2 text-3xl font-semibold tracking-tight text-ink dark:text-[#F1F5EF]">Dashboard overview</h1>
-            <p className="mt-2 max-w-2xl text-sm leading-6 text-ink/65 dark:text-[#AEBBB1]">
+            <p className="text-xs font-bold uppercase tracking-[0.18em] text-evergreen dark:text-[#C7DE78]"><T>Finance snapshot</T></p>
+            <h1 className="mt-2 text-3xl font-semibold tracking-tight text-ink dark:text-[#F1F5EF]"><T>Dashboard overview</T></h1>
+            <p className="mt-2 max-w-2xl text-sm leading-6 text-ink/65 dark:text-[#AEBBB1]"><T>
               Income and expenses you recorded for the selected month. Your plan never changes these totals automatically.
-            </p>
+            </T></p>
           </div>
-          <label className="flex shrink-0 flex-col gap-2 text-xs font-semibold text-ink/65 dark:text-[#B8C6BB] sm:min-w-40">
+          <label className="flex shrink-0 flex-col gap-2 text-xs font-semibold text-ink/65 dark:text-[#B8C6BB] sm:min-w-40"><T>
             Select month
-            <select
+            </T><select
               value={selectedMonth}
               onChange={(event) => setSelectedMonth(event.target.value)}
               className="h-11 rounded-xl border border-line bg-paper px-3 text-sm font-semibold text-ink shadow-none outline-none focus-visible:ring-2 focus-visible:ring-evergreen dark:border-[#3B5045] dark:bg-[#202D27] dark:text-[#F1F5EF] dark:focus-visible:ring-[#A8C96D]"
@@ -193,7 +196,7 @@ function DashboardPage() {
                 const [value, label] = entry.split(":");
                 return (
                   <option key={value} value={value}>
-                    {label}
+                    <T>{label}</T>
                   </option>
                 );
               })}
@@ -204,17 +207,17 @@ function DashboardPage() {
         <div className="mt-5 grid grid-cols-1 gap-3 min-[390px]:grid-cols-2 sm:gap-4 xl:grid-cols-4">
           {stats.map((stat) => (
             <div key={stat.label} className="flex min-w-0 flex-col rounded-2xl border border-line bg-paper/70 p-4 dark:border-[#304239] dark:bg-[#202D27]">
-              <p className="text-xs font-semibold text-ink/60 dark:text-[#AEBBB1]">{stat.label}</p>
+              <p className="text-xs font-semibold text-ink/60 dark:text-[#AEBBB1]"><T>{stat.label}</T></p>
               <p className="mt-3 whitespace-nowrap text-[clamp(1.1rem,1.8vw,1.55rem)] font-semibold leading-tight tracking-tight tabular-nums text-ink dark:text-[#F1F5EF]">{stat.value}</p>
-              <p className="mt-2 text-xs leading-5 text-ink/55 dark:text-[#9BAAA0]">{stat.hint}</p>
+              <p className="mt-2 text-xs leading-5 text-ink/55 dark:text-[#9BAAA0]"><T>{stat.hint}</T></p>
             </div>
           ))}
         </div>
 
         <div className="mt-4 flex flex-col gap-3 rounded-2xl border border-line bg-white p-3 dark:border-[#304239] dark:bg-[#17221D] sm:flex-row sm:items-center sm:justify-between sm:px-4">
           <div className="px-1">
-            <p className="text-sm font-semibold text-ink dark:text-[#F1F5EF]">Record income</p>
-            <p className="mt-1 text-xs leading-5 text-ink/60 dark:text-[#AEBBB1]">Add it yourself when the money arrives.</p>
+            <p className="text-sm font-semibold text-ink dark:text-[#F1F5EF]"><T>Record income</T></p>
+            <p className="mt-1 text-xs leading-5 text-ink/60 dark:text-[#AEBBB1]"><T>Add it yourself when the money arrives.</T></p>
           </div>
           <div className="w-full sm:w-64">
             <AddIncomeDialog onSaved={() => setRevision(value => value + 1)} />
@@ -232,17 +235,17 @@ function DashboardPage() {
         <div className="rounded-[2rem] border border-slate-200 bg-white p-4 shadow-sm sm:p-6 dark:border-slate-800 dark:bg-slate-900/50">
           <div className="flex items-center justify-between">
             <div>
-              <h2 className="text-lg font-semibold text-slate-900 dark:text-slate-50">Category breakdown</h2>
-              <p className="mt-1 text-sm text-slate-500">Spending distribution for {selectedMonth}</p>
+              <h2 className="text-lg font-semibold text-slate-900 dark:text-slate-50"><T>Category breakdown</T></h2>
+              <p className="mt-1 text-sm text-slate-500"><T>Spending distribution for </T>{selectedMonth}</p>
             </div>
           </div>
           <div className="mt-4">
             {categoryData.length > 0 ? (
               <CategoryBreakdownChart data={categoryData} />
             ) : (
-              <div className="flex h-[280px] items-center justify-center rounded-3xl border border-dashed border-slate-300 bg-slate-50/60 text-sm text-slate-500 dark:border-slate-700 dark:bg-slate-900/40">
+              <div className="flex h-[280px] items-center justify-center rounded-3xl border border-dashed border-slate-300 bg-slate-50/60 text-sm text-slate-500 dark:border-slate-700 dark:bg-slate-900/40"><T>
                 No spending categories recorded for this month yet.
-              </div>
+              </T></div>
             )}
           </div>
         </div>
@@ -250,17 +253,17 @@ function DashboardPage() {
         <div className="rounded-[2rem] border border-slate-200 bg-white p-4 shadow-sm sm:p-6 dark:border-slate-800 dark:bg-slate-900/50">
           <div className="flex items-center justify-between">
             <div>
-              <h2 className="text-lg font-semibold text-slate-900 dark:text-slate-50">Last 6 months</h2>
-              <p className="mt-1 text-sm text-slate-500">Income and expenses over time</p>
+              <h2 className="text-lg font-semibold text-slate-900 dark:text-slate-50"><T>Last 6 months</T></h2>
+              <p className="mt-1 text-sm text-slate-500"><T>Income and expenses over time</T></p>
             </div>
           </div>
           <div className="mt-4">
             {trend.length > 0 ? (
               <MonthlyTrendChart data={trend} />
             ) : (
-              <div className="flex h-[280px] items-center justify-center rounded-3xl border border-dashed border-slate-300 bg-slate-50/60 text-sm text-slate-500 dark:border-slate-700 dark:bg-slate-900/40">
+              <div className="flex h-[280px] items-center justify-center rounded-3xl border border-dashed border-slate-300 bg-slate-50/60 text-sm text-slate-500 dark:border-slate-700 dark:bg-slate-900/40"><T>
                 No historical snapshot data available yet.
-              </div>
+              </T></div>
             )}
           </div>
         </div>
@@ -274,11 +277,11 @@ function DashboardPage() {
       <section className="rounded-[2rem] border border-cyan-200 bg-cyan-50/70 p-5 dark:border-cyan-900/60 dark:bg-cyan-950/20 sm:p-6">
         <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
           <div>
-            <h2 className="text-lg font-semibold text-slate-900 dark:text-slate-50">Monthly plan</h2>
-            <p className="mt-1 max-w-2xl text-sm text-slate-600 dark:text-slate-400">
+            <h2 className="text-lg font-semibold text-slate-900 dark:text-slate-50"><T>Monthly plan</T></h2>
+            <p className="mt-1 max-w-2xl text-sm text-slate-600 dark:text-slate-400"><T>
               Estimates only. Flowlary will not add salary, pay bills, or contribute to goals automatically.
               Record each real transaction yourself.
-            </p>
+            </T></p>
           </div>
           <SetSalaryDialog />
         </div>
@@ -293,7 +296,7 @@ function DashboardPage() {
             },
           ].map((item) => (
             <div key={item.label} className="rounded-2xl border border-line bg-white/80 p-4 dark:border-[#304239] dark:bg-[#202D27]">
-              <p className="min-h-10 text-xs font-medium leading-5 text-slate-500">{item.label}</p>
+              <p className="min-h-10 text-xs font-medium leading-5 text-slate-500"><T>{item.label}</T></p>
               <p className="finance-value mt-2 text-slate-900 dark:text-slate-50">{formatCurrency(item.value)}</p>
             </div>
           ))}

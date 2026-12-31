@@ -1,7 +1,7 @@
 import { create } from 'zustand';
 import { IExpense } from '@/lib/db/types';
 import { ExpenseSchema } from '@/lib/validations/expense.schema';
-import { toast } from 'sonner';
+import { toast } from "@/lib/i18n/notifications";
 
 interface ExpenseState {
   expenses: IExpense[];

@@ -1,5 +1,6 @@
 "use client";
 
+import { T } from "@/components/locale-provider";
 import { formatCurrency } from "@/lib/mock-data";
 import { CheckCircle2, AlertCircle } from "lucide-react";
 
@@ -24,20 +25,20 @@ export function BudgetOverview({ summary }: BudgetOverviewProps) {
     <div className="rounded-[1.5rem] border border-slate-300 bg-white p-4 shadow-sm transition-all sm:p-6 hover:shadow-md dark:border-slate-700 dark:bg-slate-900/50">
       <div className="mb-6 flex items-center justify-between">
         <div>
-          <h3 className="text-lg font-semibold text-slate-900 dark:text-slate-50">Budget Overview</h3>
-          <p className="mt-1 text-sm text-slate-600 dark:text-slate-400">
+          <h3 className="text-lg font-semibold text-slate-900 dark:text-slate-50"><T>Budget Overview</T></h3>
+          <p className="mt-1 text-sm text-slate-600 dark:text-slate-400"><T>
             How you&apos;re tracking this month
-          </p>
+          </T></p>
         </div>
         {isOverBudget ? (
           <div className="flex items-center gap-2 rounded-full bg-red-50 px-4 py-2 dark:bg-red-500/10">
             <AlertCircle className="size-5 text-red-500" />
-            <span className="text-sm font-semibold text-red-600 dark:text-red-400">Over Budget</span>
+            <span className="text-sm font-semibold text-red-600 dark:text-red-400"><T>Over Budget</T></span>
           </div>
         ) : (
           <div className="flex items-center gap-2 rounded-full bg-emerald-50 px-4 py-2 dark:bg-emerald-500/10">
             <CheckCircle2 className="size-5 text-emerald-500" />
-            <span className="text-sm font-semibold text-emerald-600 dark:text-emerald-400">On Track</span>
+            <span className="text-sm font-semibold text-emerald-600 dark:text-emerald-400"><T>On Track</T></span>
           </div>
         )}
       </div>
@@ -46,8 +47,8 @@ export function BudgetOverview({ summary }: BudgetOverviewProps) {
       <div className="mb-6">
         <div className="mb-2 flex justify-between text-sm">
           <span className="font-medium tabular-nums text-slate-700 dark:text-slate-300">
-            {formatCurrency(totalExpenses)} spent
-          </span>
+            {formatCurrency(totalExpenses)}<T> spent
+          </T></span>
           <span className="font-semibold tabular-nums text-slate-900 dark:text-slate-50">
             {formatCurrency(summary.salary)}
           </span>
@@ -64,9 +65,9 @@ export function BudgetOverview({ summary }: BudgetOverviewProps) {
             style={{ width: `${Math.min(budgetUsed, 100)}%` }}
           />
         </div>
-        <p className="mt-2 text-right text-xs text-slate-600 dark:text-slate-400">
-          {budgetUsed.toFixed(1)}% of salary allocated
-        </p>
+        <p className="mt-2 text-end text-xs text-slate-600 dark:text-slate-400">
+          {budgetUsed.toFixed(1)}<T>% of salary allocated
+        </T></p>
       </div>
 
       {/* Breakdown */}
@@ -74,7 +75,7 @@ export function BudgetOverview({ summary }: BudgetOverviewProps) {
         <div className="rounded-2xl bg-slate-100 p-4 dark:bg-slate-950/50">
           <div className="flex items-center justify-between">
             <div>
-              <p className="text-xs font-medium text-slate-700 dark:text-slate-400">Fixed Expenses</p>
+              <p className="text-xs font-medium text-slate-700 dark:text-slate-400"><T>Fixed Expenses</T></p>
               <p className="finance-value finance-value-compact mt-1 text-slate-900 dark:text-slate-50">
                 {formatCurrency(summary.fixedExpenses)}
               </p>
@@ -90,7 +91,7 @@ export function BudgetOverview({ summary }: BudgetOverviewProps) {
         <div className="rounded-2xl bg-slate-100 p-4 dark:bg-slate-950/50">
           <div className="flex items-center justify-between">
             <div>
-              <p className="text-xs font-medium text-slate-700 dark:text-slate-400">Variable Spending</p>
+              <p className="text-xs font-medium text-slate-700 dark:text-slate-400"><T>Variable Spending</T></p>
               <p className="finance-value finance-value-compact mt-1 text-slate-900 dark:text-slate-50">
                 {formatCurrency(summary.variableExpenses)}
               </p>
@@ -106,7 +107,7 @@ export function BudgetOverview({ summary }: BudgetOverviewProps) {
         <div className="rounded-2xl bg-slate-100 p-4 dark:bg-slate-950/50">
           <div className="flex items-center justify-between">
             <div>
-              <p className="text-xs font-medium text-slate-700 dark:text-slate-400">Savings</p>
+              <p className="text-xs font-medium text-slate-700 dark:text-slate-400"><T>Savings</T></p>
               <p className="finance-value finance-value-compact mt-1 text-slate-900 dark:text-slate-50">
                 {formatCurrency(summary.savingsContributions)}
               </p>
@@ -122,7 +123,7 @@ export function BudgetOverview({ summary }: BudgetOverviewProps) {
         <div className="rounded-2xl bg-slate-100 p-4 dark:bg-slate-950/50">
           <div className="flex items-center justify-between">
             <div>
-              <p className="text-xs font-medium text-slate-700 dark:text-slate-400">Debt Payments</p>
+              <p className="text-xs font-medium text-slate-700 dark:text-slate-400"><T>Debt Payments</T></p>
               <p className="finance-value finance-value-compact mt-1 text-slate-900 dark:text-slate-50">
                 {formatCurrency(summary.debtPayments)}
               </p>

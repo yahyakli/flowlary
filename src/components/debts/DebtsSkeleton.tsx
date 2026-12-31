@@ -15,7 +15,7 @@ export function DebtsSkeleton() {
               <Skeleton className="h-5 w-40" />
               <Skeleton className="h-4 w-56" />
             </div>
-            <div className="space-y-2 text-right">
+            <div className="space-y-2 text-end">
               <Skeleton className="ml-auto h-5 w-28" />
               <Skeleton className="ml-auto h-3 w-20" />
             </div>

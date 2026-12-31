@@ -1,3 +1,4 @@
+import { isLocale, type Locale } from "@/lib/i18n/locale";
 import { refreshSnapshot } from "@/lib/ledger/refreshSnapshot";
 import { auth } from '@/lib/auth'
 import { getGroqModel } from '@/lib/ai/groq'
@@ -20,9 +21,9 @@ async function parseInsightsResponse(rawText: string) {
   return insightResponseSchema.parse(parsed)
 }
 
-async function generateInsightForSnapshots(monthlySnapshots: Array<{ month: string; totalIncome: number; totalExpenses: number; netBalance: number }>) {
+async function generateInsightForSnapshots(monthlySnapshots: Array<{ month: string; totalIncome: number; totalExpenses: number; netBalance: number }>, locale: Locale) {
   const model = await getGroqModel()
-  const prompt = buildInsightsPrompt(monthlySnapshots)
+  const prompt = buildInsightsPrompt(monthlySnapshots, locale)
   const result = await generateText({
     model,
     prompt,
@@ -44,10 +45,12 @@ export async function GET(request?: Request): Promise<Response> {
   try {
     await connectDB()
 
+    const requestedLocale = request ? new URL(request.url).searchParams.get("locale") : null;
+    const locale = isLocale(requestedLocale) ? requestedLocale : "en";
     const forceRefresh = request
       ? new URL(request.url).searchParams.get('refresh') === '1'
       : false
-    const cacheQuery = AiInsightsCache.findOne({ userId: session.user.id, promptVersion: 2 })
+    const cacheQuery = AiInsightsCache.findOne({ userId: session.user.id, promptVersion: 2, locale })
     const newestCacheQuery = typeof (cacheQuery as any).sort === 'function'
       ? (cacheQuery as any).sort({ createdAt: -1 })
       : cacheQuery
@@ -81,12 +84,13 @@ export async function GET(request?: Request): Promise<Response> {
       totalIncome: snapshot.totalIncome ?? 0,
       totalExpenses: snapshot.totalExpenses ?? 0,
       netBalance: snapshot.netBalance ?? 0,
-    })))
+    })), locale)
 
     await AiInsightsCache.create({
       userId: session.user.id,
       result: insight,
       promptVersion: 2,
+      locale,
       createdAt: new Date(),
     })
 

@@ -15,6 +15,7 @@ const chatMessageSchema = z.object({
 })
 
 const chatRequestSchema = z.object({
+  locale: z.enum(["en", "fr", "ar"]).default("en"),
   message: z.string().trim().min(1).max(2000).optional(),
   messages: z.array(chatMessageSchema).max(12).optional(),
 }).refine((value) => Boolean(value.message || value.messages?.length), {
@@ -76,7 +77,7 @@ export async function POST(request: Request) {
     const model = await getGroqModel()
     const result = streamText({
       model,
-      system: buildChatSystemPrompt(userContext),
+      system: buildChatSystemPrompt(userContext, parsed.locale),
       messages: parsed.messages?.length
         ? parsed.messages
         : [{ role: 'user' as const, content: parsed.message! }],

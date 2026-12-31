@@ -1,5 +1,7 @@
 "use client";
 
+import { T, useLocale } from "@/components/locale-provider";
+import { formatMonthName } from "@/lib/utils/dateTime";
 import { useState, useEffect, useMemo } from "react";
 import { RecentTransactions } from "@/components/dashboard/RecentTransactions";
 import { AllTransactionsModal } from "@/components/expenses/AllTransactionsModal";
@@ -74,6 +76,7 @@ function BudgetDonutSkeleton() {
 }
 
 export default function ExpensesPage() {
+  const { t: tr, locale } = useLocale();
   const { expenses, fetchExpenses, isLoading } = useExpenseStore();
   const [searchTerm, setSearchTerm] = useState("");
   const [isModalOpen, setIsModalOpen] = useState(false);
@@ -195,15 +198,15 @@ export default function ExpensesPage() {
         <div className="relative flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
           <div className="space-y-3">
             <div className="inline-flex items-center gap-2 rounded-full bg-emerald-400/10 px-4 py-1.5 text-xs font-bold uppercase tracking-[0.2em] text-emerald-400 ring-1 ring-emerald-400/20">
-              <span className="size-2 rounded-full bg-emerald-400 animate-pulse" />
+              <span className="size-2 rounded-full bg-emerald-400 animate-pulse" /><T>
               Expense Management
-            </div>
-            <h2 className="text-3xl font-black tracking-tight text-white sm:text-4xl lg:text-5xl">
+            </T></div>
+            <h2 className="text-3xl font-black tracking-tight text-white sm:text-4xl lg:text-5xl"><T>
               Track Spending
-            </h2>
-            <p className="max-w-xl text-base text-slate-300 sm:text-lg">
+            </T></h2>
+            <p className="max-w-xl text-base text-slate-300 sm:text-lg"><T>
               Analyze your outflows and optimize your salary distribution.
-            </p>
+            </T></p>
           </div>
 
           <div className="flex flex-wrap gap-3">
@@ -218,7 +221,7 @@ export default function ExpensesPage() {
           <div className="mb-4 flex size-12 items-center justify-center rounded-2xl bg-emerald-100 text-emerald-600 dark:bg-emerald-500/10 dark:text-emerald-400">
             <Receipt className="size-6" />
           </div>
-          <p className="min-h-10 text-sm font-medium leading-5 text-slate-600 dark:text-slate-400">Total Expenses ({now.toLocaleString('default', { month: 'long' })})</p>
+          <p className="min-h-10 text-sm font-medium leading-5 text-slate-600 dark:text-slate-400"><T>Total Expenses</T> · {formatMonthName(now, locale)}</p>
           <h3 className="finance-value mt-2 text-slate-900 dark:text-slate-50">
             {formatCurrency(totalExpenses)}
           </h3>
@@ -228,7 +231,7 @@ export default function ExpensesPage() {
           <div className="mb-4 flex size-12 items-center justify-center rounded-2xl bg-cyan-100 text-cyan-600 dark:bg-cyan-500/10 dark:text-cyan-400">
             <Wallet className="size-6" />
           </div>
-          <p className="min-h-10 text-sm font-medium leading-5 text-slate-600 dark:text-slate-400">Fixed Commitments ({now.toLocaleString('default', { month: 'long' })})</p>
+          <p className="min-h-10 text-sm font-medium leading-5 text-slate-600 dark:text-slate-400"><T>Fixed Commitments</T> · {formatMonthName(now, locale)}</p>
           <h3 className="finance-value mt-2 text-slate-900 dark:text-slate-50">
             {formatCurrency(fixedExpenses)}
           </h3>
@@ -238,7 +241,7 @@ export default function ExpensesPage() {
           <div className="mb-4 flex size-12 items-center justify-center rounded-2xl bg-violet-100 text-violet-600 dark:bg-violet-500/10 dark:text-violet-400">
             <ArrowDownRight className="size-6" />
           </div>
-          <p className="min-h-10 text-sm font-medium leading-5 text-slate-600 dark:text-slate-400">Variable Spending ({now.toLocaleString('default', { month: 'long' })})</p>
+          <p className="min-h-10 text-sm font-medium leading-5 text-slate-600 dark:text-slate-400"><T>Variable Spending</T> · {formatMonthName(now, locale)}</p>
           <h3 className="finance-value mt-2 text-slate-900 dark:text-slate-50">
             {formatCurrency(variableExpenses)}
           </h3>
@@ -249,15 +252,15 @@ export default function ExpensesPage() {
         {/* Main Content - 2/3 width */}
         <div className="lg:col-span-2 space-y-6">
           <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-            <h3 className="text-xl font-bold text-slate-900 dark:text-slate-50">All Transactions</h3>
+            <h3 className="text-xl font-bold text-slate-900 dark:text-slate-50"><T>All Transactions</T></h3>
             
             <div className="flex items-center gap-2">
               <div className="relative flex-1 sm:w-64">
-                <Search className="absolute left-3 top-1/2 size-4 -translate-y-1/2 text-slate-400" />
+                <Search className="absolute start-3 top-1/2 size-4 -translate-y-1/2 text-slate-400" />
                 <input
                   type="text"
-                  placeholder="Search expenses..."
-                  className="w-full rounded-xl border border-slate-200 bg-white py-2 pl-10 pr-4 text-sm outline-none transition-all focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 dark:border-slate-800 dark:bg-slate-950"
+                  placeholder={tr("Search expenses...")}
+                  className="w-full rounded-xl border border-slate-200 bg-white py-2 ps-10 pe-4 text-sm outline-none transition-all focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 dark:border-slate-800 dark:bg-slate-950"
                   value={searchTerm}
                   onChange={(e) => setSearchTerm(e.target.value)}
                 />
@@ -288,15 +291,15 @@ export default function ExpensesPage() {
           <BudgetDonut data={categoryBreakdown} />
 
           <div className="rounded-[1.5rem] border border-slate-300 bg-white p-4 shadow-sm sm:p-6 dark:border-slate-700 dark:bg-slate-900/50">
-            <h4 className="font-bold text-slate-900 dark:text-slate-50">This month&apos;s spending</h4>
+            <h4 className="font-bold text-slate-900 dark:text-slate-50"><T>This month&apos;s spending</T></h4>
             {largestCategory ? (
               <p className="mt-2 text-sm leading-6 text-slate-600 dark:text-slate-400">
-                <span className="font-semibold text-slate-900 dark:text-slate-100">{largestCategory.category}</span> is your largest recorded category at {formatCurrency(largestCategory.amount)}{totalExpenses > 0 ? ` (${Math.round((largestCategory.amount / totalExpenses) * 100)}% of this month’s expenses).` : "."}
+                <span className="font-semibold text-slate-900 dark:text-slate-100">{largestCategory.category}</span><T> is your largest recorded category at </T>{formatCurrency(largestCategory.amount)}<T>{totalExpenses > 0 ? ` (${Math.round((largestCategory.amount / totalExpenses) * 100)}% of this month’s expenses).` : "."}</T>
               </p>
             ) : (
-              <p className="mt-2 text-sm leading-6 text-slate-600 dark:text-slate-400">
-                No expenses are recorded for {now.toLocaleString("default", { month: "long" })} yet. Add an expense to see a breakdown of this month&apos;s spending.
-              </p>
+                <p className="mt-2 text-sm leading-6 text-slate-600 dark:text-slate-400">
+                  <T>No expenses are recorded for this month yet.</T>
+                </p>
             )}
           </div>
         </div>

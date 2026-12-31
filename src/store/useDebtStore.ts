@@ -1,7 +1,7 @@
 import { create } from 'zustand';
 import { IDebt } from '@/lib/db/types';
 import { DebtSchema } from '@/lib/validations/debt.schema';
-import { toast } from 'sonner';
+import { toast } from "@/lib/i18n/notifications";
 
 interface DebtState {
   debts: IDebt[];

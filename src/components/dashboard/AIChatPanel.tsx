@@ -1,5 +1,6 @@
 "use client";
 
+import { T, useLocale } from "@/components/locale-provider";
 import { FormEvent, useEffect, useRef, useState } from "react";
 import { Bot, Send, Sparkles, UserRound } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -18,6 +19,7 @@ function createMessage(role: ChatRole, content: string): ChatMessage {
 }
 
 export function AIChatPanel() {
+  const { t: tr, locale } = useLocale();
   const [messages, setMessages] = useState<ChatMessage[]>([]);
   const [draft, setDraft] = useState("");
   const [isSending, setIsSending] = useState(false);
@@ -72,6 +74,7 @@ export function AIChatPanel() {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
+          locale,
           messages: nextMessages.slice(-10).map(({ role, content: messageContent }) => ({ role, content: messageContent })),
         }),
       });
@@ -104,7 +107,7 @@ export function AIChatPanel() {
 
       updateReply(answer || "I didn’t get a response. Please try again.");
     } catch (error) {
-      updateReply(error instanceof Error ? error.message : "I couldn’t answer that right now. Please try again.");
+      updateReply(tr(error instanceof Error ? error.message : "I couldn’t answer that right now. Please try again."));
     } finally {
       setIsSending(false);
     }
@@ -117,18 +120,18 @@ export function AIChatPanel() {
           <Sparkles aria-hidden="true" className="size-5" />
         </div>
         <div className="min-w-0">
-          <h2 className="text-lg font-semibold text-ink dark:text-[#F1F5EF]">Ask Flowlary</h2>
-          <p className="mt-1 text-sm leading-5 text-ink/60 dark:text-[#AEBBB1]">Ask about your recorded activity and monthly totals.</p>
-          <p className="mt-1 text-xs text-ink/60 dark:text-[#AEBBB1]">Scroll inside the conversation to read older messages.</p>
+          <h2 className="text-lg font-semibold text-ink dark:text-[#F1F5EF]"><T>Ask Flowlary</T></h2>
+          <p className="mt-1 text-sm leading-5 text-ink/60 dark:text-[#AEBBB1]"><T>Ask about your recorded activity and monthly totals.</T></p>
+          <p className="mt-1 text-xs text-ink/60 dark:text-[#AEBBB1]"><T>Scroll inside the conversation to read older messages.</T></p>
         </div>
       </div>
 
-      <div ref={messagesRef} className="min-h-0 flex-1 space-y-3 overflow-x-hidden overflow-y-auto overscroll-contain cursor-ns-resize p-4" role="log" aria-live="polite" aria-label="Conversation with Flowlary AI">
+      <div ref={messagesRef} className="min-h-0 flex-1 space-y-3 overflow-x-hidden overflow-y-auto overscroll-contain cursor-ns-resize p-4" role="log" aria-live="polite" aria-label={tr("Conversation with Flowlary AI")}>
         {messages.length === 0 ? (
           <div className="flex min-h-40 flex-col items-center justify-center rounded-2xl border border-dashed border-line bg-paper/60 px-5 text-center dark:border-[#304239] dark:bg-[#202D27]/60">
             <Bot aria-hidden="true" className="size-7 text-evergreen dark:text-[#A8C96D]" />
-            <p className="mt-3 text-sm font-semibold text-ink dark:text-[#F1F5EF]">What would you like to understand?</p>
-            <p className="mt-1 max-w-sm text-xs leading-5 text-ink/60 dark:text-[#AEBBB1]">For example: “How did my expenses compare with my income?”</p>
+            <p className="mt-3 text-sm font-semibold text-ink dark:text-[#F1F5EF]"><T>What would you like to understand?</T></p>
+            <p className="mt-1 max-w-sm text-xs leading-5 text-ink/60 dark:text-[#AEBBB1]"><T>For example: “How did my expenses compare with my income?”</T></p>
           </div>
         ) : messages.map((message) => (
           <div key={message.id} className={`flex items-start gap-2.5 ${message.role === "user" ? "justify-end" : "justify-start"}`}>
@@ -140,7 +143,7 @@ export function AIChatPanel() {
             <div className={`max-w-[88%] min-w-0 rounded-2xl px-3.5 py-2.5 text-sm leading-6 ${message.role === "user" ? "whitespace-pre-wrap break-words bg-evergreen text-white dark:bg-[#A8C96D] dark:text-[#142018]" : "border border-line bg-paper text-ink dark:border-[#304239] dark:bg-[#202D27] dark:text-[#E8EFE8]"}`}>
               {message.content ? (
                 message.role === "assistant" ? <AIMessageContent content={message.content} /> : message.content
-              ) : isSending ? "Thinking…" : ""}
+                  ) : isSending ? tr("Thinking…") : ""}
             </div>
             {message.role === "user" ? (
               <span className="mt-1 flex size-7 shrink-0 items-center justify-center rounded-lg bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-300">
@@ -167,23 +170,24 @@ export function AIChatPanel() {
           }}
           maxLength={2000}
           rows={2}
-          placeholder="Ask about your finances…"
-          aria-label="Message Flowlary AI"
+          placeholder={tr("Ask about your finances…")}
+          aria-label={tr("Message Flowlary AI")}
           className="max-h-28 min-h-11 flex-1 resize-y rounded-xl border-line bg-paper px-3 py-2.5 text-sm text-ink dark:border-[#34483E] dark:bg-[#202D27] dark:text-[#F1F5EF]"
         />
         <Button
           type="submit"
           disabled={!draft.trim() || isSending || (used !== null && used >= limit)}
-          aria-label={isSending ? "Sending message" : "Send message"}
+          aria-label={tr(isSending ? "Sending message" : "Send message")}
           className="size-11 rounded-xl bg-evergreen p-0 text-white hover:bg-ink dark:bg-[#A8C96D] dark:text-[#142018] dark:hover:bg-[#BDD980]"
         >
           <Send aria-hidden="true" className="size-4" />
         </Button>
       </form>
       <p className="px-4 pb-1 text-xs font-medium text-ink/70 dark:text-[#AEBBB1]" role="status">
-        Daily requests {used === null ? "—" : used} / {limit} · Enter to send · Ctrl + Enter for a new line
+        {tr("Daily requests")} <bdi>{used === null ? "—" : used} / {limit}</bdi>
+        <T> · Enter to send · Ctrl + Enter for a new line</T>
       </p>
-      <p className="px-4 pb-3 text-[11px] leading-4 text-ink/50 dark:text-[#9BAAA0]">Uses your latest monthly snapshot and recent ledger entries. Educational only.</p>
+      <p className="px-4 pb-3 text-[11px] leading-4 text-ink/50 dark:text-[#9BAAA0]"><T>Uses your latest monthly snapshot and recent ledger entries. Educational only.</T></p>
     </section>
   );
 }

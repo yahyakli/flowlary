@@ -1,5 +1,6 @@
 "use client";
 
+import { T } from "@/components/locale-provider";
 import { useEffect, useMemo, useState } from "react";
 import { SavingsGoalsProgress } from "@/components/dashboard/SavingsGoalsProgress";
 import { formatCurrency } from "@/lib/mock-data";
@@ -8,7 +9,7 @@ import { useGoalStore } from "@/store/useGoalStore";
 import { AddGoalDialog } from "@/components/goals/AddGoalDialog";
 import { Skeleton } from "@/components/ui/skeleton";
 import { applyOptimisticGoalContribution } from "@/lib/utils/optimistic";
-import { toast } from "sonner";
+import { toast } from "@/lib/i18n/notifications";
 
 function GoalStatsSkeleton() {
   return (
@@ -118,15 +119,15 @@ export default function GoalsPage() {
         <div className="relative flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
           <div className="space-y-3">
             <div className="inline-flex items-center gap-2 rounded-full bg-violet-400/10 px-4 py-1.5 text-xs font-bold uppercase tracking-[0.2em] text-violet-400 ring-1 ring-violet-400/20">
-              <span className="size-2 rounded-full bg-violet-400 animate-pulse" />
+              <span className="size-2 rounded-full bg-violet-400 animate-pulse" /><T>
               Financial Aspirations
-            </div>
-            <h2 className="text-3xl font-black tracking-tight text-white sm:text-4xl lg:text-5xl">
+            </T></div>
+            <h2 className="text-3xl font-black tracking-tight text-white sm:text-4xl lg:text-5xl"><T>
               Savings Goals
-            </h2>
-            <p className="max-w-xl text-base text-slate-300 sm:text-lg">
+            </T></h2>
+            <p className="max-w-xl text-base text-slate-300 sm:text-lg"><T>
               Dream big, plan small. Track your journey towards financial freedom.
-            </p>
+            </T></p>
           </div>
 
           <div className="flex flex-wrap gap-3">
@@ -141,7 +142,7 @@ export default function GoalsPage() {
           <div className="mb-4 flex size-10 items-center justify-center rounded-xl bg-violet-100 text-violet-600 dark:bg-violet-500/10 dark:text-violet-400">
             <Trophy className="size-5" />
           </div>
-          <p className="text-xs font-medium text-slate-600 dark:text-slate-400">Total Saved</p>
+          <p className="text-xs font-medium text-slate-600 dark:text-slate-400"><T>Total Saved</T></p>
           <h3 className="finance-value mt-2 text-slate-900 dark:text-slate-50">
             {formatCurrency(stats.totalSaved)}
           </h3>
@@ -151,7 +152,7 @@ export default function GoalsPage() {
           <div className="mb-4 flex size-10 items-center justify-center rounded-xl bg-cyan-100 text-cyan-600 dark:bg-cyan-500/10 dark:text-cyan-400">
             <Target className="size-5" />
           </div>
-          <p className="text-xs font-medium text-slate-600 dark:text-slate-400">Overall Progress</p>
+          <p className="text-xs font-medium text-slate-600 dark:text-slate-400"><T>Overall Progress</T></p>
           <h3 className="finance-value mt-2 text-slate-900 dark:text-slate-50">
             {stats.averageProgress.toFixed(1)}%
           </h3>
@@ -161,7 +162,7 @@ export default function GoalsPage() {
           <div className="mb-4 flex size-10 items-center justify-center rounded-xl bg-emerald-100 text-emerald-600 dark:bg-emerald-500/10 dark:text-emerald-400">
             <TrendingUp className="size-5" />
           </div>
-          <p className="text-xs font-medium text-slate-600 dark:text-slate-400">Planned Monthly Contribution</p>
+          <p className="text-xs font-medium text-slate-600 dark:text-slate-400"><T>Planned Monthly Contribution</T></p>
           <h3 className="finance-value mt-2 text-slate-900 dark:text-slate-50">
             {formatCurrency(stats.monthlyTotal)}
           </h3>
@@ -171,16 +172,16 @@ export default function GoalsPage() {
           <div className="mb-4 flex size-10 items-center justify-center rounded-xl bg-pink-100 text-pink-600 dark:bg-pink-500/10 dark:text-pink-400">
             <Calendar className="size-5" />
           </div>
-          <p className="text-xs font-medium text-slate-600 dark:text-slate-400">Active Goals</p>
+          <p className="text-xs font-medium text-slate-600 dark:text-slate-400"><T>Active Goals</T></p>
           <h3 className="finance-value mt-2 text-slate-900 dark:text-slate-50">
             {stats.activeGoals}
           </h3>
         </div>
       </div>
 
-      <p className="-mt-6 text-sm text-slate-500 dark:text-slate-400">
+      <p className="-mt-6 text-sm text-slate-500 dark:text-slate-400"><T>
         Planned contributions are estimates only. A goal balance changes when you record a contribution.
-      </p>
+      </T></p>
 
       <div className="grid gap-8 lg:grid-cols-3">
         {/* Main Content - 2/3 width */}
@@ -188,8 +189,8 @@ export default function GoalsPage() {
           <div className="rounded-[2rem] border border-slate-200 bg-white p-4 shadow-sm sm:p-6 dark:border-slate-800 dark:bg-slate-900/50">
             <div className="flex items-center justify-between">
               <div>
-                <h3 className="text-lg font-semibold text-slate-900 dark:text-slate-50">Goal progress</h3>
-                <p className="mt-1 text-sm text-slate-500">Tap a goal to add a contribution and update your progress instantly.</p>
+                <h3 className="text-lg font-semibold text-slate-900 dark:text-slate-50"><T>Goal progress</T></h3>
+                <p className="mt-1 text-sm text-slate-500"><T>Tap a goal to add a contribution and update your progress instantly.</T></p>
               </div>
             </div>
             <div className="mt-6 space-y-4">
@@ -203,7 +204,7 @@ export default function GoalsPage() {
                     <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between sm:gap-4">
                       <div>
                         <p className="text-base font-semibold text-slate-900 dark:text-slate-50">{goal.title}</p>
-                        <p className="mt-1 text-sm tabular-nums text-slate-500">{formatCurrency(goal.currentSaved)} of {formatCurrency(goal.targetAmount)}</p>
+                        <p className="mt-1 text-sm tabular-nums text-slate-500">{formatCurrency(goal.currentSaved)}<T> of </T>{formatCurrency(goal.targetAmount)}</p>
                       </div>
                       <div className="self-start rounded-full bg-white px-3 py-1 text-sm font-semibold text-slate-700 shadow-sm dark:bg-slate-900 dark:text-slate-300">
                         {progress.toFixed(0)}%
@@ -213,7 +214,7 @@ export default function GoalsPage() {
                       <div className="h-2.5 rounded-full bg-gradient-to-r from-violet-500 to-cyan-500" style={{ width: `${Math.min(100, progress)}%` }} />
                     </div>
                     <div className="mt-4 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-                      <div className="text-sm tabular-nums text-slate-500">{formatCurrency(remaining)} remaining</div>
+                      <div className="text-sm tabular-nums text-slate-500">{formatCurrency(remaining)}<T> remaining</T></div>
                       <button
                         type="button"
                         disabled={pendingId === id}
@@ -249,7 +250,7 @@ export default function GoalsPage() {
                         className="inline-flex items-center gap-2 self-start rounded-full bg-violet-600 px-3 py-2 text-sm font-semibold text-white transition hover:bg-violet-700 disabled:cursor-not-allowed disabled:opacity-70"
                       >
                         <HandCoins className="size-4" />
-                        {pendingId === id ? "Saving..." : "Add contribution"}
+                        <T>{pendingId === id ? "Saving..." : "Add contribution"}</T>
                       </button>
                     </div>
                   </div>
@@ -263,19 +264,19 @@ export default function GoalsPage() {
         {/* Sidebar - 1/3 width */}
         <div className="space-y-6">
           <div className="rounded-[2rem] border border-slate-300 bg-white p-4 shadow-sm sm:p-6 dark:border-white/10 dark:bg-slate-900/50">
-            <h3 className="text-lg font-bold text-slate-900 dark:text-slate-50">AI Strategy</h3>
+            <h3 className="text-lg font-bold text-slate-900 dark:text-slate-50"><T>AI Strategy</T></h3>
             <div className="mt-4 space-y-4">
               <div className="rounded-2xl bg-slate-50 p-4 dark:bg-slate-950/50">
-                <p className="text-sm font-semibold text-slate-900 dark:text-slate-50">Increase Velocity</p>
-                <p className="mt-1 text-xs text-slate-600 dark:text-slate-400">
+                <p className="text-sm font-semibold text-slate-900 dark:text-slate-50"><T>Increase Velocity</T></p>
+                <p className="mt-1 text-xs text-slate-600 dark:text-slate-400"><T>
                   By cutting your &quot;Entertainment&quot; budget, you can reach your goals faster.
-                </p>
+                </T></p>
               </div>
               <div className="rounded-2xl bg-slate-50 p-4 dark:bg-slate-950/50">
-                <p className="text-sm font-semibold text-slate-900 dark:text-slate-50">High Interest First</p>
-                <p className="mt-1 text-xs text-slate-600 dark:text-slate-400">
+                <p className="text-sm font-semibold text-slate-900 dark:text-slate-50"><T>High Interest First</T></p>
+                <p className="mt-1 text-xs text-slate-600 dark:text-slate-400"><T>
                   Focus on emergency funds before secondary goals.
-                </p>
+                </T></p>
               </div>
             </div>
           </div>

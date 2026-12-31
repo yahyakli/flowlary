@@ -47,7 +47,7 @@ export function AIMessageContent({ content }: { content: string }) {
       }
       blocks.push(
         <div key={`table-${blocks.length}`} className="my-2 max-w-full overflow-x-auto rounded-lg border border-line dark:border-[#405247]">
-          <table className="w-full min-w-max border-collapse text-left text-xs sm:text-sm">
+          <table className="w-full min-w-max border-collapse text-start text-xs sm:text-sm">
             <thead className="bg-evergreen/5 dark:bg-white/5"><tr>{headers.map((cell, cellIndex) => <th key={cellIndex} className="px-3 py-2 font-semibold">{renderInline(cell)}</th>)}</tr></thead>
             <tbody>{rows.map((row, rowIndex) => <tr key={rowIndex} className="border-t border-line dark:border-[#405247]">{headers.map((_, cellIndex) => <td key={cellIndex} className="px-3 py-2 align-top">{renderInline(row[cellIndex] ?? "")}</td>)}</tr>)}</tbody>
           </table>
@@ -74,7 +74,7 @@ export function AIMessageContent({ content }: { content: string }) {
         index += 1;
       }
       const List = ordered ? "ol" : "ul";
-      blocks.push(<List key={`list-${blocks.length}`} className={`my-1 space-y-1 pl-5 ${ordered ? "list-decimal" : "list-disc"}`}>{items.map((item, itemIndex) => <li key={itemIndex}>{renderInline(item)}</li>)}</List>);
+      blocks.push(<List key={`list-${blocks.length}`} className={`my-1 space-y-1 ps-5 ${ordered ? "list-decimal" : "list-disc"}`}>{items.map((item, itemIndex) => <li key={itemIndex}>{renderInline(item)}</li>)}</List>);
       continue;
     }
 

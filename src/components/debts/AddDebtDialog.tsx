@@ -1,5 +1,6 @@
 "use client";
 
+import { T, useLocale } from "@/components/locale-provider";
 import { parseAmount } from "@/lib/utils/amount";
 
 import { useState, useMemo } from "react";
@@ -7,7 +8,7 @@ import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { debtSchema, DebtSchema } from "@/lib/validations/debt.schema";
 import { useDebtStore } from "@/store/useDebtStore";
-import { toast } from "sonner";
+import { toast } from "@/lib/i18n/notifications";
 import {
   Dialog,
   DialogContent,
@@ -34,6 +35,7 @@ interface DebtDialogProps {
 }
 
 export function AddDebtDialog({ debt, trigger }: DebtDialogProps) {
+  const { t: tr } = useLocale();
   const [open, setOpen] = useState(false);
   const addDebt = useDebtStore((state) => state.addDebt);
   const updateDebt = useDebtStore((state) => state.updateDebt);
@@ -100,9 +102,9 @@ export function AddDebtDialog({ debt, trigger }: DebtDialogProps) {
       <DialogTrigger asChild>
         {trigger || (
           <button className="group inline-flex items-center justify-center gap-2 rounded-2xl bg-rose-500 px-6 py-3.5 text-sm font-bold text-white shadow-lg shadow-rose-500/20 transition-all hover:scale-105 hover:bg-rose-400 hover:shadow-rose-400/30 active:scale-95">
-            <Plus className="size-4" />
+            <Plus className="size-4" /><T>
             Add Debt
-          </button>
+          </T></button>
         )}
       </DialogTrigger>
       <DialogContent
@@ -112,8 +114,8 @@ export function AddDebtDialog({ debt, trigger }: DebtDialogProps) {
         <DialogClose asChild>
           <button
             type="button"
-            className="absolute right-3 top-3 z-50 flex size-10 items-center justify-center rounded-full bg-white/20 text-white backdrop-blur-md transition-all hover:bg-white/30 hover:scale-110 active:scale-95"
-            aria-label="Close dialog"
+            className="absolute end-3 top-3 z-50 flex size-10 items-center justify-center rounded-full bg-white/20 text-white backdrop-blur-md transition-all hover:bg-white/30 hover:scale-110 active:scale-95"
+            aria-label={tr("Close dialog")}
           >
             <X className="size-4" />
           </button>
@@ -132,7 +134,7 @@ export function AddDebtDialog({ debt, trigger }: DebtDialogProps) {
           </div>
           <DialogHeader className="mt-2">
             <DialogTitle className="text-2xl font-black tracking-tight text-slate-900 dark:text-white leading-tight">
-              {isEditing ? "Edit Debt" : "Add New Debt"}
+              <T>{isEditing ? "Edit Debt" : "Add New Debt"}</T>
             </DialogTitle>
           </DialogHeader>
         </div>
@@ -143,38 +145,38 @@ export function AddDebtDialog({ debt, trigger }: DebtDialogProps) {
             <div className="space-y-4">
               {/* Title */}
               <div className="space-y-1.5">
-                <Label htmlFor="debt-title" className="text-[10px] font-bold uppercase tracking-wider text-slate-500">
+                <Label htmlFor="debt-title" className="text-[10px] font-bold uppercase tracking-wider text-slate-500"><T>
                   Debt Title
-                </Label>
+                </T></Label>
                 <Input
                   id="debt-title"
-                  placeholder="e.g., Car Loan, Student Loan..."
+                  placeholder={tr("e.g., Car Loan, Student Loan...")}
                   className="h-10 rounded-xl border-slate-200 bg-slate-50 px-4 font-bold dark:border-slate-800 dark:bg-slate-900 text-sm"
                   {...register("title")}
                 />
-                {errors.title && <p className="text-[10px] font-bold text-rose-500">{errors.title.message}</p>}
+                {errors.title && <p className="text-[10px] font-bold text-rose-500"><T>{errors.title.message}</T></p>}
               </div>
 
               {/* Lender */}
               <div className="space-y-1.5">
-                <Label htmlFor="debt-lender" className="text-[10px] font-bold uppercase tracking-wider text-slate-500">
+                <Label htmlFor="debt-lender" className="text-[10px] font-bold uppercase tracking-wider text-slate-500"><T>
                   Lender / Creditor
-                </Label>
+                </T></Label>
                 <Input
                   id="debt-lender"
-                  placeholder="e.g., Bank, Family, Credit Card..."
+                  placeholder={tr("e.g., Bank, Family, Credit Card...")}
                   className="h-10 rounded-xl border-slate-200 bg-slate-50 px-4 font-bold dark:border-slate-800 dark:bg-slate-900 text-sm"
                   {...register("lender")}
                 />
-                {errors.lender && <p className="text-[10px] font-bold text-rose-500">{errors.lender.message}</p>}
+                {errors.lender && <p className="text-[10px] font-bold text-rose-500"><T>{errors.lender.message}</T></p>}
               </div>
 
               {/* Total & Remaining */}
               <div className="grid gap-4 sm:grid-cols-2">
                 <div className="space-y-1.5">
-                  <Label htmlFor="debt-totalAmount" className="text-[10px] font-bold uppercase tracking-wider text-slate-500">
+                  <Label htmlFor="debt-totalAmount" className="text-[10px] font-bold uppercase tracking-wider text-slate-500"><T>
                     Total Amount (MAD)
-                  </Label>
+                  </T></Label>
                   <Input
                     id="debt-totalAmount"
                     type="number"
@@ -182,12 +184,12 @@ export function AddDebtDialog({ debt, trigger }: DebtDialogProps) {
                     className="h-10 rounded-xl border-slate-200 bg-slate-50 px-4 font-bold dark:border-slate-800 dark:bg-slate-900 text-sm"
                     {...register("totalAmount", { setValueAs: parseAmount })}
                   />
-                  {errors.totalAmount && <p className="text-[10px] font-bold text-rose-500">{errors.totalAmount.message}</p>}
+                  {errors.totalAmount && <p className="text-[10px] font-bold text-rose-500"><T>{errors.totalAmount.message}</T></p>}
                 </div>
                 <div className="space-y-1.5">
-                  <Label htmlFor="debt-remainingAmount" className="text-[10px] font-bold uppercase tracking-wider text-slate-500">
+                  <Label htmlFor="debt-remainingAmount" className="text-[10px] font-bold uppercase tracking-wider text-slate-500"><T>
                     Remaining (MAD)
-                  </Label>
+                  </T></Label>
                   <Input
                     id="debt-remainingAmount"
                     type="number"
@@ -195,16 +197,16 @@ export function AddDebtDialog({ debt, trigger }: DebtDialogProps) {
                     className="h-10 rounded-xl border-slate-200 bg-slate-50 px-4 font-bold dark:border-slate-800 dark:bg-slate-900 text-sm"
                     {...register("remainingAmount", { setValueAs: parseAmount })}
                   />
-                  {errors.remainingAmount && <p className="text-[10px] font-bold text-rose-500">{errors.remainingAmount.message}</p>}
+                  {errors.remainingAmount && <p className="text-[10px] font-bold text-rose-500"><T>{errors.remainingAmount.message}</T></p>}
                 </div>
               </div>
 
               {/* Monthly Payment & Interest */}
               <div className="grid gap-4 sm:grid-cols-2">
                 <div className="space-y-1.5">
-                  <Label htmlFor="debt-monthlyPayment" className="text-[10px] font-bold uppercase tracking-wider text-slate-500">
+                  <Label htmlFor="debt-monthlyPayment" className="text-[10px] font-bold uppercase tracking-wider text-slate-500"><T>
                     Monthly Payment (MAD)
-                  </Label>
+                  </T></Label>
                   <Input
                     id="debt-monthlyPayment"
                     type="number"
@@ -212,12 +214,12 @@ export function AddDebtDialog({ debt, trigger }: DebtDialogProps) {
                     className="h-10 rounded-xl border-slate-200 bg-slate-50 px-4 font-bold dark:border-slate-800 dark:bg-slate-900 text-sm"
                     {...register("monthlyPayment", { setValueAs: parseAmount })}
                   />
-                  {errors.monthlyPayment && <p className="text-[10px] font-bold text-rose-500">{errors.monthlyPayment.message}</p>}
+                  {errors.monthlyPayment && <p className="text-[10px] font-bold text-rose-500"><T>{errors.monthlyPayment.message}</T></p>}
                 </div>
                 <div className="space-y-1.5">
-                  <Label htmlFor="debt-interestRate" className="text-[10px] font-bold uppercase tracking-wider text-slate-500">
+                  <Label htmlFor="debt-interestRate" className="text-[10px] font-bold uppercase tracking-wider text-slate-500"><T>
                     Interest Rate (%)
-                  </Label>
+                  </T></Label>
                   <Input
                     id="debt-interestRate"
                     type="number"
@@ -225,15 +227,15 @@ export function AddDebtDialog({ debt, trigger }: DebtDialogProps) {
                     className="h-10 rounded-xl border-slate-200 bg-slate-50 px-4 font-bold dark:border-slate-800 dark:bg-slate-900 text-sm"
                     {...register("interestRate", { valueAsNumber: true })}
                   />
-                  {errors.interestRate && <p className="text-[10px] font-bold text-rose-500">{errors.interestRate.message}</p>}
+                  {errors.interestRate && <p className="text-[10px] font-bold text-rose-500"><T>{errors.interestRate.message}</T></p>}
                 </div>
               </div>
 
               {/* Due Day */}
               <div className="space-y-1.5">
-                <Label htmlFor="debt-dueDay" className="text-[10px] font-bold uppercase tracking-wider text-slate-500">
+                <Label htmlFor="debt-dueDay" className="text-[10px] font-bold uppercase tracking-wider text-slate-500"><T>
                   Due Day of Month
-                </Label>
+                </T></Label>
                 <Input
                   id="debt-dueDay"
                   type="number"
@@ -243,7 +245,7 @@ export function AddDebtDialog({ debt, trigger }: DebtDialogProps) {
                   className="h-10 rounded-xl border-slate-200 bg-slate-50 px-4 font-bold dark:border-slate-800 dark:bg-slate-900 text-sm"
                   {...register("dueDay", { valueAsNumber: true })}
                 />
-                {errors.dueDay && <p className="text-[10px] font-bold text-rose-500">{errors.dueDay.message}</p>}
+                {errors.dueDay && <p className="text-[10px] font-bold text-rose-500"><T>{errors.dueDay.message}</T></p>}
               </div>
             </div>
           </form>

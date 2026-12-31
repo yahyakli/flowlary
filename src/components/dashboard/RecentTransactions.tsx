@@ -1,5 +1,6 @@
 "use client";
 
+import { T, useLocale } from "@/components/locale-provider";
 import { formatDateTime } from "@/lib/utils/dateTime";
 import { useExpenseStore } from "@/store/useExpenseStore";
 import { formatCurrency } from "@/lib/mock-data";
@@ -109,19 +110,20 @@ export function RecentTransactions({
   hideGainIndicators = false,
   noContainer = false
 }: RecentTransactionsProps) {
+  const { t: tr, locale } = useLocale();
   const deleteExpense = useExpenseStore((state) => state.deleteExpense);
 
   const transactionsList = (
     <div className="space-y-3">
       {transactions.length === 0 && (
-        <p className="py-8 text-center text-sm text-slate-500">No transactions found.</p>
+        <p className="py-8 text-center text-sm text-slate-500"><T>No transactions found.</T></p>
       )}
       {transactions.map((transaction) => {
         const id = transaction.id || transaction._id?.toString();
         const Icon = iconMap[transaction.icon || ""] || iconMap[transaction.category.toLowerCase()] || ShoppingCart;
         const isIncome = !hideGainIndicators && transaction.amount > 0;
         
-        const dateStr = formatDateTime(transaction.date ?? transaction.createdAt);
+        const dateStr = formatDateTime(transaction.date ?? transaction.createdAt, locale);
 
         const categoryColors: Record<string, string> = {
           income: "bg-emerald-100 text-emerald-700 dark:bg-emerald-500/10 dark:text-emerald-400",
@@ -151,7 +153,7 @@ export function RecentTransactions({
                 {transaction.title}
               </p>
               <p className="text-xs text-slate-600 dark:text-slate-400 capitalize">
-                {dateStr} · {transaction.category.replace('_', ' ')}
+                {dateStr} · {tr(transaction.category.replace('_', ' '))}
               </p>
               {transaction.note && transaction.note.trim() !== '' && (
                 <p className="mt-0.5 flex items-center gap-1 truncate text-[11px] italic text-slate-400 dark:text-slate-500">
@@ -176,7 +178,7 @@ export function RecentTransactions({
                       : "text-slate-900 dark:text-slate-50"
                   }`}
                 >
-                  {!hideGainIndicators && isIncome ? "+" : ""}
+                  <T>{!hideGainIndicators && isIncome ? "+" : ""}</T>
                   <span className="tabular-nums">{formatCurrency(Math.abs(transaction.amount))}</span>
                 </span>
               </div>
@@ -193,7 +195,7 @@ export function RecentTransactions({
                   />
                   <button
                     onClick={() => {
-                      import("sonner").then(({ toast }) => {
+                      import("@/lib/i18n/notifications").then(({ toast }) => {
                         toast.warning("Delete this expense?", {
                           description: "This action cannot be undone.",
                           action: {
@@ -223,18 +225,18 @@ export function RecentTransactions({
     <div className="rounded-[1.5rem] border border-slate-300 bg-white p-4 shadow-sm transition-all sm:p-6 hover:shadow-md dark:border-slate-700 dark:bg-slate-900/50">
       <div className="mb-5 flex items-center justify-between sm:mb-6">
         <div>
-          <h3 className="text-lg font-semibold text-slate-900 dark:text-slate-50">Recent Transactions</h3>
-          <p className="mt-1 text-sm text-slate-600 dark:text-slate-400">
+          <h3 className="text-lg font-semibold text-slate-900 dark:text-slate-50"><T>Recent Transactions</T></h3>
+          <p className="mt-1 text-sm text-slate-600 dark:text-slate-400"><T>
             Latest activity
-          </p>
+          </T></p>
         </div>
         {onViewAll && (
           <button 
             onClick={onViewAll}
             className="text-sm font-semibold text-emerald-600 hover:text-emerald-700 dark:text-emerald-400 dark:hover:text-emerald-300"
-          >
+          ><T>
             View All
-          </button>
+          </T></button>
         )}
       </div>
       {transactionsList}

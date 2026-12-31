@@ -1,5 +1,6 @@
 "use client";
 
+import { T } from "@/components/locale-provider";
 import { HealthMetrics, calculateHealthScore } from "@/lib/mock-data";
 import { Shield, ShieldCheck, ShieldAlert } from "lucide-react";
 
@@ -27,10 +28,10 @@ export function HealthScore({ metrics }: HealthScoreProps) {
   return (
     <div className="rounded-[1.5rem] border border-slate-300 bg-white p-4 shadow-sm transition-all sm:p-6 hover:shadow-md dark:border-slate-700 dark:bg-slate-900/50">
       <div className="mb-6">
-        <h3 className="text-lg font-semibold text-slate-900 dark:text-slate-50">Financial Health</h3>
-        <p className="mt-1 text-sm text-slate-600 dark:text-slate-400">
+        <h3 className="text-lg font-semibold text-slate-900 dark:text-slate-50"><T>Financial Health</T></h3>
+        <p className="mt-1 text-sm text-slate-600 dark:text-slate-400"><T>
           Overall financial wellbeing score
-        </p>
+        </T></p>
       </div>
 
       <div className="flex flex-col items-center gap-6">
@@ -70,27 +71,27 @@ export function HealthScore({ metrics }: HealthScoreProps) {
 
         <div className="text-center">
           <p className={`text-lg font-bold ${scoreConfig.color}`}>
-            {scoreConfig.label}
+            <T>{scoreConfig.label}</T>
           </p>
         </div>
 
         <div className="w-full space-y-3 rounded-2xl bg-slate-100 p-4 dark:bg-slate-950/50">
           <div className="flex justify-between text-sm">
-            <span className="text-slate-700 dark:text-slate-400">Savings Rate</span>
+            <span className="text-slate-700 dark:text-slate-400"><T>Savings Rate</T></span>
             <span className="font-semibold text-slate-900 dark:text-slate-50">{metrics.savingsRate}%</span>
           </div>
           <div className="flex justify-between text-sm">
-            <span className="text-slate-700 dark:text-slate-400">Debt-to-Income</span>
+            <span className="text-slate-700 dark:text-slate-400"><T>Debt-to-Income</T></span>
             <span className="font-semibold text-slate-900 dark:text-slate-50">{metrics.debtToIncomeRatio}%</span>
           </div>
           <div className="flex justify-between text-sm">
-            <span className="text-slate-700 dark:text-slate-400">Budget Adherence</span>
+            <span className="text-slate-700 dark:text-slate-400"><T>Budget Adherence</T></span>
             <span className="font-semibold text-slate-900 dark:text-slate-50">{metrics.budgetAdherence}%</span>
           </div>
           <div className="flex justify-between text-sm">
-            <span className="text-slate-700 dark:text-slate-400">Emergency Fund</span>
+            <span className="text-slate-700 dark:text-slate-400"><T>Emergency Fund</T></span>
             <span className={`font-semibold ${metrics.hasEmergencyFund ? "text-emerald-500" : "text-slate-600 dark:text-slate-400"}`}>
-              {metrics.hasEmergencyFund ? "Yes" : "No"}
+              <T>{metrics.hasEmergencyFund ? "Yes" : "No"}</T>
             </span>
           </div>
         </div>

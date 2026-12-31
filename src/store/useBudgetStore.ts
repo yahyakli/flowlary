@@ -1,7 +1,7 @@
 import { create } from 'zustand';
 import { IBudget } from '@/lib/db/types';
 import { BudgetSchema } from '@/lib/validations/budget.schema';
-import { toast } from 'sonner';
+import { toast } from "@/lib/i18n/notifications";
 
 export interface BudgetStatus {
   _id: string;

@@ -1,7 +1,7 @@
 import { create } from 'zustand';
 import { IGoal } from '@/lib/db/types';
 import { GoalSchema } from '@/lib/validations/goal.schema';
-import { toast } from 'sonner';
+import { toast } from "@/lib/i18n/notifications";
 
 interface GoalState {
   goals: IGoal[];

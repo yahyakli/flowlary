@@ -1,3 +1,6 @@
+"use client";
+
+import { T } from "@/components/locale-provider";
 import Link from "next/link";
 import { BookOpen, ChartNoAxesCombined, Receipt, Target, CreditCard, History, Sparkles, Settings, ArrowUpRight } from "lucide-react";
 
@@ -25,9 +28,9 @@ export default function GuidePage() {
         <div className="mb-4 flex size-12 items-center justify-center rounded-2xl bg-evergreen/10 text-evergreen dark:bg-[#A8C96D]/10 dark:text-[#C7DE78]">
           <BookOpen aria-hidden="true" className="size-6" />
         </div>
-        <p className="text-xs font-bold uppercase tracking-widest text-evergreen dark:text-[#C7DE78]">Getting started</p>
-        <h1 className="mt-2 font-display text-3xl font-semibold tracking-tight text-ink sm:text-4xl dark:text-[#F1F5EF]">Your Flowlary guide</h1>
-        <p className="mt-3 max-w-2xl text-sm leading-6 text-ink/70 dark:text-[#B8C6BB]">A practical walkthrough for recording money, planning your goals and understanding your monthly activity.</p>
+        <p className="text-xs font-bold uppercase tracking-widest text-evergreen dark:text-[#C7DE78]"><T>Getting started</T></p>
+        <h1 className="mt-2 font-display text-3xl font-semibold tracking-tight text-ink sm:text-4xl dark:text-[#F1F5EF]"><T>Your Flowlary guide</T></h1>
+        <p className="mt-3 max-w-2xl text-sm leading-6 text-ink/70 dark:text-[#B8C6BB]"><T>A practical walkthrough for recording money, planning your goals and understanding your monthly activity.</T></p>
       </header>
       <div className="grid gap-4 md:grid-cols-2">
         {sections.map(({ title, icon: Icon, href, action, text }, index) => (
@@ -36,9 +39,9 @@ export default function GuidePage() {
               <span className="flex size-10 items-center justify-center rounded-xl bg-evergreen/10 text-evergreen dark:bg-[#A8C96D]/10 dark:text-[#C7DE78]"><Icon aria-hidden="true" className="size-5" /></span>
               <span className="font-mono text-xs text-ink/50 dark:text-[#AEBBB1]">{String(index + 1).padStart(2, "0")}</span>
             </div>
-            <h2 className="mt-4 text-lg font-semibold text-ink dark:text-[#F1F5EF]">{title}</h2>
-            <p className="mt-2 flex-1 text-sm leading-6 text-ink/70 dark:text-[#B8C6BB]">{text}</p>
-            <Link href={href} className="mt-4 inline-flex w-fit items-center gap-1.5 text-sm font-semibold text-evergreen hover:underline dark:text-[#C7DE78]">{action}<ArrowUpRight aria-hidden="true" className="size-4" /></Link>
+            <h2 className="mt-4 text-lg font-semibold text-ink dark:text-[#F1F5EF]"><T>{title}</T></h2>
+            <p className="mt-2 flex-1 text-sm leading-6 text-ink/70 dark:text-[#B8C6BB]"><T>{text}</T></p>
+            <Link href={href} className="mt-4 inline-flex w-fit items-center gap-1.5 text-sm font-semibold text-evergreen hover:underline dark:text-[#C7DE78]"><T>{action}</T><ArrowUpRight aria-hidden="true" className="size-4" /></Link>
           </article>
         ))}
       </div>

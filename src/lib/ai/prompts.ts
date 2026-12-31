@@ -1,3 +1,13 @@
+import type { Locale } from "@/lib/i18n/locale";
+
+function responseLanguage(locale: Locale) {
+  return locale === "ar"
+    ? "Respond in natural Modern Standard Arabic using clear Moroccan financial terminology."
+    : locale === "fr"
+      ? "Respond in natural French using clear financial terminology familiar in Morocco."
+      : "Respond in English.";
+}
+
 export interface UserContext {
   userName?: string
   latestSnapshot?: {
@@ -18,7 +28,7 @@ export interface UserContext {
   }>
 }
 
-export function buildChatSystemPrompt(userContext: UserContext) {
+export function buildChatSystemPrompt(userContext: UserContext, locale: Locale = "en") {
   const name = userContext.userName ? `for user ${userContext.userName}` : ''
 
   return [
@@ -31,6 +41,7 @@ export function buildChatSystemPrompt(userContext: UserContext) {
     '',
     'All monetary values are Moroccan dirhams (MAD). Always label amounts MAD. Never convert amounts or use another currency, symbol, or abbreviation.',
     'Answer style:',
+    responseLanguage(locale),
     '- For a broad question about the user’s financial situation, start with a plain-language overall read, then give 2–4 short bullets about cash flow, savings, and any clearly supported pattern. End with one practical question or next step when useful.',
     '- Use readable Markdown: short paragraphs, clear headings, and bullets. Do not use a table unless the user asks for one.',
     '- Explain values in normal language. Never mention internal field names, JSON paths, code, or phrases like “from latestSnapshot”. Use MAD for every monetary amount.',
@@ -48,11 +59,12 @@ export interface SnapshotBrief {
   netBalance: number
 }
 
-export function buildInsightsPrompt(monthlySnapshots: SnapshotBrief[]) {
+export function buildInsightsPrompt(monthlySnapshots: SnapshotBrief[], locale: Locale = "en") {
   const monthsList = monthlySnapshots.map((s) => s.month).join(', ')
 
   return [
     'You are an analysis assistant that summarizes recent financial activity.',
+    responseLanguage(locale),
     `You have been given monthly snapshots for these months: ${monthsList}.`,
     'All amounts are Moroccan dirhams. Use MAD for every monetary amount. Never convert currencies or use other currency symbols.',
     'Based ONLY on the provided snapshots, produce a JSON object and nothing else that matches this exact schema:',

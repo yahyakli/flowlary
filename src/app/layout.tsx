@@ -9,6 +9,7 @@ import { Footer } from "@/components/layout/Footer";
 import { Toaster } from "@/components/ui/sonner";
 import { SessionProvider } from "next-auth/react";
 import { ScrollToTop } from "@/components/layout/ScrollToTop";
+import { LocaleProvider } from "@/components/locale-provider";
 
 export const metadata: Metadata = {
   title: {
@@ -30,7 +31,7 @@ export default function RootLayout({
       className={cn("h-full antialiased font-sans")}
     >
       <body suppressHydrationWarning className="min-h-full overflow-x-hidden bg-paper text-ink antialiased transition-colors duration-300 dark:bg-[#111B17] dark:text-[#E8EFE8]">
-        <ThemeProviderWrapper>
+        <LocaleProvider><ThemeProviderWrapper>
           <SessionProvider>
             <div className="relative flex min-h-screen flex-col bg-paper text-ink transition-colors duration-300 dark:bg-[#111B17] dark:text-[#E8EFE8]">
               <Navbar />
@@ -39,7 +40,7 @@ export default function RootLayout({
               <ScrollToTop />
             </div>
           </SessionProvider>
-        </ThemeProviderWrapper>
+        </ThemeProviderWrapper></LocaleProvider>
         <Toaster position="top-right" richColors />
       </body>
     </html>

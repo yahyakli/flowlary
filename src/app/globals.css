@@ -2,6 +2,20 @@
 @tailwind components;
 @tailwind utilities;
 
+/* Arabic needs a script-compatible face and natural letter spacing. */
+html[lang="ar"] {
+  font-family: Tahoma, "Arial", sans-serif;
+}
+
+html[lang="ar"] :is(body, h1, h2, h3, h4, h5, h6, .font-display, .font-sans, .font-mono) {
+  font-family: Tahoma, "Arial", sans-serif;
+  letter-spacing: normal;
+}
+
+html[lang="ar"] :is(input, textarea, select, button) {
+  letter-spacing: normal;
+}
+
 @layer base {
   :root {
     --background: 54 24% 95%;

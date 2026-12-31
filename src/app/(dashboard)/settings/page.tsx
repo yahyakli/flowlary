@@ -1,5 +1,6 @@
 "use client";
 
+import { T, useLocale } from "@/components/locale-provider";
 import { useEffect, useState } from "react";
 import { User, Shield, LogOut, ChevronRight, Lock, Eye, EyeOff, MoonStar, Sun } from "lucide-react";
 import { signOut, useSession } from "next-auth/react";
@@ -7,10 +8,11 @@ import { useTheme } from "next-themes";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { updateProfileSchema, UpdateProfileSchema, updatePasswordSchema, UpdatePasswordSchema } from "@/lib/validations/user.schema";
-import { toast } from "sonner";
+import { toast } from "@/lib/i18n/notifications";
 import { buildThemeCookie } from "@/lib/theme";
 
 export default function SettingsPage() {
+  const { t: tr } = useLocale();
   const { data: session, update: updateSession } = useSession();
   const { theme, resolvedTheme, setTheme } = useTheme();
   const [activeTab, setActiveTab] = useState<'profile' | 'security'>('profile');
@@ -122,15 +124,15 @@ export default function SettingsPage() {
         <div className="relative flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
           <div className="space-y-3">
             <div className="inline-flex items-center gap-2 rounded-full bg-slate-400/10 px-4 py-1.5 text-xs font-bold uppercase tracking-[0.2em] text-slate-400 ring-1 ring-slate-400/20">
-              <span className="size-2 rounded-full bg-slate-400 animate-pulse" />
+              <span className="size-2 rounded-full bg-slate-400 animate-pulse" /><T>
               Account Settings
-            </div>
-            <h2 className="text-3xl font-black tracking-tight text-white sm:text-4xl lg:text-5xl">
+            </T></div>
+            <h2 className="text-3xl font-black tracking-tight text-white sm:text-4xl lg:text-5xl"><T>
               Settings
-            </h2>
-            <p className="max-w-xl text-base text-slate-300 sm:text-lg">
+            </T></h2>
+            <p className="max-w-xl text-base text-slate-300 sm:text-lg"><T>
               Manage your profile information and account security.
-            </p>
+            </T></p>
           </div>
         </div>
       </div>
@@ -146,9 +148,9 @@ export default function SettingsPage() {
                 : 'text-slate-600 hover:bg-slate-100 dark:text-slate-400 dark:hover:bg-slate-800'
             }`}
           >
-            <User className="size-5" />
+            <User className="size-5" /><T>
             Profile
-            {activeTab === 'profile' && <ChevronRight className="ml-auto size-4" />}
+            </T>{activeTab === 'profile' && <ChevronRight className="ml-auto size-4" />}
           </button>
           
           <button
@@ -159,9 +161,9 @@ export default function SettingsPage() {
                 : 'text-slate-600 hover:bg-slate-100 dark:text-slate-400 dark:hover:bg-slate-800'
             }`}
           >
-            <Shield className="size-5" />
+            <Shield className="size-5" /><T>
             Security
-            {activeTab === 'security' && <ChevronRight className="ml-auto size-4" />}
+            </T>{activeTab === 'security' && <ChevronRight className="ml-auto size-4" />}
           </button>
 
           <div className="pt-4 mt-4 border-t border-slate-100 dark:border-slate-800">
@@ -169,9 +171,9 @@ export default function SettingsPage() {
               onClick={handleSignOut}
               className="flex w-full items-center gap-3 rounded-xl px-4 py-3 text-sm font-bold text-rose-500 hover:bg-rose-50 dark:hover:bg-rose-500/10"
             >
-              <LogOut className="size-5" />
+              <LogOut className="size-5" /><T>
               Sign Out
-            </button>
+            </T></button>
           </div>
         </div>
 
@@ -180,32 +182,32 @@ export default function SettingsPage() {
           <div className="rounded-[2rem] border border-slate-200 bg-white p-5 shadow-sm sm:p-6 dark:border-slate-800 dark:bg-slate-900/40">
             <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
               <div>
-                <p className="text-xs font-bold uppercase tracking-[0.24em] text-slate-500">Appearance</p>
-                <h3 className="mt-2 text-lg font-bold text-slate-900 dark:text-slate-50">Dark mode</h3>
-                <p className="mt-1 text-sm text-slate-500">Switch between light and dark themes and keep the preference across visits.</p>
+                <p className="text-xs font-bold uppercase tracking-[0.24em] text-slate-500"><T>Appearance</T></p>
+                <h3 className="mt-2 text-lg font-bold text-slate-900 dark:text-slate-50"><T>Dark mode</T></h3>
+                <p className="mt-1 text-sm text-slate-500"><T>Switch between light and dark themes and keep the preference across visits.</T></p>
               </div>
               <button
                 type="button"
                 onClick={toggleTheme}
                 className="inline-flex items-center justify-between gap-3 rounded-full border border-slate-200 bg-slate-50 px-4 py-2 text-sm font-semibold text-slate-700 transition hover:bg-slate-100 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-300 dark:hover:bg-slate-800"
-                aria-label="Toggle dark mode"
+                aria-label={tr("Toggle dark mode")}
               >
                 {mounted ? (isDark ? <Sun className="size-4" /> : <MoonStar className="size-4" />) : <MoonStar className="size-4" />}
-                <span>{mounted ? (isDark ? "Switch to light" : "Switch to dark") : "Theme"}</span>
+                <span><T>{mounted ? (isDark ? "Switch to light" : "Switch to dark") : "Theme"}</T></span>
               </button>
             </div>
           </div>
           {activeTab === 'profile' ? (
             <form onSubmit={handleProfileSubmit(onProfileSubmit)} className="rounded-[2rem] border border-slate-200 bg-white p-5 shadow-sm sm:p-8 dark:border-slate-800 dark:bg-slate-900/40">
-              <h3 className="text-xl font-bold text-slate-900 dark:text-slate-50">Profile Information</h3>
-              <p className="mt-1 text-sm text-slate-500">Update your public profile details.</p>
+              <h3 className="text-xl font-bold text-slate-900 dark:text-slate-50"><T>Profile Information</T></h3>
+              <p className="mt-1 text-sm text-slate-500"><T>Update your public profile details.</T></p>
 
               <div className="mt-8 space-y-6">
                 <div className="space-y-2">
-                  <label className="text-xs font-bold uppercase tracking-wider text-slate-500">Full Name</label>
+                  <label className="text-xs font-bold uppercase tracking-wider text-slate-500"><T>Full Name</T></label>
                   <input
                     type="text"
-                    placeholder="Enter your full name"
+                    placeholder={tr("Enter your full name")}
                     className="w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm outline-none focus:border-slate-900 dark:border-slate-700 dark:bg-slate-950 dark:focus:border-white transition-all"
                     {...registerProfile("name")}
                   />
@@ -215,14 +217,14 @@ export default function SettingsPage() {
                 </div>
 
                 <div className="space-y-2">
-                  <label className="text-xs font-bold uppercase tracking-wider text-slate-500">Email Address</label>
+                  <label className="text-xs font-bold uppercase tracking-wider text-slate-500"><T>Email Address</T></label>
                   <input
                     type="email"
                     disabled
                     value={session?.user?.email || ""}
                     className="w-full rounded-xl border border-slate-200 bg-slate-100 px-4 py-3 text-sm text-slate-500 outline-none cursor-not-allowed dark:border-slate-700 dark:bg-slate-900 dark:text-slate-400"
                   />
-                  <p className="text-[10px] text-slate-400">Email cannot be changed.</p>
+                  <p className="text-[10px] text-slate-400"><T>Email cannot be changed.</T></p>
                 </div>
 
                 <div className="flex justify-end pt-4">
@@ -233,9 +235,9 @@ export default function SettingsPage() {
                   >
                     {isUpdatingProfile ? (
                       <>
-                        <div className="size-4 animate-spin rounded-full border-2 border-white/30 border-t-white dark:border-slate-900/30 dark:border-t-slate-900" />
+                        <div className="size-4 animate-spin rounded-full border-2 border-white/30 border-t-white dark:border-slate-900/30 dark:border-t-slate-900" /><T>
                         Saving...
-                      </>
+                      </T></>
                     ) : (
                       "Save Changes"
                     )}
@@ -245,25 +247,25 @@ export default function SettingsPage() {
             </form>
           ) : (
             <form onSubmit={handlePasswordSubmit(onPasswordSubmit)} className="rounded-[2rem] border border-slate-200 bg-white p-5 shadow-sm sm:p-8 dark:border-slate-800 dark:bg-slate-900/40">
-              <h3 className="text-xl font-bold text-slate-900 dark:text-slate-50">Account Security</h3>
-              <p className="mt-1 text-sm text-slate-500">Manage your password and security preferences.</p>
+              <h3 className="text-xl font-bold text-slate-900 dark:text-slate-50"><T>Account Security</T></h3>
+              <p className="mt-1 text-sm text-slate-500"><T>Manage your password and security preferences.</T></p>
 
               <div className="mt-8 space-y-6">
                 <div className="space-y-4">
                   <div className="space-y-2">
-                    <label className="text-xs font-bold uppercase tracking-wider text-slate-500">Current Password</label>
+                    <label className="text-xs font-bold uppercase tracking-wider text-slate-500"><T>Current Password</T></label>
                     <div className="relative">
-                      <Lock className="absolute left-4 top-1/2 size-4 -translate-y-1/2 text-slate-400" />
+                      <Lock className="absolute start-4 top-1/2 size-4 -translate-y-1/2 text-slate-400" />
                       <input
                         type={showCurrentPassword ? "text" : "password"}
                         placeholder="••••••••"
-                        className="w-full rounded-xl border border-slate-200 bg-slate-50 py-3 pl-11 pr-11 text-sm outline-none focus:border-slate-900 dark:border-slate-700 dark:bg-slate-950 dark:focus:border-white transition-all"
+                        className="w-full rounded-xl border border-slate-200 bg-slate-50 py-3 ps-11 pe-11 text-sm outline-none focus:border-slate-900 dark:border-slate-700 dark:bg-slate-950 dark:focus:border-white transition-all"
                         {...registerPassword("currentPassword")}
                       />
                       <button 
                         type="button"
                         onClick={() => setShowCurrentPassword(!showCurrentPassword)}
-                        className="absolute right-4 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200"
+                        className="absolute end-4 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200"
                       >
                         {showCurrentPassword ? <EyeOff className="size-4" /> : <Eye className="size-4" />}
                       </button>
@@ -274,19 +276,19 @@ export default function SettingsPage() {
                   </div>
 
                   <div className="space-y-2">
-                    <label className="text-xs font-bold uppercase tracking-wider text-slate-500">New Password</label>
+                    <label className="text-xs font-bold uppercase tracking-wider text-slate-500"><T>New Password</T></label>
                     <div className="relative">
-                      <Lock className="absolute left-4 top-1/2 size-4 -translate-y-1/2 text-slate-400" />
+                      <Lock className="absolute start-4 top-1/2 size-4 -translate-y-1/2 text-slate-400" />
                       <input
                         type={showNewPassword ? "text" : "password"}
                         placeholder="••••••••"
-                        className="w-full rounded-xl border border-slate-200 bg-slate-50 py-3 pl-11 pr-11 text-sm outline-none focus:border-slate-900 dark:border-slate-700 dark:bg-slate-950 dark:focus:border-white transition-all"
+                        className="w-full rounded-xl border border-slate-200 bg-slate-50 py-3 ps-11 pe-11 text-sm outline-none focus:border-slate-900 dark:border-slate-700 dark:bg-slate-950 dark:focus:border-white transition-all"
                         {...registerPassword("newPassword")}
                       />
                       <button 
                         type="button"
                         onClick={() => setShowNewPassword(!showNewPassword)}
-                        className="absolute right-4 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200"
+                        className="absolute end-4 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200"
                       >
                         {showNewPassword ? <EyeOff className="size-4" /> : <Eye className="size-4" />}
                       </button>
@@ -297,19 +299,19 @@ export default function SettingsPage() {
                   </div>
 
                   <div className="space-y-2">
-                    <label className="text-xs font-bold uppercase tracking-wider text-slate-500">Confirm New Password</label>
+                    <label className="text-xs font-bold uppercase tracking-wider text-slate-500"><T>Confirm New Password</T></label>
                     <div className="relative">
-                      <Lock className="absolute left-4 top-1/2 size-4 -translate-y-1/2 text-slate-400" />
+                      <Lock className="absolute start-4 top-1/2 size-4 -translate-y-1/2 text-slate-400" />
                       <input
                         type={showConfirmPassword ? "text" : "password"}
                         placeholder="••••••••"
-                        className="w-full rounded-xl border border-slate-200 bg-slate-50 py-3 pl-11 pr-11 text-sm outline-none focus:border-slate-900 dark:border-slate-700 dark:bg-slate-950 dark:focus:border-white transition-all"
+                        className="w-full rounded-xl border border-slate-200 bg-slate-50 py-3 ps-11 pe-11 text-sm outline-none focus:border-slate-900 dark:border-slate-700 dark:bg-slate-950 dark:focus:border-white transition-all"
                         {...registerPassword("confirmPassword")}
                       />
                       <button 
                         type="button"
                         onClick={() => setShowConfirmPassword(!showConfirmPassword)}
-                        className="absolute right-4 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200"
+                        className="absolute end-4 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200"
                       >
                         {showConfirmPassword ? <EyeOff className="size-4" /> : <Eye className="size-4" />}
                       </button>
@@ -328,9 +330,9 @@ export default function SettingsPage() {
                   >
                     {isUpdatingPassword ? (
                       <>
-                        <div className="size-4 animate-spin rounded-full border-2 border-white/30 border-t-white dark:border-slate-900/30 dark:border-t-slate-900" />
+                        <div className="size-4 animate-spin rounded-full border-2 border-white/30 border-t-white dark:border-slate-900/30 dark:border-t-slate-900" /><T>
                         Updating...
-                      </>
+                      </T></>
                     ) : (
                       "Update Password"
                     )}

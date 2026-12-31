@@ -1,5 +1,6 @@
 "use client";
 
+import { T, useLocale } from "@/components/locale-provider";
 import { useState, useEffect, useRef, useCallback } from "react";
 import {
   Dialog,
@@ -19,6 +20,8 @@ interface AllTransactionsModalProps {
 }
 
 export function AllTransactionsModal({ isOpen, onClose }: AllTransactionsModalProps) {
+  const { t: tr } = useLocale();
+  const { locale } = useLocale();
   const [expenses, setExpenses] = useState<IExpense[]>([]);
   const [page, setPage] = useState(1);
   const [hasMore, setHasMore] = useState(true);
@@ -94,7 +97,7 @@ export function AllTransactionsModal({ isOpen, onClose }: AllTransactionsModalPr
   // Let's group by month and year for a nice UI.
   const groupedExpenses: Record<string, IExpense[]> = {};
   expenses.forEach(e => {
-    const monthYear = formatMonthYear(e.date ?? e.createdAt);
+    const monthYear = formatMonthYear(e.date ?? e.createdAt, locale);
     if (!groupedExpenses[monthYear]) {
       groupedExpenses[monthYear] = [];
     }
@@ -105,13 +108,13 @@ export function AllTransactionsModal({ isOpen, onClose }: AllTransactionsModalPr
     <Dialog open={isOpen} onOpenChange={onClose}>
       <DialogContent className="max-h-[90dvh] max-w-3xl gap-0 overflow-hidden flex flex-col p-0 rounded-[1.5rem] bg-white dark:bg-slate-950 border border-slate-200 dark:border-slate-800 shadow-2xl transition-all duration-300 sm:rounded-[2rem]">
         <DialogHeader className="p-4 border-b border-slate-200 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-900/50 backdrop-blur-md sm:p-6">
-          <DialogTitle className="text-2xl font-black text-slate-900 dark:text-white">All Transactions</DialogTitle>
+          <DialogTitle className="text-2xl font-black text-slate-900 dark:text-white"><T>All Transactions</T></DialogTitle>
           <div className="relative mt-4">
-            <Search className="absolute left-3 top-1/2 size-4 -translate-y-1/2 text-slate-400" />
+            <Search className="absolute start-3 top-1/2 size-4 -translate-y-1/2 text-slate-400" />
             <input
               type="text"
-              placeholder="Search all transactions..."
-              className="w-full rounded-2xl border border-slate-200 bg-white py-2.5 pl-10 pr-4 text-sm outline-none transition-all focus:border-emerald-500 focus:ring-4 focus:ring-emerald-500/10 dark:border-slate-800 dark:bg-slate-900"
+              placeholder={tr("Search all transactions...")}
+              className="w-full rounded-2xl border border-slate-200 bg-white py-2.5 ps-10 pe-4 text-sm outline-none transition-all focus:border-emerald-500 focus:ring-4 focus:ring-emerald-500/10 dark:border-slate-800 dark:bg-slate-900"
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
             />
@@ -124,8 +127,8 @@ export function AllTransactionsModal({ isOpen, onClose }: AllTransactionsModalPr
               <div className="mb-4 flex size-16 items-center justify-center rounded-full bg-slate-100 dark:bg-slate-900">
                 <Search className="size-8 text-slate-400" />
               </div>
-              <p className="text-lg font-bold text-slate-900 dark:text-white">No results found</p>
-              <p className="text-sm text-slate-500 dark:text-slate-400">Try adjusting your search term.</p>
+              <p className="text-lg font-bold text-slate-900 dark:text-white"><T>No results found</T></p>
+              <p className="text-sm text-slate-500 dark:text-slate-400"><T>Try adjusting your search term.</T></p>
             </div>
           )}
 

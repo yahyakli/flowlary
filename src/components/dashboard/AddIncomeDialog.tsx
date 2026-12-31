@@ -1,5 +1,6 @@
 "use client";
 
+import { T, useLocale } from "@/components/locale-provider";
 import { parseAmount } from "@/lib/utils/amount";
 
 import { useState } from "react";
@@ -20,9 +21,10 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Coins, Tag, Plus, Sparkles, TrendingUp, X } from "lucide-react";
-import { toast } from "sonner";
+import { toast } from "@/lib/i18n/notifications";
 
 export function AddIncomeDialog({ onSaved }: { onSaved?: () => void }) {
+  const { t: tr } = useLocale();
   const [open, setOpen] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
 
@@ -71,9 +73,9 @@ export function AddIncomeDialog({ onSaved }: { onSaved?: () => void }) {
           <div className="flex size-10 items-center justify-center rounded-xl bg-amber-100 text-amber-600 transition-colors group-hover:bg-amber-500 group-hover:text-white dark:bg-amber-500/10 dark:text-amber-400">
             <Coins className="size-5" />
           </div>
-          <div className="text-left">
-            <p className="text-xs font-bold uppercase tracking-wider text-slate-500">Earnings</p>
-            <p className="text-sm font-black text-slate-900 dark:text-white">Add Money</p>
+          <div className="text-start">
+            <p className="text-xs font-bold uppercase tracking-wider text-slate-500"><T>Earnings</T></p>
+            <p className="text-sm font-black text-slate-900 dark:text-white"><T>Add Money</T></p>
           </div>
           <Plus className="ml-auto size-4 text-slate-300 transition-transform group-hover:rotate-90 group-hover:text-amber-500" />
         </button>
@@ -85,8 +87,8 @@ export function AddIncomeDialog({ onSaved }: { onSaved?: () => void }) {
         <DialogClose asChild>
           <button 
             type="button"
-            className="absolute right-3 top-3 z-50 flex size-10 items-center justify-center rounded-full bg-white/20 text-white backdrop-blur-md transition-all hover:bg-white/30 hover:scale-110 active:scale-95 sm:right-6 sm:top-6"
-            aria-label="Close dialog"
+            className="absolute end-3 top-3 z-50 flex size-10 items-center justify-center rounded-full bg-white/20 text-white backdrop-blur-md transition-all hover:bg-white/30 hover:scale-110 active:scale-95 sm:end-6 sm:top-6"
+            aria-label={tr("Close dialog")}
           >
             <X className="size-5" />
           </button>
@@ -94,7 +96,7 @@ export function AddIncomeDialog({ onSaved }: { onSaved?: () => void }) {
 
         <div className="relative h-24 w-full bg-gradient-to-r from-amber-500 to-orange-500 p-8">
           <div className="absolute -right-4 -top-4 size-24 rounded-full bg-white/20 blur-xl" />
-          <TrendingUp className="absolute left-8 top-8 size-8 text-white/30" />
+          <TrendingUp className="absolute start-8 top-8 size-8 text-white/30" />
         </div>
         
         <div className="relative -mt-10 px-8">
@@ -102,12 +104,12 @@ export function AddIncomeDialog({ onSaved }: { onSaved?: () => void }) {
             <Sparkles className="size-8 text-amber-500" />
           </div>
           <DialogHeader className="mt-4">
-            <DialogTitle className="text-3xl font-black tracking-tight text-slate-900 dark:text-white">
+            <DialogTitle className="text-3xl font-black tracking-tight text-slate-900 dark:text-white"><T>
               Extra Earnings
-            </DialogTitle>
-            <p className="text-sm text-slate-500 dark:text-slate-400">
+            </T></DialogTitle>
+            <p className="text-sm text-slate-500 dark:text-slate-400"><T>
               Record freelance work, gifts, or other one-off income.
-            </p>
+            </T></p>
           </DialogHeader>
         </div>
 
@@ -115,23 +117,23 @@ export function AddIncomeDialog({ onSaved }: { onSaved?: () => void }) {
           <div className="space-y-5">
             <div className="space-y-2">
               <Label htmlFor="source" className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-slate-500">
-                <Tag className="size-3.5" /> Income Source
-              </Label>
+                <Tag className="size-3.5" /><T> Income Source
+              </T></Label>
               <Input
                 id="source"
-                placeholder="e.g., Freelance Project, Gift"
+                placeholder={tr("e.g., Freelance Project, Gift")}
                 className="h-12 rounded-2xl border-slate-200 bg-slate-50 px-4 transition-all focus:border-amber-500 focus:ring-amber-500/20 dark:border-slate-800 dark:bg-slate-900 dark:focus:border-amber-400"
                 {...register("source")}
               />
               {errors.source && (
-                <p className="text-[10px] font-bold text-rose-500">{errors.source.message}</p>
+                <p className="text-[10px] font-bold text-rose-500"><T>{errors.source.message}</T></p>
               )}
             </div>
 
             <div className="space-y-2">
               <Label htmlFor="amount" className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-slate-500">
-                <Coins className="size-3.5" /> Amount (MAD)
-              </Label>
+                <Coins className="size-3.5" /><T> Amount (MAD)
+              </T></Label>
               <div className="relative group">
                 <Input
                   id="amount"
@@ -143,22 +145,22 @@ export function AddIncomeDialog({ onSaved }: { onSaved?: () => void }) {
                 />
               </div>
               {errors.amount && (
-                <p className="text-[10px] font-bold text-rose-500">{errors.amount.message}</p>
+                <p className="text-[10px] font-bold text-rose-500"><T>{errors.amount.message}</T></p>
               )}
             </div>
 
             <div className="space-y-2">
               <Label htmlFor="notes" className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-slate-500">
-                <Tag className="size-3.5" /> Notes
-              </Label>
+                <Tag className="size-3.5" /><T> Notes
+              </T></Label>
               <Input
                 id="notes"
-                placeholder="Optional details"
+                placeholder={tr("Optional details")}
                 className="h-12 rounded-2xl border-slate-200 bg-slate-50 px-4 transition-all focus:border-amber-500 focus:ring-amber-500/20 dark:border-slate-800 dark:bg-slate-900 dark:focus:border-amber-400"
                 {...register("notes")}
               />
               {errors.notes && (
-                <p className="text-[10px] font-bold text-rose-500">{errors.notes.message}</p>
+                <p className="text-[10px] font-bold text-rose-500"><T>{errors.notes.message}</T></p>
               )}
             </div>
           </div>
@@ -171,9 +173,9 @@ export function AddIncomeDialog({ onSaved }: { onSaved?: () => void }) {
             >
               {isLoading ? (
                 <div className="flex items-center gap-2">
-                  <div className="size-4 animate-spin rounded-full border-2 border-slate-400 border-t-white" />
+                  <div className="size-4 animate-spin rounded-full border-2 border-slate-400 border-t-white" /><T>
                   Recording...
-                </div>
+                </T></div>
               ) : (
                 "Boost Balance"
               )}

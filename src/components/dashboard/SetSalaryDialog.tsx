@@ -1,6 +1,8 @@
 "use client";
 
+import { T, useLocale } from "@/components/locale-provider";
 import { parseAmount } from "@/lib/utils/amount";
+import { payDayExplanation } from "@/lib/i18n/translate";
 
 import { useState, useEffect } from "react";
 import { useForm } from "react-hook-form";
@@ -22,6 +24,7 @@ import { Label } from "@/components/ui/label";
 import { Wallet, Landmark, Calendar, Coins, Info, Sparkles, ArrowRight, X } from "lucide-react";
 
 export function SetSalaryDialog() {
+  const { t: tr, locale } = useLocale();
   const [open, setOpen] = useState(false);
   const { salary, payDay, initialBalance, isLoading, updateSalary, fetchSalary } = useSalaryStore();
 
@@ -69,21 +72,21 @@ export function SetSalaryDialog() {
           <div className="flex size-10 items-center justify-center rounded-xl bg-blue-100 text-blue-600 transition-colors group-hover:bg-blue-500 group-hover:text-white dark:bg-blue-500/10 dark:text-blue-400">
             <Landmark className="size-5" />
           </div>
-          <div className="text-left">
-            <p className="text-xs font-bold uppercase tracking-wider text-slate-500">Finances</p>
-            <p className="text-sm font-black text-slate-900 dark:text-white">Setup Base</p>
+          <div className="text-start">
+            <p className="text-xs font-bold uppercase tracking-wider text-slate-500"><T>Finances</T></p>
+            <p className="text-sm font-black text-slate-900 dark:text-white"><T>Setup Base</T></p>
           </div>
         </button>
       </DialogTrigger>
-      <DialogContent 
+      <DialogContent
         showCloseButton={false}
         className="flex max-h-[90dvh] flex-col gap-0 overflow-hidden overscroll-contain rounded-[1.75rem] border-none bg-white p-0 shadow-2xl dark:bg-slate-950 sm:max-w-[520px] sm:rounded-[2.5rem]"
       >
         <DialogClose asChild>
-          <button 
+          <button
             type="button"
-            className="absolute right-3 top-3 z-50 flex size-10 items-center justify-center rounded-full bg-white/20 text-white backdrop-blur-md transition-all hover:bg-white/30 hover:scale-110 active:scale-95 sm:right-6 sm:top-6"
-            aria-label="Close dialog"
+            className="absolute end-3 top-3 z-50 flex size-10 items-center justify-center rounded-full bg-white/20 text-white backdrop-blur-md transition-all hover:bg-white/30 hover:scale-110 active:scale-95 sm:end-6 sm:top-6"
+            aria-label={tr("Close dialog")}
           >
             <X className="size-5" />
           </button>
@@ -91,21 +94,21 @@ export function SetSalaryDialog() {
 
         <div className="relative h-24 w-full bg-gradient-to-r from-blue-600 to-indigo-600 p-8">
           <div className="absolute -right-6 -top-6 size-32 rounded-full bg-white/10 blur-2xl" />
-          <div className="absolute left-1/4 top-1/2 size-16 rounded-full bg-indigo-400/20 blur-xl" />
-          <Sparkles className="absolute left-8 top-8 size-8 text-white/20" />
+          <div className="absolute start-1/4 top-1/2 size-16 rounded-full bg-indigo-400/20 blur-xl" />
+          <Sparkles className="absolute start-8 top-8 size-8 text-white/20" />
         </div>
-        
+
         <div className="relative -mt-10 px-8">
           <div className="inline-flex size-16 items-center justify-center rounded-[1.5rem] bg-white shadow-xl dark:bg-slate-900">
             <Landmark className="size-8 text-blue-600 dark:text-blue-400" />
           </div>
           <DialogHeader className="mt-4">
-            <DialogTitle className="text-3xl font-black tracking-tight text-slate-900 dark:text-white">
+            <DialogTitle className="text-3xl font-black tracking-tight text-slate-900 dark:text-white"><T>
               Financial Foundation
-            </DialogTitle>
-            <p className="text-sm text-slate-500 dark:text-slate-400">
+            </T></DialogTitle>
+            <p className="text-sm text-slate-500 dark:text-slate-400"><T>
               Save your expected pay and planning balance. These values do not change recorded money.
-            </p>
+            </T></p>
           </DialogHeader>
         </div>
 
@@ -114,8 +117,8 @@ export function SetSalaryDialog() {
             {/* Monthly Salary */}
             <div className="space-y-2">
               <Label htmlFor="amount" className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-slate-500">
-                <Wallet className="size-3.5" /> Monthly Net Salary (MAD)
-              </Label>
+                <Wallet className="size-3.5" /><T> Monthly Net Salary (MAD)
+              </T></Label>
               <div className="relative group">
                 <Input
                   id="amount"
@@ -125,12 +128,12 @@ export function SetSalaryDialog() {
                   className="h-14 rounded-2xl border-slate-200 bg-slate-50 px-5 text-lg font-black transition-all focus:border-blue-500 focus:ring-blue-500/20 dark:border-slate-800 dark:bg-slate-900 dark:focus:border-blue-400"
                   {...register("amount", { setValueAs: parseAmount })}
                 />
-                <div className="absolute right-12 top-1/2 -translate-y-1/2 text-xs font-bold text-slate-400 group-focus-within:text-blue-500">
+                <div className="absolute end-12 top-1/2 -translate-y-1/2 text-xs font-bold text-slate-400 group-focus-within:text-blue-500"><T>
                   MAD
-                </div>
+                </T></div>
               </div>
               {errors.amount && (
-                <p className="text-[10px] font-bold text-rose-500">{errors.amount.message}</p>
+                <p className="text-[10px] font-bold text-rose-500"><T>{errors.amount.message}</T></p>
               )}
             </div>
 
@@ -138,8 +141,8 @@ export function SetSalaryDialog() {
               {/* Current Balance */}
               <div className="space-y-2">
                 <Label htmlFor="initialBalance" className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-slate-500">
-                  <Coins className="size-3.5" /> Planning Balance
-                </Label>
+                  <Coins className="size-3.5" /><T> Planning Balance
+                </T></Label>
                 <Input
                   id="initialBalance"
                   type="number"
@@ -153,8 +156,8 @@ export function SetSalaryDialog() {
               {/* Pay Day */}
               <div className="space-y-2">
                 <Label htmlFor="payDay" className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-slate-500">
-                  <Calendar className="size-3.5" /> Pay Day (1-31)
-                </Label>
+                  <Calendar className="size-3.5" /><T> Pay Day (1-31)
+                </T></Label>
                 <Input
                   id="payDay"
                   type="number"
@@ -171,10 +174,9 @@ export function SetSalaryDialog() {
               <div className="flex gap-3">
                 <Info className="mt-0.5 size-4 shrink-0 text-blue-600 dark:text-blue-400" />
                 <div className="space-y-1">
-                  <p className="text-xs font-bold text-blue-900 dark:text-blue-300">About Typical Pay Day</p>
+                  <p className="text-xs font-bold text-blue-900 dark:text-blue-300"><T>About Typical Pay Day</T></p>
                   <p className="text-[11px] leading-relaxed text-blue-800/70 dark:text-blue-400/70">
-                    Your financial cycle starts on the {watchedPayDay || payDay}th. 
-                    Expenses before this date belong to the previous cycle. This helps Flowlary calculate exactly how long your current money needs to last.
+                    {payDayExplanation(watchedPayDay || payDay, locale)}
                   </p>
                 </div>
               </div>
@@ -189,13 +191,13 @@ export function SetSalaryDialog() {
             >
               {isLoading ? (
                 <div className="flex items-center gap-2">
-                  <div className="size-4 animate-spin rounded-full border-2 border-white/30 border-t-white" />
+                  <div className="size-4 animate-spin rounded-full border-2 border-white/30 border-t-white" /><T>
                   Updating...
-                </div>
+                </T></div>
               ) : (
-                <div className="flex items-center gap-2">
+                <div className="flex items-center gap-2"><T>
                   Securely Save Details
-                  <ArrowRight className="size-4" />
+                  </T><ArrowRight className="size-4" />
                 </div>
               )}
             </Button>

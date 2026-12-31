@@ -1,5 +1,6 @@
 "use client";
 
+import { T, useLocale } from "@/components/locale-provider";
 import { useEffect, useState } from "react";
 import { Skeleton } from "@/components/ui/skeleton";
 import { formatCurrency } from "@/lib/utils/currency";
@@ -41,6 +42,7 @@ function statusBadge(status: BudgetStatusItem["status"]): { label: string; class
 }
 
 export function BudgetStatus({ month }: BudgetStatusProps) {
+  const { t } = useLocale();
   const [statuses, setStatuses] = useState<BudgetStatusItem[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
@@ -88,12 +90,12 @@ export function BudgetStatus({ month }: BudgetStatusProps) {
     <div className="rounded-[2rem] border border-slate-200 bg-white p-4 shadow-sm sm:p-6 dark:border-slate-800 dark:bg-slate-900/50">
       <div className="flex items-center justify-between">
         <div>
-          <h2 className="text-lg font-semibold text-slate-900 dark:text-slate-50">
+          <h2 className="text-lg font-semibold text-slate-900 dark:text-slate-50"><T>
             Budget Status
-          </h2>
-          <p className="mt-1 text-sm text-slate-500">
+          </T></h2>
+          <p className="mt-1 text-sm text-slate-500"><T>
             Per-category spending vs. monthly limit
-          </p>
+          </T></p>
         </div>
       </div>
 
@@ -102,9 +104,9 @@ export function BudgetStatus({ month }: BudgetStatusProps) {
           {error}
         </div>
       ) : statuses.length === 0 ? (
-        <div className="mt-4 flex h-[120px] items-center justify-center rounded-3xl border border-dashed border-slate-300 bg-slate-50/60 text-sm text-slate-500 dark:border-slate-700 dark:bg-slate-900/40">
+        <div className="mt-4 flex h-[120px] items-center justify-center rounded-3xl border border-dashed border-slate-300 bg-slate-50/60 text-sm text-slate-500 dark:border-slate-700 dark:bg-slate-900/40"><T>
           No budgets set for any category yet.
-        </div>
+        </T></div>
       ) : (
         <div className="mt-4 space-y-4">
           {statuses.map((item) => {
@@ -119,12 +121,12 @@ export function BudgetStatus({ month }: BudgetStatusProps) {
                 <div className="mb-2 flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
                   <div className="flex min-w-0 flex-wrap items-center gap-2 sm:gap-3">
                     <span className="text-sm font-medium text-slate-700 dark:text-slate-300">
-                      {item.category}
+                      {t(item.category)}
                     </span>
                     <span
                       className={`rounded-full px-2.5 py-0.5 text-xs font-semibold ${badge.className}`}
                     >
-                      {badge.label}
+                      <T>{badge.label}</T>
                     </span>
                   </div>
                   <span className="text-xs font-semibold tabular-nums text-slate-900 sm:text-sm dark:text-slate-50">
@@ -143,12 +145,12 @@ export function BudgetStatus({ month }: BudgetStatusProps) {
 
                 <div className="mt-1.5 flex flex-wrap justify-between gap-x-3 gap-y-1 text-xs tabular-nums text-slate-500">
                   <span>
-                    {item.percentage.toFixed(1)}% used
-                  </span>
+                    {item.percentage.toFixed(1)}<T>% used
+                  </T></span>
                   <span>
                     {item.remaining >= 0
-                      ? `${formatCurrency(item.remaining)} remaining`
-                      : `${formatCurrency(Math.abs(item.remaining))} over limit`}
+                      ? `${formatCurrency(item.remaining)} ${t("remaining")}`
+                      : `${formatCurrency(Math.abs(item.remaining))} ${t("over limit")}`}
                   </span>
                 </div>
               </div>
