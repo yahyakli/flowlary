@@ -2,6 +2,15 @@
 @tailwind components;
 @tailwind utilities;
 
+.currency-ar {
+  font-family: "Amiri", "Noto Naskh Arabic", "Arabic Typesetting", "Traditional Arabic", serif;
+  font-size: 1.2em;
+  font-weight: 400;
+  letter-spacing: normal;
+  text-transform: none;
+  unicode-bidi: isolate;
+}
+
 /* Arabic needs a script-compatible face and natural letter spacing. */
 html[lang="ar"] {
   font-family: Tahoma, "Arial", sans-serif;

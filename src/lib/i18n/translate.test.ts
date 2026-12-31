@@ -5,6 +5,13 @@ import { formatMonthYear } from "../utils/dateTime";
 import { buildChatSystemPrompt, buildInsightsPrompt } from "../ai/prompts";
 
 describe("localization", () => {
+  it("uses the Arabic dirham label for static currency text", () => {
+    expect(translate("  MAD\n", "ar")).toBe("  درهم\n");
+    expect(translate("Amount (MAD)", "ar")).toBe("المبلغ (درهم)");
+    expect(translate("Amount (MAD)", "fr")).toBe("Montant (MAD)");
+    expect(translate("MAD", "en")).toBe("MAD");
+  });
+
   it("uses contextual financial terminology", () => {
     expect(translate("Net Balance", "fr")).toBe("Solde net");
     expect(translate("Net Balance", "ar")).toBe("صافي الرصيد");

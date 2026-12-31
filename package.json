@@ -16,6 +16,7 @@
     "@auth/mongodb-adapter": "^3.11.2",
     "@fontsource-variable/manrope": "^6.0.0",
     "@fontsource-variable/newsreader": "^6.0.2",
+    "@fontsource/amiri": "^6.0.1",
     "@hookform/resolvers": "^5.2.2",
     "ai": "^6.0.156",
     "axios": "^1.15.0",

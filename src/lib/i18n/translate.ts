@@ -13,9 +13,11 @@ const dictionary = new Map(phrases.trim().split("\n").filter(Boolean).map(line =
 export function translate(text: string, locale: Locale): string {
   if (locale === "en") return text;
   const key = normalize(text);
+  if (locale === "ar" && key === "MAD") return text.replace("MAD", "درهم");
   const translated = dictionary.get(key)?.[locale];
   if (!translated) return text;
-  return text.slice(0, text.length - text.trimStart().length) + translated + text.slice(text.trimEnd().length);
+  const localized = locale === "ar" ? translated.replace(/\bMAD\b/g, "درهم") : translated;
+  return text.slice(0, text.length - text.trimStart().length) + localized + text.slice(text.trimEnd().length);
 }
 
 export function monthsRemaining(months: number, locale: Locale) {

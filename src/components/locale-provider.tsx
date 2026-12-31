@@ -39,6 +39,13 @@ export function useLocale() {
 }
 
 export function T({ children }: { children?: ReactNode }) {
-  const { t } = useLocale();
-  return <>{Children.map(children, child => typeof child === "string" ? t(child) : child)}</>;
+  const { locale, t } = useLocale();
+  return <>{Children.map(children, child => {
+    if (typeof child !== "string") return child;
+    const translated = t(child);
+    if (locale !== "ar" || !/\bMAD\b/.test(child)) return translated;
+    return translated.split("درهم").map((part, index) => <span key={index}>
+      {index > 0 && <span className="currency-ar" lang="ar">درهم</span>}{part}
+    </span>);
+  })}</>;
 }

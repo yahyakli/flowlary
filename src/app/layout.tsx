@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import "@fontsource-variable/manrope";
 import "@fontsource-variable/newsreader";
+import "@fontsource/amiri/arabic-400.css";
 import "./globals.css";
 import { cn } from "@/lib/utils";
 import { ThemeProviderWrapper } from "@/components/theme-provider";
