@@ -1,5 +1,7 @@
 "use client";
 
+import { parseAmount } from "@/lib/utils/amount";
+
 import { useState } from "react";
 import { useForm } from "react-hook-form";
 import { z } from "zod";
@@ -20,7 +22,7 @@ import { Label } from "@/components/ui/label";
 import { Coins, Tag, Plus, Sparkles, TrendingUp, X } from "lucide-react";
 import { toast } from "sonner";
 
-export function AddIncomeDialog() {
+export function AddIncomeDialog({ onSaved }: { onSaved?: () => void }) {
   const [open, setOpen] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
 
@@ -49,6 +51,7 @@ export function AddIncomeDialog() {
 
       if (res.ok) {
         toast.success("Income recorded! Your balance has been updated.");
+        onSaved?.();
         reset();
         setOpen(false);
       } else {
@@ -136,7 +139,7 @@ export function AddIncomeDialog() {
                   step="0.01"
                   placeholder="0.00"
                   className="h-14 rounded-2xl border-slate-200 bg-slate-50 px-5 text-lg font-black transition-all focus:border-amber-500 focus:ring-amber-500/20 dark:border-slate-800 dark:bg-slate-900 dark:focus:border-amber-400"
-                  {...register("amount", { valueAsNumber: true })}
+                  {...register("amount", { setValueAs: parseAmount })}
                 />
               </div>
               {errors.amount && (

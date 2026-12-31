@@ -1,3 +1,4 @@
+import { refreshSnapshot } from "@/lib/ledger/refreshSnapshot";
 import { auth } from '@/lib/auth';
 import connectDB from '@/lib/db/mongoose';
 import { MonthlySnapshot } from '@/lib/db/models/MonthlySnapshot';
@@ -48,7 +49,8 @@ export async function GET(request: Request) {
     let latestUpdatedAt: Date | null = null;
     const expenseByCategory: Record<string, number> = {};
 
-    for (const s of snapshots) {
+    for (const raw of snapshots) {
+      const s = await refreshSnapshot(userId, raw);
       totalIncome += s.totalIncome ?? 0;
       totalExpenses += s.totalExpenses ?? 0;
       if (s.updatedAt) {
@@ -93,11 +95,13 @@ export async function GET(request: Request) {
   }
 
   const findOneQuery = MonthlySnapshot.findOne({ userId: userId.toString(), month: monthParam }).lean();
-  const snapshot = typeof (findOneQuery as any).exec === 'function' ? await (findOneQuery as any).exec() : await findOneQuery;
+  const rawSnapshot = typeof (findOneQuery as any).exec === 'function' ? await (findOneQuery as any).exec() : await findOneQuery;
 
-  if (!snapshot) {
+  if (!rawSnapshot) {
     return new Response(JSON.stringify(zeroSnapshot(userId, monthParam)), { status: 200 });
   }
+
+  const snapshot = await refreshSnapshot(userId, rawSnapshot);
 
   // Normalize expenseByCategory to plain object
   let expenseByCategory: Record<string, number> = {};

@@ -21,16 +21,39 @@ export function AIChatPanel() {
   const [messages, setMessages] = useState<ChatMessage[]>([]);
   const [draft, setDraft] = useState("");
   const [isSending, setIsSending] = useState(false);
-  const messagesEndRef = useRef<HTMLDivElement>(null);
+  const messagesRef = useRef<HTMLDivElement>(null);
+  const sectionRef = useRef<HTMLElement>(null);
+  useEffect(() => {
+    const section = sectionRef.current;
+    const handleWheel = (event: WheelEvent) => {
+      if (!messagesRef.current?.contains(event.target as Node)) event.preventDefault();
+    };
+    section?.addEventListener("wheel", handleWheel, { passive: false });
+    return () => section?.removeEventListener("wheel", handleWheel);
+  }, []);
+  const [used, setUsed] = useState<number | null>(null);
+  const [limit, setLimit] = useState(5);
 
   useEffect(() => {
-    messagesEndRef.current?.scrollIntoView({ behavior: "smooth", block: "end" });
+    const loadUsage = () => {
+      void fetch("/api/ai/chat", { cache: "no-store" }).then(r => r.ok ? r.json() : null)
+        .then(data => { if (data) { setUsed(data.used); setLimit(data.limit); } }).catch(() => {});
+    };
+    loadUsage();
+    const timer = window.setInterval(loadUsage, 60_000);
+    window.addEventListener("focus", loadUsage);
+    return () => { window.clearInterval(timer); window.removeEventListener("focus", loadUsage); };
+  }, []);
+
+  useEffect(() => {
+    const panel = messagesRef.current;
+    if (panel) panel.scrollTop = panel.scrollHeight;
   }, [messages]);
 
   async function sendMessage(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     const content = draft.trim();
-    if (!content || isSending) return;
+    if (!content || isSending || (used !== null && used >= limit)) return;
 
     const nextMessages = [...messages, createMessage("user", content)];
     const reply = createMessage("assistant", "");
@@ -53,9 +76,11 @@ export function AIChatPanel() {
         }),
       });
 
+      const reportedUsed = response.headers.get("X-Chat-Used");
+      if (reportedUsed !== null) setUsed(Number(reportedUsed));
       if (!response.ok) {
         const data = await response.json().catch(() => ({}));
-        if (response.status === 429) throw new Error("You’ve reached the short-term chat limit. Please try again in a minute.");
+        if (response.status === 429) { setUsed(limit); throw new Error("You’ve reached your daily chat limit. Try again tomorrow."); }
         if (typeof data.error === "string" && data.error.includes("GROQ_API_KEY")) {
           throw new Error("AI chat isn’t configured on the server yet.");
         }
@@ -86,7 +111,7 @@ export function AIChatPanel() {
   }
 
   return (
-    <section className="flex h-[min(680px,calc(100dvh-2rem))] min-h-[440px] min-w-0 flex-col overflow-hidden rounded-[1.5rem] border border-line bg-white shadow-sm dark:border-[#304239] dark:bg-slate-900/50">
+    <section ref={sectionRef} className="flex h-[min(680px,calc(100dvh-2rem))] min-h-[440px] min-w-0 flex-col overflow-hidden rounded-[1.5rem] border border-line bg-white shadow-sm dark:border-[#304239] dark:bg-slate-900/50">
       <div className="flex items-start gap-3 border-b border-line p-4 sm:p-5 dark:border-[#304239]">
         <div className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-evergreen/10 text-evergreen dark:bg-[#A8C96D]/10 dark:text-[#C7DE78]">
           <Sparkles aria-hidden="true" className="size-5" />
@@ -94,10 +119,11 @@ export function AIChatPanel() {
         <div className="min-w-0">
           <h2 className="text-lg font-semibold text-ink dark:text-[#F1F5EF]">Ask Flowlary</h2>
           <p className="mt-1 text-sm leading-5 text-ink/60 dark:text-[#AEBBB1]">Ask about your recorded activity and monthly totals.</p>
+          <p className="mt-1 text-xs text-ink/60 dark:text-[#AEBBB1]">Scroll inside the conversation to read older messages.</p>
         </div>
       </div>
 
-      <div className="min-h-0 flex-1 space-y-3 overflow-x-hidden overflow-y-auto overscroll-contain p-4" role="log" aria-live="polite" aria-label="Conversation with Flowlary AI">
+      <div ref={messagesRef} className="min-h-0 flex-1 space-y-3 overflow-x-hidden overflow-y-auto overscroll-contain cursor-ns-resize p-4" role="log" aria-live="polite" aria-label="Conversation with Flowlary AI">
         {messages.length === 0 ? (
           <div className="flex min-h-40 flex-col items-center justify-center rounded-2xl border border-dashed border-line bg-paper/60 px-5 text-center dark:border-[#304239] dark:bg-[#202D27]/60">
             <Bot aria-hidden="true" className="size-7 text-evergreen dark:text-[#A8C96D]" />
@@ -123,13 +149,22 @@ export function AIChatPanel() {
             ) : null}
           </div>
         ))}
-        <div ref={messagesEndRef} />
       </div>
 
       <form onSubmit={sendMessage} className="flex items-end gap-2 border-t border-line p-3 sm:p-4 dark:border-[#304239]">
         <Textarea
           value={draft}
           onChange={(event) => setDraft(event.target.value.slice(0, 2000))}
+          onKeyDown={(event) => {
+            if (event.key !== "Enter" || event.nativeEvent.isComposing) return;
+            event.preventDefault();
+            if (event.ctrlKey || event.shiftKey) {
+              const { selectionStart, selectionEnd } = event.currentTarget;
+              const input = event.currentTarget;
+              setDraft((draft.slice(0, selectionStart) + "\n" + draft.slice(selectionEnd)).slice(0, 2000));
+              requestAnimationFrame(() => input.setSelectionRange(selectionStart + 1, selectionStart + 1));
+            } else event.currentTarget.form?.requestSubmit();
+          }}
           maxLength={2000}
           rows={2}
           placeholder="Ask about your finances…"
@@ -138,13 +173,16 @@ export function AIChatPanel() {
         />
         <Button
           type="submit"
-          disabled={!draft.trim() || isSending}
+          disabled={!draft.trim() || isSending || (used !== null && used >= limit)}
           aria-label={isSending ? "Sending message" : "Send message"}
           className="size-11 rounded-xl bg-evergreen p-0 text-white hover:bg-ink dark:bg-[#A8C96D] dark:text-[#142018] dark:hover:bg-[#BDD980]"
         >
           <Send aria-hidden="true" className="size-4" />
         </Button>
       </form>
+      <p className="px-4 pb-1 text-xs font-medium text-ink/70 dark:text-[#AEBBB1]" role="status">
+        Daily requests {used === null ? "—" : used} / {limit} · Enter to send · Ctrl + Enter for a new line
+      </p>
       <p className="px-4 pb-3 text-[11px] leading-4 text-ink/50 dark:text-[#9BAAA0]">Uses your latest monthly snapshot and recent ledger entries. Educational only.</p>
     </section>
   );

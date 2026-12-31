@@ -1,5 +1,7 @@
 "use client";
 
+import { parseAmount } from "@/lib/utils/amount";
+
 import { useState, useMemo } from "react";
 import { useForm } from "react-hook-form";
 import { z } from "zod";
@@ -146,11 +148,10 @@ export function AddGoalDialog({ goal, trigger }: GoalDialogProps) {
         deadline: estimatedDeadline || new Date(),
       };
       
-      if (isEditing && goal?._id) {
-        await updateGoal(goal._id.toString(), finalData);
-      } else {
-        await addGoal(finalData as any);
-      }
+      const saved = isEditing && goal?._id
+        ? await updateGoal(goal._id.toString(), finalData)
+        : await addGoal(finalData as any);
+      if (!saved) return;
       
       setOpen(false);
       if (!isEditing) reset();
@@ -238,7 +239,7 @@ export function AddGoalDialog({ goal, trigger }: GoalDialogProps) {
                     type="number"
                     step="0.01"
                     className="h-10 rounded-xl border-slate-200 bg-slate-50 px-4 font-bold dark:border-slate-800 dark:bg-slate-900 text-sm"
-                    {...register("targetAmount", { valueAsNumber: true })}
+                    {...register("targetAmount", { setValueAs: parseAmount })}
                   />
                   {errors.targetAmount && <p className="text-[10px] font-bold text-rose-500">{errors.targetAmount.message}</p>}
                 </div>
@@ -251,7 +252,7 @@ export function AddGoalDialog({ goal, trigger }: GoalDialogProps) {
                     type="number"
                     step="0.01"
                     className="h-10 rounded-xl border-slate-200 bg-slate-50 px-4 font-bold dark:border-slate-800 dark:bg-slate-900 text-sm"
-                    {...register("currentSaved", { valueAsNumber: true })}
+                    {...register("currentSaved", { setValueAs: parseAmount })}
                   />
                 </div>
               </div>
@@ -267,7 +268,7 @@ export function AddGoalDialog({ goal, trigger }: GoalDialogProps) {
                     type="number"
                     step="0.01"
                     className="h-10 rounded-xl border-slate-200 bg-slate-50 px-4 font-bold dark:border-slate-800 dark:bg-slate-900 text-sm"
-                    {...register("monthlyContribution", { valueAsNumber: true })}
+                    {...register("monthlyContribution", { setValueAs: parseAmount })}
                   />
                   {errors.monthlyContribution && <p className="text-[10px] font-bold text-rose-500">{errors.monthlyContribution.message}</p>}
                 </div>

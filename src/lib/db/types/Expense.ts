@@ -3,6 +3,7 @@ import mongoose from 'mongoose';
 export enum ExpenseCategory {
   Housing = 'Housing/Rent',
   Food = 'Food',
+  Investments = 'Investments',
   Transport = 'Transport',
   Utilities = 'Utilities',
   Healthcare = 'Health/Gym',

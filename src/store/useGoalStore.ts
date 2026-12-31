@@ -8,8 +8,8 @@ interface GoalState {
   isLoading: boolean;
   error: string | null;
   fetchGoals: () => Promise<void>;
-  addGoal: (goal: GoalSchema) => Promise<void>;
-  updateGoal: (id: string, goal: Partial<GoalSchema>) => Promise<void>;
+  addGoal: (goal: GoalSchema) => Promise<boolean>;
+  updateGoal: (id: string, goal: Partial<GoalSchema>) => Promise<boolean>;
   deleteGoal: (id: string) => Promise<void>;
 }
 
@@ -54,9 +54,11 @@ export const useGoalStore = create<GoalState>((set, get) => ({
         isLoading: false,
       }));
       toast.success('Goal added successfully');
+      return true;
     } catch (error: any) {
       set({ error: error.message, isLoading: false });
       toast.error(error.message);
+      return false;
     }
   },
 
@@ -74,7 +76,9 @@ export const useGoalStore = create<GoalState>((set, get) => ({
         throw new Error(errorData.error || 'Failed to update goal');
       }
 
-      const updatedGoal = await response.json();
+      const result = await response.json();
+      const updatedGoal = result.goal ?? result;
+      if (!updatedGoal?._id) throw new Error("Unexpected goal response");
       set((state) => ({
         goals: state.goals.map((g) => 
           (g._id as any).toString() === id ? updatedGoal : g
@@ -84,9 +88,11 @@ export const useGoalStore = create<GoalState>((set, get) => ({
         isLoading: false,
       }));
       toast.success('Goal updated successfully');
+      return true;
     } catch (error: any) {
       set({ error: error.message, isLoading: false });
       toast.error(error.message);
+      return false;
     }
   },
 

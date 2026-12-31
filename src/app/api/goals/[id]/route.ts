@@ -77,6 +77,8 @@ export async function PATCH(
     }
 
     const updatedData: any = { ...validatedData };
+    if (validatedData.name !== undefined) updatedData.title = validatedData.name;
+    if (validatedData.currentSaved !== undefined) updatedData.savedAmount = validatedData.currentSaved;
     const target = validatedData.targetAmount ?? currentGoal.targetAmount;
     const saved = validatedData.currentSaved ?? currentGoal.currentSaved;
     updatedData.isCompleted = saved >= target;

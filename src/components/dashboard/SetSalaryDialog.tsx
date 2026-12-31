@@ -1,5 +1,7 @@
 "use client";
 
+import { parseAmount } from "@/lib/utils/amount";
+
 import { useState, useEffect } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -57,8 +59,7 @@ export function SetSalaryDialog() {
   }, [salary, payDay, initialBalance, reset]);
 
   const onSubmit = async (data: SalarySchema) => {
-    await updateSalary(data);
-    setOpen(false);
+    if (await updateSalary(data)) setOpen(false);
   };
 
   return (
@@ -122,7 +123,7 @@ export function SetSalaryDialog() {
                   step="0.01"
                   placeholder="0.00"
                   className="h-14 rounded-2xl border-slate-200 bg-slate-50 px-5 text-lg font-black transition-all focus:border-blue-500 focus:ring-blue-500/20 dark:border-slate-800 dark:bg-slate-900 dark:focus:border-blue-400"
-                  {...register("amount", { valueAsNumber: true })}
+                  {...register("amount", { setValueAs: parseAmount })}
                 />
                 <div className="absolute right-12 top-1/2 -translate-y-1/2 text-xs font-bold text-slate-400 group-focus-within:text-blue-500">
                   MAD
@@ -145,7 +146,7 @@ export function SetSalaryDialog() {
                   step="0.01"
                   placeholder="0.00"
                   className="h-12 rounded-2xl border-slate-200 bg-slate-50 px-4 font-bold dark:border-slate-800 dark:bg-slate-900"
-                  {...register("initialBalance", { valueAsNumber: true })}
+                  {...register("initialBalance", { setValueAs: parseAmount })}
                 />
               </div>
 

@@ -7,6 +7,14 @@ const mockConnectDB = vi.fn()
 const mockFindMonthlySnapshot = vi.fn()
 const mockFindLedgerEntries = vi.fn()
 
+let used = 0
+vi.mock('@/lib/ai/chatUsage', () => ({
+  DAILY_CHAT_LIMIT: 5,
+  getChatUsage: async () => ({ used, limit: 5 }),
+  takeChatRequest: async () => used < 5 ? { used: ++used, limit: 5 } : null,
+}))
+vi.mock('@/lib/ledger/refreshSnapshot', () => ({ refreshSnapshot: async (_id: string, snapshot: unknown) => snapshot }))
+
 vi.mock('@/lib/auth', () => ({ auth: mockAuth }))
 vi.mock('@/lib/ai/groq', () => ({ getGroqModel: mockGetGroqModel }))
 vi.mock('ai', () => ({ streamText: mockStreamText }))
@@ -26,6 +34,7 @@ describe('AI chat route', () => {
   beforeEach(() => {
     vi.resetModules()
     vi.clearAllMocks()
+    used = 0
   })
 
   it('returns 401 when the user is not authenticated', async () => {
@@ -61,8 +70,8 @@ describe('AI chat route', () => {
       sort: () => ({
         limit: () => ({
           lean: async () => [
-            { type: 'income', category: 'salary', amountIn: 5000, amountOut: 0, note: 'Salary', createdAt: new Date('2024-06-01') },
-            { type: 'expense', category: 'groceries', amountIn: 0, amountOut: 120, note: 'Groceries', createdAt: new Date('2024-06-02') },
+            { type: 'income', category: 'salary', amountIn: 5000, amountOut: 0, note: 'Salary', date: new Date('2024-06-01'), createdAt: new Date('2024-06-01') },
+            { type: 'expense', category: 'groceries', amountIn: 0, amountOut: 120, note: 'Groceries', date: new Date('2024-06-02'), createdAt: new Date('2024-06-02') },
           ],
         }),
       }),

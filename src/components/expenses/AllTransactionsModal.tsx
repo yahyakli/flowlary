@@ -9,6 +9,8 @@ import {
 } from "@/components/ui/dialog";
 import { RecentTransactions } from "@/components/dashboard/RecentTransactions";
 import { Loader2, Search } from "lucide-react";
+import { formatMonthYear } from "@/lib/utils/dateTime";
+import { useExpenseStore } from "@/store/useExpenseStore";
 import { IExpense } from "@/lib/db/types";
 
 interface AllTransactionsModalProps {
@@ -61,6 +63,14 @@ export function AllTransactionsModal({ isOpen, onClose }: AllTransactionsModalPr
     }
   };
 
+  useEffect(() => useExpenseStore.subscribe((state, previous) => {
+    if (!state.lastChange || state.lastChange === previous.lastChange) return;
+    const { id, expense } = state.lastChange;
+    setExpenses(items => items.flatMap(item =>
+      String(item._id) !== id ? [item] : expense ? [expense] : []
+    ));
+  }), []);
+
   // Debounced search effect
   useEffect(() => {
     if (!isOpen) return;
@@ -84,8 +94,7 @@ export function AllTransactionsModal({ isOpen, onClose }: AllTransactionsModalPr
   // Let's group by month and year for a nice UI.
   const groupedExpenses: Record<string, IExpense[]> = {};
   expenses.forEach(e => {
-    const date = new Date(e.createdAt || "");
-    const monthYear = date.toLocaleString('en-US', { month: 'long', year: 'numeric' });
+    const monthYear = formatMonthYear(e.date ?? e.createdAt);
     if (!groupedExpenses[monthYear]) {
       groupedExpenses[monthYear] = [];
     }

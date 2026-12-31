@@ -6,6 +6,10 @@ const mockConnectDB = vi.fn()
 const mockFindMonthlySnapshots = vi.fn()
 const mockFindAiInsightsCache = vi.fn()
 const mockCreateAiInsightsCache = vi.fn()
+const mockGenerateText = vi.fn()
+
+vi.mock('ai', () => ({ generateText: mockGenerateText }))
+vi.mock('@/lib/ledger/refreshSnapshot', () => ({ refreshSnapshot: async (_id: string, snapshot: unknown) => snapshot }))
 
 vi.mock('@/lib/auth', () => ({ auth: mockAuth }))
 vi.mock('@/lib/ai/groq', () => ({ getGroqModel: mockGetGroqModel }))
@@ -65,9 +69,8 @@ describe('AI insights route', () => {
         }),
       }),
     })
-    mockGetGroqModel.mockResolvedValue({
-      doGenerate: vi.fn(async () => ({ text: JSON.stringify({ trend: 'upward', anomalies: ['higher expenses'], suggestion: 'Trim discretionary spend.' }) })),
-    })
+    mockGetGroqModel.mockResolvedValue({})
+    mockGenerateText.mockResolvedValue({ text: JSON.stringify({ trend: 'upward', anomalies: ['higher expenses'], suggestion: 'Trim discretionary spend.' }) })
     mockCreateAiInsightsCache.mockResolvedValue({})
 
     const { GET } = await import('./route')

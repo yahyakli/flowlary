@@ -9,7 +9,8 @@ import {
   Target,
   History,
   Settings,
-  CreditCard
+  CreditCard,
+  BookOpen
 } from "lucide-react"
 
 const navItems = [
@@ -19,6 +20,7 @@ const navItems = [
   { href: "/debts", label: "Debts", icon: CreditCard },
   { href: "/history", label: "History", icon: History },
   { href: "/settings", label: "Settings", icon: Settings },
+  { href: "/guide", label: "User guide", icon: BookOpen },
 ]
 
 interface SidebarProps {

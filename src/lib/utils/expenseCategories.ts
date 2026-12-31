@@ -5,6 +5,7 @@ export const EXPENSE_CATEGORY_OPTIONS = Object.values(ExpenseCategory);
 const CATEGORY_LABELS: Record<ExpenseCategory, string> = {
   [ExpenseCategory.Housing]: "Housing/Rent",
   [ExpenseCategory.Food]: "Food",
+  [ExpenseCategory.Investments]: "Investments",
   [ExpenseCategory.Transport]: "Transport",
   [ExpenseCategory.Utilities]: "Utilities",
   [ExpenseCategory.Healthcare]: "Health/Gym",

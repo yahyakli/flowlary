@@ -1,3 +1,4 @@
+import { refreshSnapshot } from "@/lib/ledger/refreshSnapshot";
 import { auth } from '@/lib/auth'
 import { getGroqModel } from '@/lib/ai/groq'
 import { buildInsightsPrompt } from '@/lib/ai/prompts'
@@ -46,7 +47,7 @@ export async function GET(request?: Request): Promise<Response> {
     const forceRefresh = request
       ? new URL(request.url).searchParams.get('refresh') === '1'
       : false
-    const cacheQuery = AiInsightsCache.findOne({ userId: session.user.id })
+    const cacheQuery = AiInsightsCache.findOne({ userId: session.user.id, promptVersion: 2 })
     const newestCacheQuery = typeof (cacheQuery as any).sort === 'function'
       ? (cacheQuery as any).sort({ createdAt: -1 })
       : cacheQuery
@@ -73,7 +74,9 @@ export async function GET(request?: Request): Promise<Response> {
       return Response.json({ insight: null, cached: false, hasData: false })
     }
 
-    const insight = await generateInsightForSnapshots(monthlySnapshots.map((snapshot) => ({
+    const userId = session.user.id;
+    const refreshed = await Promise.all(monthlySnapshots.map(snapshot => refreshSnapshot(userId, snapshot)))
+    const insight = await generateInsightForSnapshots(refreshed.map((snapshot) => ({
       month: snapshot.month,
       totalIncome: snapshot.totalIncome ?? 0,
       totalExpenses: snapshot.totalExpenses ?? 0,
@@ -83,6 +86,7 @@ export async function GET(request?: Request): Promise<Response> {
     await AiInsightsCache.create({
       userId: session.user.id,
       result: insight,
+      promptVersion: 2,
       createdAt: new Date(),
     })
 

@@ -7,7 +7,7 @@ interface SalaryState {
   isLoading: boolean;
   error: string | null;
   fetchSalary: () => Promise<void>;
-  updateSalary: (data: { amount: number; payDay?: number; initialBalance?: number }) => Promise<void>;
+  updateSalary: (data: { amount: number; payDay?: number; initialBalance?: number }) => Promise<boolean>;
 }
 
 export const useSalaryStore = create<SalaryState>((set) => ({
@@ -53,6 +53,7 @@ export const useSalaryStore = create<SalaryState>((set) => ({
           initialBalance: result.salary.initialBalance,
           error: null 
         });
+        return true;
       } else {
         set({ error: result.error || "Failed to update salary" });
       }
@@ -61,5 +62,6 @@ export const useSalaryStore = create<SalaryState>((set) => ({
     } finally {
       set({ isLoading: false });
     }
+    return false;
   },
 }));

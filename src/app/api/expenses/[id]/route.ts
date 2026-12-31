@@ -80,8 +80,8 @@ export async function PATCH(
     }
 
     if (validatedData.date) {
-      updatePayload.month = validatedData.date.getMonth() + 1;
-      updatePayload.year = validatedData.date.getFullYear();
+      updatePayload.month = validatedData.date.getUTCMonth() + 1;
+      updatePayload.year = validatedData.date.getUTCFullYear();
     }
 
     await connectDB();

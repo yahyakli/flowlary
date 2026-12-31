@@ -1,5 +1,7 @@
 "use client";
 
+import { formatDateTime } from "@/lib/utils/dateTime";
+
 import { useEffect, useMemo, useState } from "react";
 import { SpendingChart } from "@/components/dashboard/SpendingChart";
 import { formatCurrency } from "@/lib/mock-data";
@@ -103,9 +105,9 @@ export default function HistoryPage() {
     const monthsToShow = timeRange === 0 ? Math.max(6, cycles.length) : timeRange;
 
     for (let i = monthsToShow - 1; i >= 0; i--) {
-      const d = new Date(now.getFullYear(), now.getMonth() - i, 1);
-      const year = d.getFullYear();
-      const month = d.getMonth() + 1; // 1-12
+      const d = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth() - i, 1));
+      const year = d.getUTCFullYear();
+      const month = d.getUTCMonth() + 1; // 1-12
       const key = `${year}-${month}`;
       
       data.push({
@@ -173,7 +175,7 @@ export default function HistoryPage() {
         // CSV Export for expenses
         const headers = ["Date", "Title", "Category", "Amount", "Type", "Note"];
         const rows = expenses.map((e) => [
-          new Date(e.createdAt || "").toLocaleDateString(),
+          `"${formatDateTime(e.date ?? e.createdAt)}"`,
           `"${(e.title ?? "").replace(/"/g, '""')}"`,
           e.category,
           e.amount,

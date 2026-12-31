@@ -1,3 +1,5 @@
+import { getChatUsage, takeChatRequest, DAILY_CHAT_LIMIT } from "@/lib/ai/chatUsage";
+import { refreshSnapshot } from "@/lib/ledger/refreshSnapshot";
 import { streamText } from 'ai'
 import { auth } from '@/lib/auth'
 import { getGroqModel } from '@/lib/ai/groq'
@@ -19,28 +21,11 @@ const chatRequestSchema = z.object({
   message: 'Enter a message to continue.',
 })
 
-const rateLimitStore = (globalThis as typeof globalThis & {
-  __flowlaryAiRateLimit?: Map<string, number[]>
-}).__flowlaryAiRateLimit ??= new Map<string, number[]>()
-
-function isRateLimited(userId: string, maxRequestsPerMinute = 5) {
-  // Keep the MVP limiter simple and conservative: five requests per minute per user.
-  const now = Date.now()
-  const timestamps = rateLimitStore.get(userId) ?? []
-  const recent = timestamps.filter((timestamp) => now - timestamp < 60_000)
-
-  if (recent.length >= maxRequestsPerMinute) {
-    rateLimitStore.set(userId, recent)
-    return true
-  }
-
-  recent.push(now)
-  rateLimitStore.set(userId, recent)
-  return false
-}
-
 export async function GET() {
-  return Response.json({ message: 'Chat API is available.' })
+  const session = await auth()
+  if (!session?.user?.id) return Response.json({ error: 'Unauthorized' }, { status: 401 })
+  await connectDB()
+  return Response.json(await getChatUsage(session.user.id), { headers: { 'Cache-Control': 'no-store' } })
 }
 
 export async function POST(request: Request) {
@@ -49,17 +34,18 @@ export async function POST(request: Request) {
     return Response.json({ error: 'Unauthorized' }, { status: 401 })
   }
 
-  if (isRateLimited(session.user.id)) {
-    return Response.json({ error: 'Rate limit exceeded. Please try again shortly.' }, { status: 429 })
-  }
-
   try {
     const body = await request.json()
     const parsed = chatRequestSchema.parse(body)
 
     await connectDB()
+    const usage = await takeChatRequest(session.user.id)
+    if (!usage) return Response.json(
+      { error: 'Daily chat limit reached.', used: DAILY_CHAT_LIMIT, limit: DAILY_CHAT_LIMIT }, { status: 429 }
+    )
 
-    const latestSnapshot = await MonthlySnapshot.findOne({ userId: session.user.id }).sort({ month: -1 }).lean()
+    const rawSnapshot = await MonthlySnapshot.findOne({ userId: session.user.id }).sort({ month: -1 }).lean()
+    const latestSnapshot = rawSnapshot ? await refreshSnapshot(session.user.id, rawSnapshot) : null
     const recentEntries = await LedgerEntry.find({ userId: session.user.id })
       .sort({ createdAt: -1 })
       .limit(20)
@@ -98,7 +84,9 @@ export async function POST(request: Request) {
       maxOutputTokens: 400,
     })
 
-    return result.toTextStreamResponse()
+    const response = result.toTextStreamResponse()
+    response.headers.set('X-Chat-Used', String(usage.used))
+    return response
   } catch (error) {
     if (error instanceof z.ZodError) {
       return Response.json({ error: error.flatten().fieldErrors }, { status: 400 })

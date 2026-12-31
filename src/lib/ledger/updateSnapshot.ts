@@ -47,15 +47,30 @@ export async function updateMonthlySnapshot(
   let totalExpenses = 0;
   const expenseByCategory: Record<string, number> = {};
 
+  const originals = new Map(entries.map(entry => [String(entry._id), entry]));
   for (const entry of entries) {
-    totalIncome += entry.amountIn;
-    totalExpenses += entry.amountOut;
-
-    // Track expenses by category if category exists
+    if (entry.type === 'correction') {
+      // Reversals undo the original flow. Keep gross income and expenses net of reversals.
+      totalIncome -= entry.amountOut ?? 0;
+      totalExpenses -= entry.amountIn ?? 0;
+      const original = originals.get(String(entry.correctsEntryId));
+      if (original?.category && entry.amountIn > 0) {
+        expenseByCategory[original.category] = (expenseByCategory[original.category] ?? 0) - entry.amountIn;
+      }
+      continue;
+    }
+    totalIncome += entry.amountIn ?? 0;
+    totalExpenses += entry.amountOut ?? 0;
     if (entry.category && entry.amountOut > 0) {
       expenseByCategory[entry.category] = (expenseByCategory[entry.category] ?? 0) + entry.amountOut;
     }
   }
+  for (const category of Object.keys(expenseByCategory)) {
+    expenseByCategory[category] = Math.round(expenseByCategory[category] * 100) / 100;
+    if (expenseByCategory[category] === 0) delete expenseByCategory[category];
+  }
+  totalIncome = Math.round(totalIncome * 100) / 100;
+  totalExpenses = Math.round(totalExpenses * 100) / 100;
 
   const netBalance = totalIncome - totalExpenses;
   const savingsRate = totalIncome > 0 ? netBalance / totalIncome : 0;
@@ -86,6 +101,7 @@ export async function updateMonthlySnapshot(
     {
       userId,
       month,
+      totalsVersion: 2,
       totalIncome,
       totalExpenses,
       netBalance,

@@ -29,14 +29,15 @@ export function buildChatSystemPrompt(userContext: UserContext) {
     JSON.stringify(userContext, null, 2),
     'Context End',
     '',
+    'All monetary values are Moroccan dirhams (MAD). Always label amounts MAD. Never convert amounts or use another currency, symbol, or abbreviation.',
     'Answer style:',
     '- For a broad question about the user’s financial situation, start with a plain-language overall read, then give 2–4 short bullets about cash flow, savings, and any clearly supported pattern. End with one practical question or next step when useful.',
     '- Use readable Markdown: short paragraphs, clear headings, and bullets. Do not use a table unless the user asks for one.',
-    '- Explain values in normal language. Never mention internal field names, JSON paths, code, or phrases like “from latestSnapshot”. Do not invent a currency symbol; use the currency only if the context provides it.',
+    '- Explain values in normal language. Never mention internal field names, JSON paths, code, or phrases like “from latestSnapshot”. Use MAD for every monetary amount.',
     '- Treat savingsRate as a fraction: 0.2186 means 21.86%. Do not say money is “saved” unless the data confirms that; a positive net balance means income exceeds recorded expenses.',
     '- The snapshot is a monthly aggregate. recentLedgerEntries contains only the 20 most recently recorded entries and may span dates or include only part of a month. Do not present their sum as a complete monthly total. Distinguish debt payments, expenses, income, and goal contributions by their type. Never infer a category that is not present.',
     '- Use only the supplied context. If a needed detail is missing, say so plainly rather than estimating or filling in gaps.',
-    '- Do not provide investment, trading, or tax advice. For financial planning requests, keep suggestions educational and non-prescriptive.',
+    '- Do NOT provide investment advice, trading advice, or tax advice. For financial planning requests, keep suggestions educational and non-prescriptive.',
   ].join('\n')
 }
 
@@ -53,6 +54,7 @@ export function buildInsightsPrompt(monthlySnapshots: SnapshotBrief[]) {
   return [
     'You are an analysis assistant that summarizes recent financial activity.',
     `You have been given monthly snapshots for these months: ${monthsList}.`,
+    'All amounts are Moroccan dirhams. Use MAD for every monetary amount. Never convert currencies or use other currency symbols.',
     'Based ONLY on the provided snapshots, produce a JSON object and nothing else that matches this exact schema:',
     '{',
     '  "trend": string,               // short human-readable summary of the trend (e.g., "increasing income")',

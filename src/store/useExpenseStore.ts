@@ -5,11 +5,12 @@ import { toast } from 'sonner';
 
 interface ExpenseState {
   expenses: IExpense[];
+  lastChange?: { id: string; expense: IExpense | null };
   isLoading: boolean;
   error: string | null;
   fetchExpenses: (month?: number, year?: number) => Promise<void>;
-  addExpense: (expense: ExpenseSchema) => Promise<void>;
-  updateExpense: (id: string, expense: Partial<ExpenseSchema>) => Promise<void>;
+  addExpense: (expense: ExpenseSchema) => Promise<boolean>;
+  updateExpense: (id: string, expense: Partial<ExpenseSchema>) => Promise<boolean>;
   deleteExpense: (id: string) => Promise<void>;
 }
 
@@ -61,10 +62,12 @@ export const useExpenseStore = create<ExpenseState>((set) => ({
         isLoading: false,
       }));
       toast.success('Expense added successfully');
+      return true;
     } catch (error) {
       const message = error instanceof Error ? error.message : 'Failed to add expense';
       set({ error: message, isLoading: false });
       toast.error(message);
+      return false;
     }
   },
 
@@ -82,18 +85,23 @@ export const useExpenseStore = create<ExpenseState>((set) => ({
         throw new Error(errorData.error || 'Failed to update expense');
       }
 
-      const updatedExpense = await response.json();
+      const result = await response.json();
+      const updatedExpense = result.expense ?? result;
+      if (!updatedExpense?._id) throw new Error("Unexpected expense response");
       set((state) => ({
+        lastChange: { id, expense: updatedExpense },
         expenses: state.expenses.map((e) => 
           e._id.toString() === id ? updatedExpense : e
         ),
         isLoading: false,
       }));
       toast.success('Expense updated successfully');
+      return true;
     } catch (error) {
       const message = error instanceof Error ? error.message : 'Failed to update expense';
       set({ error: message, isLoading: false });
       toast.error(message);
+      return false;
     }
   },
 
@@ -106,6 +114,7 @@ export const useExpenseStore = create<ExpenseState>((set) => ({
       if (!response.ok) throw new Error('Failed to delete expense');
 
       set((state) => ({
+        lastChange: { id, expense: null },
         expenses: state.expenses.filter((e) => e._id.toString() !== id),
       }));
       toast.success('Expense deleted');

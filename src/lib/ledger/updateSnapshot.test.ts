@@ -154,7 +154,7 @@ beforeEach(() => {
       callCount++;
       const dateRangeQuery = query.date;
 
-      let entries = [];
+      let entries: any[] = [];
       if (callCount === 1) {
         // First call should be for January
         entries = mockEntriesJanuary;
@@ -552,4 +552,26 @@ beforeEach(() => {
     );
     expect(result.budgetAlerts).toEqual([]);
   });
+  it('nets reversals against their original flow and category', async () => {
+    const entries = [
+      { _id: 'income', type: 'income', amountIn: 5439, amountOut: 0 },
+      { _id: 'expense', type: 'expense', category: 'Food', amountIn: 0, amountOut: 4300 },
+      { _id: 'test', type: 'expense', category: 'Transport', amountIn: 0, amountOut: 1 },
+      { type: 'correction', correctsEntryId: 'test', amountIn: 1, amountOut: 0 },
+      { type: 'correction', correctsEntryId: 'income', amountIn: 0, amountOut: 10 },
+      { _id: 'replacement', type: 'income', amountIn: 10, amountOut: 0 },
+    ];
+    vi.spyOn(LedgerEntry, 'find').mockReturnValue({
+      lean: () => ({ exec: async () => entries }),
+    } as any);
+    const update = vi.spyOn(MonthlySnapshot, 'findOneAndUpdate').mockReturnValue({
+      exec: async () => ({})
+    } as any);
+    await updateMonthlySnapshot(userId, new Date('2024-01-15'));
+    expect(update).toHaveBeenCalledWith(expect.any(Object), expect.objectContaining({
+      totalIncome: 5439, totalExpenses: 4300, netBalance: 1139,
+      expenseByCategory: { Food: 4300 }, totalsVersion: 2,
+    }), expect.any(Object));
+  });
+
 });

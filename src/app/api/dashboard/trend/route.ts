@@ -1,3 +1,4 @@
+import { refreshSnapshot } from "@/lib/ledger/refreshSnapshot";
 import { auth } from '@/lib/auth';
 import connectDB from '@/lib/db/mongoose';
 import { MonthlySnapshot } from '@/lib/db/models/MonthlySnapshot';
@@ -30,7 +31,8 @@ export async function GET(request: Request) {
   const snapshots = typeof (findQuery as any).exec === 'function' ? await (findQuery as any).exec() : await findQuery;
 
   const map = new Map<string, any>();
-  for (const s of snapshots || []) {
+  for (const raw of snapshots || []) {
+    const s = await refreshSnapshot(session.user.id, raw);
     map.set(s.month, s);
   }
 

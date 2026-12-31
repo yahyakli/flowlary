@@ -1,6 +1,7 @@
 import mongoose, { Model, Schema, models } from 'mongoose'
 
 export interface IAiInsightsCache {
+  promptVersion?: number;
   userId: mongoose.Types.ObjectId
   result: {
     trend: string
@@ -11,6 +12,7 @@ export interface IAiInsightsCache {
 }
 
 const aiInsightsCacheSchema = new Schema<IAiInsightsCache>({
+  promptVersion: { type: Number },
   userId: { type: Schema.Types.ObjectId, ref: 'User', required: true, index: true },
   result: {
     type: Object,

@@ -8,6 +8,7 @@ export interface IBudgetAlert {
 
 export interface IMonthlySnapshot {
   userId: mongoose.Types.ObjectId;
+  totalsVersion?: number;
   month: string; // YYYY-MM format
   totalIncome: number;
   totalExpenses: number;
@@ -20,6 +21,7 @@ export interface IMonthlySnapshot {
 
 const monthlySnapshotSchema = new Schema<IMonthlySnapshot>({
   userId: { type: Schema.Types.ObjectId, ref: 'User', required: true, index: true },
+  totalsVersion: { type: Number },
   month: { type: String, required: true }, // YYYY-MM format
   totalIncome: { type: Number, default: 0 },
   totalExpenses: { type: Number, default: 0 },

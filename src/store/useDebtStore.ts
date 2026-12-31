@@ -8,8 +8,8 @@ interface DebtState {
   isLoading: boolean;
   error: string | null;
   fetchDebts: () => Promise<void>;
-  addDebt: (debt: DebtSchema) => Promise<void>;
-  updateDebt: (id: string, debt: Partial<DebtSchema>) => Promise<void>;
+  addDebt: (debt: DebtSchema) => Promise<boolean>;
+  updateDebt: (id: string, debt: Partial<DebtSchema>) => Promise<boolean>;
   deleteDebt: (id: string) => Promise<void>;
 }
 
@@ -56,10 +56,12 @@ export const useDebtStore = create<DebtState>((set) => ({
         isLoading: false,
       }));
       toast.success('Debt added successfully');
+      return true;
     } catch (error) {
       const message = error instanceof Error ? error.message : 'Failed to add debt';
       set({ error: message, isLoading: false });
       toast.error(message);
+      return false;
     }
   },
 
@@ -77,7 +79,9 @@ export const useDebtStore = create<DebtState>((set) => ({
         throw new Error(errorData.error || 'Failed to update debt');
       }
 
-      const updatedDebt = await response.json();
+      const result = await response.json();
+      const updatedDebt = result.debt ?? result;
+      if (!updatedDebt?._id) throw new Error("Unexpected debt response");
       set((state) => ({
         debts: state.debts.map((d) =>
           d._id.toString() === id ? updatedDebt : d
@@ -85,10 +89,12 @@ export const useDebtStore = create<DebtState>((set) => ({
         isLoading: false,
       }));
       toast.success('Debt updated successfully');
+      return true;
     } catch (error) {
       const message = error instanceof Error ? error.message : 'Failed to update debt';
       set({ error: message, isLoading: false });
       toast.error(message);
+      return false;
     }
   },
 

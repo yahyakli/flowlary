@@ -31,6 +31,7 @@ import {
   Clock3,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { parseAmount } from "@/lib/utils/amount";
 import { IExpense } from "@/lib/db/types";
 import { buildCategorySuggestions, getCategoryLabel } from "@/lib/utils/expenseCategories";
 
@@ -93,7 +94,7 @@ export function AddExpenseDialog({ expense, trigger }: AddExpenseDialogProps) {
     defaultValues: {
       description: "",
       amount: 0,
-      category: ExpenseCategory.Food,
+      category: undefined,
       notes: "",
       date: new Date(),
       type: "variable",
@@ -105,6 +106,7 @@ export function AddExpenseDialog({ expense, trigger }: AddExpenseDialogProps) {
   useEffect(() => {
     if (open) {
       if (expense) {
+        setCategoryInput(getCategoryLabel(expense.category));
         reset({
           description: expense.description ?? expense.title ?? "",
           amount: expense.amount,
@@ -116,10 +118,11 @@ export function AddExpenseDialog({ expense, trigger }: AddExpenseDialogProps) {
           dueDay: expense.dueDay,
         });
       } else {
+        setCategoryInput("");
         reset({
           description: "",
           amount: 0,
-          category: ExpenseCategory.Food,
+          category: undefined,
           notes: "",
           date: new Date(),
           type: "variable",
@@ -131,13 +134,8 @@ export function AddExpenseDialog({ expense, trigger }: AddExpenseDialogProps) {
 
   const type = watch("type");
   const dueDay = watch("dueDay");
-  const selectedCategory = watch("category");
   const categorySuggestions = buildCategorySuggestions(recentCategories, categoryInput);
 
-  useEffect(() => {
-    if (!selectedCategory) return;
-    setCategoryInput(getCategoryLabel(selectedCategory as ExpenseCategory));
-  }, [selectedCategory]);
 
   const onSubmit = async (data: ExpenseFormValues) => {
     const nextCategory = data.category;
@@ -156,12 +154,10 @@ export function AddExpenseDialog({ expense, trigger }: AddExpenseDialogProps) {
       dueDay: data.type === "fixed" ? data.dueDay : undefined,
     };
 
-    if (isEditMode && expense?._id) {
-      await updateExpense(expense._id.toString(), payload);
-    } else {
-      await addExpense(payload);
-    }
-    setOpen(false);
+    const saved = isEditMode && expense?._id
+      ? await updateExpense(expense._id.toString(), payload)
+      : await addExpense(payload);
+    if (saved) setOpen(false);
   };
 
   return (
@@ -289,7 +285,7 @@ export function AddExpenseDialog({ expense, trigger }: AddExpenseDialogProps) {
                       step="0.01"
                       placeholder="0.00"
                       className="h-11 rounded-xl border-slate-200 bg-slate-50/50 pl-11 pr-4 text-sm font-black transition-all focus:border-slate-900/20 focus:bg-white focus:ring-4 focus:ring-slate-900/5 dark:border-slate-800 dark:bg-slate-900/50 dark:focus:border-emerald-500/30 dark:focus:bg-slate-900 dark:focus:ring-emerald-500/5"
-                      {...register("amount", { valueAsNumber: true })}
+                      {...register("amount", { setValueAs: parseAmount })}
                     />
                   </div>
                   {errors.amount && (
@@ -309,6 +305,7 @@ export function AddExpenseDialog({ expense, trigger }: AddExpenseDialogProps) {
                         onChange={(event) => {
                           const value = event.target.value;
                           setCategoryInput(value);
+                          setValue("category", undefined as unknown as ExpenseCategory, { shouldDirty: true });
                           if (value.trim()) {
                             const match = buildCategorySuggestions(recentCategories, value).find((category) => getCategoryLabel(category).toLowerCase() === value.trim().toLowerCase());
                             if (match) {
@@ -345,6 +342,7 @@ export function AddExpenseDialog({ expense, trigger }: AddExpenseDialogProps) {
                         <p className="px-3 py-2 text-sm text-slate-500">No matching category</p>
                       )}
                     </div>
+                    {errors.category && <p className="px-1 text-[10px] font-bold text-rose-500">Select a category.</p>}
                   </div>
                 </div>
               </div>

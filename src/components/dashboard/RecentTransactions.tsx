@@ -1,5 +1,6 @@
 "use client";
 
+import { formatDateTime } from "@/lib/utils/dateTime";
 import { useExpenseStore } from "@/store/useExpenseStore";
 import { formatCurrency } from "@/lib/mock-data";
 import { AddExpenseDialog } from "@/components/expenses/AddExpenseDialog";
@@ -120,7 +121,7 @@ export function RecentTransactions({
         const Icon = iconMap[transaction.icon || ""] || iconMap[transaction.category.toLowerCase()] || ShoppingCart;
         const isIncome = !hideGainIndicators && transaction.amount > 0;
         
-        const dateStr = transaction.date || (transaction.createdAt ? new Date(transaction.createdAt).toLocaleDateString('en-US', { month: 'short', day: 'numeric' }) : '');
+        const dateStr = formatDateTime(transaction.date ?? transaction.createdAt);
 
         const categoryColors: Record<string, string> = {
           income: "bg-emerald-100 text-emerald-700 dark:bg-emerald-500/10 dark:text-emerald-400",

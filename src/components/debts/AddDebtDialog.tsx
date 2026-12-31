@@ -1,5 +1,7 @@
 "use client";
 
+import { parseAmount } from "@/lib/utils/amount";
+
 import { useState, useMemo } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -74,12 +76,10 @@ export function AddDebtDialog({ debt, trigger }: DebtDialogProps) {
 
   const onSubmit = async (data: DebtSchema) => {
     try {
-      if (isEditing && debt?._id) {
-        await updateDebt(debt._id.toString(), data);
-      } else {
-        await addDebt(data);
-      }
-
+      const saved = isEditing && debt?._id
+        ? await updateDebt(debt._id.toString(), data)
+        : await addDebt(data);
+      if (!saved) return;
       setOpen(false);
       if (!isEditing) reset();
     } catch (error) {
@@ -180,7 +180,7 @@ export function AddDebtDialog({ debt, trigger }: DebtDialogProps) {
                     type="number"
                     step="0.01"
                     className="h-10 rounded-xl border-slate-200 bg-slate-50 px-4 font-bold dark:border-slate-800 dark:bg-slate-900 text-sm"
-                    {...register("totalAmount", { valueAsNumber: true })}
+                    {...register("totalAmount", { setValueAs: parseAmount })}
                   />
                   {errors.totalAmount && <p className="text-[10px] font-bold text-rose-500">{errors.totalAmount.message}</p>}
                 </div>
@@ -193,7 +193,7 @@ export function AddDebtDialog({ debt, trigger }: DebtDialogProps) {
                     type="number"
                     step="0.01"
                     className="h-10 rounded-xl border-slate-200 bg-slate-50 px-4 font-bold dark:border-slate-800 dark:bg-slate-900 text-sm"
-                    {...register("remainingAmount", { valueAsNumber: true })}
+                    {...register("remainingAmount", { setValueAs: parseAmount })}
                   />
                   {errors.remainingAmount && <p className="text-[10px] font-bold text-rose-500">{errors.remainingAmount.message}</p>}
                 </div>
@@ -210,7 +210,7 @@ export function AddDebtDialog({ debt, trigger }: DebtDialogProps) {
                     type="number"
                     step="0.01"
                     className="h-10 rounded-xl border-slate-200 bg-slate-50 px-4 font-bold dark:border-slate-800 dark:bg-slate-900 text-sm"
-                    {...register("monthlyPayment", { valueAsNumber: true })}
+                    {...register("monthlyPayment", { setValueAs: parseAmount })}
                   />
                   {errors.monthlyPayment && <p className="text-[10px] font-bold text-rose-500">{errors.monthlyPayment.message}</p>}
                 </div>

@@ -103,6 +103,7 @@ function postReversal(
       date: originalEntry.date,
       type: 'correction',
       sourceRefId: originalEntry.sourceRefId,
+      category: originalEntry.category,
       amountIn: originalEntry.amountOut,
       amountOut: originalEntry.amountIn,
       note: originalEntry.note,

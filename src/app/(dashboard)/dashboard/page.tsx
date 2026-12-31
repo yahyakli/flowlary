@@ -36,8 +36,8 @@ function monthOptions() {
   const now = new Date();
   const options: string[] = [];
   for (let i = 0; i < 12; i += 1) {
-    const d = new Date(now.getFullYear(), now.getMonth() - i, 1);
-    const value = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}`;
+    const d = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth() - i, 1));
+    const value = `${d.getUTCFullYear()}-${String(d.getUTCMonth() + 1).padStart(2, "0")}`;
     const label = d.toLocaleDateString("en", { month: "short", year: "numeric" });
     options.push(`${value}:${label}`);
   }
@@ -45,6 +45,7 @@ function monthOptions() {
 }
 
 function DashboardPage() {
+  const [revision, setRevision] = useState(0);
   const [selectedMonth, setSelectedMonth] = useState<string>("");
   const [summary, setSummary] = useState<DashboardSummary | null>(null);
   const [trend, setTrend] = useState<TrendPoint[]>([]);
@@ -112,7 +113,7 @@ function DashboardPage() {
     }
 
     loadDashboard();
-  }, [selectedMonth]);
+  }, [selectedMonth, revision]);
 
   const categoryData = useMemo(() => {
     if (!summary?.expenseByCategory) return [];
@@ -216,7 +217,7 @@ function DashboardPage() {
             <p className="mt-1 text-xs leading-5 text-ink/60 dark:text-[#AEBBB1]">Add it yourself when the money arrives.</p>
           </div>
           <div className="w-full sm:w-64">
-            <AddIncomeDialog />
+            <AddIncomeDialog onSaved={() => setRevision(value => value + 1)} />
           </div>
         </div>
       </div>

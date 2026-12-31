@@ -83,8 +83,8 @@ export default function ExpensesPage() {
   }, [fetchExpenses]);
 
   const now = useMemo(() => new Date(), []);
-  const currentMonth = now.getMonth() + 1;
-  const currentYear = now.getFullYear();
+  const currentMonth = now.getUTCMonth() + 1;
+  const currentYear = now.getUTCFullYear();
 
   const filteredExpenses = useMemo(() => {
     const normalizedSearch = searchTerm.toLowerCase();

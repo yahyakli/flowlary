@@ -31,7 +31,7 @@ export function Navbar() {
   const isAuthenticated = status === "authenticated"
   const isLoading = status === "loading"
   const [isOpen, setIsOpen] = useState(false)
-  const isAppRoute = ["/dashboard", "/expenses", "/goals", "/debts", "/history", "/settings"].some(
+  const isAppRoute = ["/dashboard", "/expenses", "/goals", "/debts", "/history", "/settings", "/guide"].some(
     (route) => pathname === route || pathname.startsWith(`${route}/`)
   )
 
