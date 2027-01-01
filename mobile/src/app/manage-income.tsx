@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { Button, Card, QueryState, Screen, Text, TextInput, s } from '@/components/finance-ui';
-import { api, currentMonth, dateLabel, demoIncomes, money, palette, preview, type Income, type Snapshot } from '@/lib/flowlary';
+import { api, currentMonth, dateLabel, demoIncomes, money, palette, parseNumberInput, preview, type Income, type Snapshot } from '@/lib/flowlary';
 import { useMobileLocale } from '@/lib/locale';
 export default function ManageIncome() {
   useMobileLocale();
@@ -16,8 +16,8 @@ export default function ManageIncome() {
     mutationFn: async (remove: boolean) => {
       if (!item) throw new Error('Select an income.');
       if (!preview) await api('/api/income/' + item._id, { method: remove ? 'DELETE' : 'PATCH',
-        ...(remove ? {} : { body: JSON.stringify({ ...item, amount: Number(amount.replace(',', '.')) }) }) });
-      return { item, remove, amount: Number(amount.replace(',', '.')) };
+        ...(remove ? {} : { body: JSON.stringify({ ...item, amount: parseNumberInput(amount) }) }) });
+      return { item, remove, amount: parseNumberInput(amount) };
     },
     onSuccess: async result => {
       if (preview) {
@@ -33,7 +33,7 @@ export default function ManageIncome() {
     },
   });
   function save() {
-    if (!item || (!deleting && (!item.source.trim() || !Number.isFinite(Number(amount.replace(',', '.'))) || Number(amount.replace(',', '.')) <= 0))) {
+    if (!item || (!deleting && (!item.source.trim() || !Number.isFinite(parseNumberInput(amount)) || parseNumberInput(amount) <= 0))) {
       setError('Enter a valid source and amount.'); return;
     }
     setError(''); action.mutate(deleting);

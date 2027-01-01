@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { View } from 'react-native';
 import { Button, Card, Header, QueryState, Screen, Text, TextInput, s } from '@/components/finance-ui';
-import { api, currentMonth, dateLabel, money, palette, preview, previewPayment, type Goal, type Snapshot } from '@/lib/flowlary';
+import { api, currentMonth, dateLabel, money, palette, parseNumberInput, preview, previewPayment, type Goal, type Snapshot } from '@/lib/flowlary';
 import { useGoals } from '@/lib/queries';
 import { useMobileLocale } from '@/lib/locale';
 
@@ -36,7 +36,7 @@ export default function Goals() {
     },
   });
   function save() {
-    const value = Number(amount.replace(',', '.'));
+    const value = parseNumberInput(amount);
     const goal = query.data?.find(g => g._id === mode);
     if (!Number.isFinite(value) || value <= 0 || (goal && value > goal.targetAmount - goal.currentSaved)
       || (mode === 'new' && (!name.trim() || !/^\d{4}-\d{2}-\d{2}$/.test(deadline) || !Number.isFinite(Date.parse(deadline))))) {

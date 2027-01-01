@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import { useLocalSearchParams, router } from 'expo-router';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { Button, Card, Screen, Text, TextInput, s } from '@/components/finance-ui';
-import { api, palette, preview } from '@/lib/flowlary';
+import { api, palette, parseNumberInput, preview } from '@/lib/flowlary';
 
 type Debt = { _id: string; title: string; lender: string; totalAmount: number; remainingAmount: number;
   monthlyPayment: number; interestRate: number; dueDay: number };
@@ -46,9 +46,9 @@ export default function DebtSetup() {
   });
   function save() {
     const body = { title: values.title?.trim() ?? '', lender: values.lender?.trim() ?? '',
-      totalAmount: Number(values.totalAmount), remainingAmount: Number(values.remainingAmount),
-      monthlyPayment: Number(values.monthlyPayment), interestRate: Number(values.interestRate), dueDay: Number(values.dueDay) };
-    if (!body.title || !body.lender || fields.slice(2).some(([key]) => !values[key] || !Number.isFinite(Number(values[key])))
+      totalAmount: parseNumberInput(values.totalAmount ?? ''), remainingAmount: parseNumberInput(values.remainingAmount ?? ''),
+      monthlyPayment: parseNumberInput(values.monthlyPayment ?? ''), interestRate: parseNumberInput(values.interestRate ?? ''), dueDay: parseNumberInput(values.dueDay ?? '') };
+    if (!body.title || !body.lender || fields.slice(2).some(([key]) => !values[key] || !Number.isFinite(parseNumberInput(values[key])))
       || body.totalAmount <= 0 || body.remainingAmount < 0 || body.remainingAmount > body.totalAmount
       || body.monthlyPayment <= 0 || body.interestRate < 0 || !Number.isInteger(body.dueDay) || body.dueDay < 1 || body.dueDay > 31) {
       setError('Check all debt fields and amounts.'); return;

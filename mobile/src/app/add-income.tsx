@@ -4,7 +4,7 @@ import { router } from 'expo-router';
 import { SymbolView } from 'expo-symbols';
 import { Pressable, StyleSheet, View } from 'react-native';
 import { Button, Screen, Text, TextInput } from '@/components/finance-ui';
-import { api, currencyLabel, currentMonth, demoIncomes, demoSnapshot, monthLabel, palette as p, preview, type Income, type Snapshot } from '@/lib/flowlary';
+import { api, currencyLabel, currentMonth, demoIncomes, demoSnapshot, monthLabel, palette as p, parseNumberInput, preview, type Income, type Snapshot } from '@/lib/flowlary';
 import { useMobileLocale } from '@/lib/locale';
 
 function shiftMonth(month: string, offset: number) {
@@ -41,7 +41,7 @@ export default function AddIncome() {
     },
   });
   function save() {
-    const value = Number(amount.replace(',', '.'));
+    const value = parseNumberInput(amount);
     if (!source.trim() || !Number.isFinite(value) || value < 0.01) {
       setError('Enter an income source and an amount greater than zero.');
       return;

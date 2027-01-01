@@ -3,7 +3,7 @@ import { useState } from 'react';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { View } from 'react-native';
 import { Button, Card, Header, QueryState, Screen, Text, TextInput, s } from '@/components/finance-ui';
-import { api, money, palette, preview } from '@/lib/flowlary';
+import { api, money, palette, parseNumberInput, preview } from '@/lib/flowlary';
 import { useMobileLocale } from '@/lib/locale';
 
 type Debt = { _id: string; title: string; lender: string; currentBalance: number;
@@ -32,7 +32,7 @@ export default function Debts() {
     },
   });
   function submitPayment() {
-    const value = Number(amount.replace(',', '.'));
+    const value = parseNumberInput(amount);
     if (!paying || !Number.isFinite(value) || value <= 0 || value > paying.currentBalance) {
       setError('Enter a positive amount no greater than the remaining debt.'); return;
     }

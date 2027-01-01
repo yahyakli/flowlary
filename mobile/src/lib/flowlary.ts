@@ -41,6 +41,33 @@ export function money(value: number) {
   }
   return new Intl.NumberFormat(tag, { style: 'currency', currency }).format(value);
 }
+export function parseNumberInput(value: string) {
+  const normalized = value.trim().replace(/,/g, '');
+  return normalized ? Number(normalized) : Number.NaN;
+}
+export function formatNumberInput(value: string) {
+  const input = value.trim()
+    .replace(/[٠-٩]/g, digit => String(digit.charCodeAt(0) - 0x0660))
+    .replace(/[۰-۹]/g, digit => String(digit.charCodeAt(0) - 0x06f0))
+    .replace(/٫/g, '.')
+    .replace(/٬/g, ',');
+  if (!input) return '';
+  const hasDot = input.includes('.');
+  const comma = input.lastIndexOf(',');
+  const commaTail = comma >= 0 ? input.length - comma - 1 : 0;
+  const commaDecimal = !hasDot && comma >= 0 && commaTail > 0 && commaTail <= 2;
+  let normalized = commaDecimal
+    ? input.slice(0, comma).replace(/,/g, '') + '.' + input.slice(comma + 1)
+    : input.replace(/,/g, '');
+  normalized = normalized.replace(/[^\d.-]/g, '');
+  const negative = normalized.startsWith('-');
+  normalized = normalized.replace(/-/g, '');
+  const [integerPart = '', ...decimalParts] = normalized.split('.');
+  const decimals = decimalParts.join('').slice(0, 2);
+  const grouped = integerPart.replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+  const sign = negative ? '-' : '';
+  return decimalParts.length ? `${sign}${grouped}.${decimals}` : `${sign}${grouped}`;
+}
 export function currentMonth() {
   return new Date().toISOString().slice(0, 7);
 }

@@ -3,7 +3,7 @@ import { router } from 'expo-router';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { View } from 'react-native';
 import { Button, Card, QueryState, Screen, Text, TextInput, s } from '@/components/finance-ui';
-import { api, categories, currentMonth, money, palette, preview, previewPayment, type Snapshot } from '@/lib/flowlary';
+import { api, categories, currentMonth, money, palette, parseNumberInput, preview, previewPayment, type Snapshot } from '@/lib/flowlary';
 import { useMobileLocale } from '@/lib/locale';
 
 type Debt = { _id: string; title: string; currentBalance: number; lender: string; totalAmount: number;
@@ -44,7 +44,7 @@ export default function Planning() {
     },
   });
   function save() {
-    const value = Number(amount.replace(',', '.'));
+    const value = parseNumberInput(amount);
     const debt = debts.data?.find(d => d._id === selected);
     if (!selected || !Number.isFinite(value) || value <= 0 || (debt && value > debt.currentBalance)) {
       setMessage('Enter a valid amount within the remaining balance.'); return;

@@ -5,7 +5,7 @@ import { useEffect, useState } from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
 import { Button, Card, Screen, Text, TextInput, s } from '@/components/finance-ui';
 import {
-  api, apiBase, categories, currentMonth, demoExpenses, demoSnapshot, palette as p, preview,
+  api, apiBase, categories, currentMonth, demoExpenses, demoSnapshot, palette as p, parseNumberInput, preview,
   type Category, type Expense, type ExpenseInput, type Snapshot,
 } from '@/lib/flowlary';
 
@@ -111,7 +111,7 @@ export default function AddExpense() {
     } catch { setFormError('Unable to select a file.'); }
   }
   function submit() {
-    const value = Number(amount.replace(',', '.'));
+    const value = parseNumberInput(amount);
     if (!description.trim() || !Number.isFinite(value) || value <= 0) {
       setFormError('Enter a description and an amount greater than zero.');
       return;

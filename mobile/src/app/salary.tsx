@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { Button, Card, QueryState, Screen, Text, TextInput, s } from '@/components/finance-ui';
-import { api, palette, preview } from '@/lib/flowlary';
+import { api, palette, parseNumberInput, preview } from '@/lib/flowlary';
 
 type Salary = { amount: number; payDay: number; initialBalance: number; frequency: 'monthly' | 'biweekly' | 'weekly' };
 const example: Salary = { amount: 4200, payDay: 30, initialBalance: 0, frequency: 'monthly' };
@@ -25,7 +25,7 @@ export default function SalaryScreen() {
     onSuccess: value => { client.setQueryData(['salary'], value); setError('Saved.'); },
   });
   function save() {
-    const value = { amount: Number(amount.replace(',', '.')), payDay: Number(day), initialBalance: Number(balance.replace(',', '.')), frequency };
+    const value = { amount: parseNumberInput(amount), payDay: Number(day), initialBalance: parseNumberInput(balance), frequency };
     if (!amount || !Number.isFinite(value.amount) || value.amount < 0 || !Number.isInteger(value.payDay)
       || value.payDay < 1 || value.payDay > 31 || !Number.isFinite(value.initialBalance) || value.initialBalance < 0) {
       setError('Check the salary, pay day and planning balance.'); return;

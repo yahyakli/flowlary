@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { Button, Card, Header, QueryState, Screen, Text, TextInput, s } from '@/components/finance-ui';
-import { api, categories, currentMonth, money, palette, preview } from '@/lib/flowlary';
+import { api, categories, currentMonth, money, palette, parseNumberInput, preview } from '@/lib/flowlary';
 import { useMobileLocale } from '@/lib/locale';
 type Rule = { _id: string; type: 'income' | 'expense'; category?: string; amount: number;
   description: string; frequency: 'monthly' | 'weekly'; nextRunDate: string; active: boolean };
@@ -32,7 +32,7 @@ export default function Recurring() {
     },
   });
   function save() {
-    const value = Number(amount.replace(',', '.'));
+    const value = parseNumberInput(amount);
     if (!description.trim() || !Number.isFinite(value) || value <= 0 || !/^\d{4}-\d{2}-\d{2}$/.test(date) || !Number.isFinite(Date.parse(date))) {
       setError('Enter a description, positive amount and valid date.'); return;
     }

@@ -1,7 +1,7 @@
 import { Children, type ReactNode } from 'react';
 import { ActivityIndicator, Pressable, ScrollView, StyleSheet, Text as NativeText, TextInput as NativeTextInput, View, type TextInputProps, type TextProps } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import { palette as p, preview } from '@/lib/flowlary';
+import { formatNumberInput, palette as p, preview } from '@/lib/flowlary';
 import { useMobileLocale } from '@/lib/locale';
 
 export function Screen({ children }: { children: ReactNode }) {
@@ -25,10 +25,14 @@ export function Text({ children, style, ...props }: TextProps) {
     flexShrink: 1, minWidth: 0,
   }, locale === 'ar' && { textAlign: 'right', writingDirection: 'rtl' }]}>{localizedChildren}</NativeText>;
 }
-export function TextInput({ placeholder, accessibilityLabel, style, ...props }: TextInputProps) {
+export function TextInput({ placeholder, accessibilityLabel, style, value, defaultValue, onChangeText, keyboardType, ...props }: TextInputProps) {
   const { locale, t } = useMobileLocale();
   const flattened = StyleSheet.flatten(style);
   return <NativeTextInput {...props}
+    keyboardType={keyboardType}
+    value={keyboardType === 'decimal-pad' && typeof value === 'string' ? formatNumberInput(value) : value}
+    defaultValue={keyboardType === 'decimal-pad' && typeof defaultValue === 'string' ? formatNumberInput(defaultValue) : defaultValue}
+    onChangeText={onChangeText ? text => onChangeText(keyboardType === 'decimal-pad' ? formatNumberInput(text) : text) : undefined}
     placeholder={placeholder ? t(placeholder) : placeholder}
     accessibilityLabel={accessibilityLabel ? t(accessibilityLabel) : accessibilityLabel}
     style={[style, { fontFamily: locale === 'ar' ? 'Amiri_400Regular' : 'Manrope_400Regular', flexShrink: 1, minWidth: 0 },
