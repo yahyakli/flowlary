@@ -30,6 +30,20 @@ Mobile sign-in is the release blocker. Existing endpoints authenticate with a br
 
 Set a permanent Android package identifier in `app.json`, create an Expo EAS project, and add an `eas.json` build profile before producing store builds. Android emulator/device testing and Google Play privacy, signing, screenshots and release setup are not complete. The iOS target is not being prepared as part of this work.
 
+### App updates
+
+Release builds check for a compatible Android update at launch. When a compatible update is downloaded, Flowlary shows an **Update ready** banner. The user taps **Restart** to apply it. This is for JavaScript and asset updates that match the installed native runtime.
+
+Before it can work in a published build, create or link the Expo project and configure its project ID and update URL with the EAS CLI. Then build and publish through matching EAS channels. For example, after project setup:
+
+```powershell
+npx eas-cli@latest update:configure
+npx eas-cli@latest build --platform android --profile production
+npx eas-cli@latest update --channel production --message "Release notes"
+```
+
+Changing native Android code, adding native modules, or changing the Expo SDK requires a new Android build distributed through Google Play or an APK install flow. The app cannot silently replace its own Android package. Builds need a unique signing key, and Play Store installs should receive native releases through Play.
+
 ## Checks
 
 ```powershell

@@ -3,6 +3,7 @@ import { Stack } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
 import { palette } from '@/lib/flowlary';
 import { LocaleProvider } from '@/lib/locale';
+import { UpdatePrompt } from '@/components/update-prompt';
 
 const client = new QueryClient({
   defaultOptions: { queries: { retry: false, staleTime: 30_000 }, mutations: { retry: false } },
@@ -12,6 +13,7 @@ export default function RootLayout() {
   return (
     <QueryClientProvider client={client}>
       <LocaleProvider>
+      <UpdatePrompt />
       <StatusBar style="dark" />
       <Stack screenOptions={{ contentStyle: { backgroundColor: palette.background } }}>
         <Stack.Screen name="(tabs)" options={{ headerShown: false }} />

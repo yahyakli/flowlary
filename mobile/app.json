@@ -3,6 +3,8 @@
     "name": "Flowlary",
     "slug": "flowlary",
     "version": "1.0.0",
+    "runtimeVersion": { "policy": "appVersion" },
+    "updates": { "checkAutomatically": "ON_LOAD", "fallbackToCacheTimeout": 0 },
     "orientation": "portrait",
     "icon": "./assets/images/icon.png",
     "scheme": "flowlary",
@@ -11,6 +13,8 @@
       "supportsTablet": true
     },
     "android": {
+      "package": "com.flowlary.finance",
+      "versionCode": 1,
       "adaptiveIcon": {
         "backgroundColor": "#174632",
         "foregroundImage": "./assets/images/android-icon-foreground.png"
