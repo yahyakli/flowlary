@@ -14,7 +14,7 @@ function shiftMonth(month: string, offset: number) {
 }
 
 export default function AddIncome() {
-  useMobileLocale();
+  const { locale, t } = useMobileLocale();
   const client = useQueryClient();
   const [source, setSource] = useState('');
   const [amount, setAmount] = useState('');
@@ -65,11 +65,15 @@ export default function AddIncome() {
         placeholder="e.g. Salary or freelance" placeholderTextColor={p.muted} />
       <Text style={styles.label}>Recording month</Text>
       <View style={styles.monthRow}>
-        <Pressable accessibilityRole="button" accessibilityLabel="Previous month" style={styles.arrow}
-          onPress={() => setMonth(shiftMonth(month, -1))}><Text style={styles.arrowText}>‹</Text></Pressable>
+        <Pressable accessibilityRole="button" accessibilityLabel={t('Previous month')} style={styles.arrow}
+          onPress={() => setMonth(shiftMonth(month, -1))}>
+          <SymbolView name={{ android: locale === 'ar' ? 'chevron_right' : 'chevron_left', ios: locale === 'ar' ? 'chevron.right' : 'chevron.left', web: locale === 'ar' ? 'chevron_right' : 'chevron_left' }} size={21} tintColor={p.green} />
+        </Pressable>
         <Text accessibilityLiveRegion="polite" style={styles.monthText}>{monthLabel(month)}</Text>
-        <Pressable accessibilityRole="button" accessibilityLabel="Next month" style={styles.arrow}
-          onPress={() => setMonth(shiftMonth(month, 1))}><Text style={styles.arrowText}>›</Text></Pressable>
+        <Pressable accessibilityRole="button" accessibilityLabel={t('Next month')} style={styles.arrow}
+          onPress={() => setMonth(shiftMonth(month, 1))}>
+          <SymbolView name={{ android: locale === 'ar' ? 'chevron_left' : 'chevron_right', ios: locale === 'ar' ? 'chevron.left' : 'chevron.right', web: locale === 'ar' ? 'chevron_left' : 'chevron_right' }} size={21} tintColor={p.green} />
+        </Pressable>
       </View>
       <Text style={styles.hint}>Recorded on the first day of the selected month.</Text>
       <Text style={styles.label}>Notes · optional</Text>
@@ -93,10 +97,9 @@ const styles = StyleSheet.create({
   label: { color: p.ink, fontSize: 14, fontWeight: '700', marginTop: 4 },
   amount: { backgroundColor: p.background, borderWidth: 1, borderColor: p.line, borderRadius: 14, padding: 14, color: p.ink, fontSize: 27, fontWeight: '700' },
   input: { backgroundColor: p.background, borderWidth: 1, borderColor: p.line, borderRadius: 12, padding: 12, color: p.ink, fontSize: 16 },
-  monthRow: { flexDirection: 'row', alignItems: 'center', gap: 8 },
+  monthRow: { flexDirection: 'row', alignItems: 'center', gap: 8, minHeight: 48, width: '100%' },
   arrow: { width: 44, height: 44, borderRadius: 12, backgroundColor: p.background, alignItems: 'center', justifyContent: 'center' },
-  arrowText: { color: p.green, fontSize: 27, fontWeight: '600' },
-  monthText: { flex: 1, textAlign: 'center', color: p.ink, fontWeight: '700', fontSize: 16 },
+  monthText: { flex: 1, minWidth: 0, textAlign: 'center', color: p.ink, fontWeight: '700', fontSize: 16 },
   hint: { color: p.muted, fontSize: 12, lineHeight: 18 },
   error: { color: '#A02D26', fontSize: 14 },
   cancel: { alignItems: 'center', padding: 10 },

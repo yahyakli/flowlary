@@ -1,6 +1,7 @@
 import { createContext, useContext, useEffect, useState, type ReactNode } from 'react';
 import AsyncStorage from '@react-native-async-storage/async-storage';
-import { I18nManager } from 'react-native';
+import { DevSettings, I18nManager } from 'react-native';
+import * as Updates from 'expo-updates';
 import { phrases } from './phrases';
 
 export type Locale = 'en' | 'fr' | 'ar';
@@ -10,6 +11,20 @@ const dictionary = new Map(phrases.trim().split('\n').filter(Boolean).map(line =
   const [en, fr, ar] = line.split('|');
   return [en.trim(), { fr, ar }] as const;
 }));
+function applyLayoutDirection(locale: Locale) {
+  const shouldBeRTL = locale === 'ar';
+  I18nManager.allowRTL(shouldBeRTL);
+  if (I18nManager.isRTL === shouldBeRTL) return false;
+  I18nManager.forceRTL(shouldBeRTL);
+  return true;
+}
+function reloadForLayoutDirection(onUnavailable?: () => void) {
+  if (__DEV__) {
+    DevSettings.reload('Apply selected language layout direction');
+  } else if (Updates.isEnabled) {
+    void Updates.reloadAsync().catch(() => onUnavailable?.());
+  } else onUnavailable?.();
+}
 const extra: Record<string, [string, string]> = {
   'Your overview': ['Votre aperçu', 'نظرتك العامة'],
   'Available balance': ['Solde disponible', 'الرصيد المتاح'],
@@ -183,15 +198,32 @@ type Value = { locale: Locale; setLocale: (l: Locale) => void; t: (text: string)
 const Context = createContext<Value>({ locale: 'en', setLocale: () => {}, t: text => text });
 export function LocaleProvider({ children }: { children: ReactNode }) {
   const [locale, setLocale] = useState<Locale>('en');
-  useEffect(() => { void AsyncStorage.getItem('flowlary-locale').then(value => {
-    if (value === 'en' || value === 'fr' || value === 'ar') { activeLocale = value; setLocale(value); }
-  }); }, []);
+  const [ready, setReady] = useState(false);
+  useEffect(() => {
+    let mounted = true;
+    void AsyncStorage.getItem('flowlary-locale').then(value => {
+      if (!mounted) return;
+      const initial: Locale = value === 'en' || value === 'fr' || value === 'ar' ? value : 'en';
+      activeLocale = initial;
+      setLocale(initial);
+      const directionChanged = applyLayoutDirection(initial);
+      if (directionChanged) reloadForLayoutDirection(() => setReady(true));
+      else setReady(true);
+    }).catch(() => {
+      if (!mounted) return;
+      activeLocale = 'en';
+      const directionChanged = applyLayoutDirection('en');
+      if (directionChanged) reloadForLayoutDirection(() => setReady(true));
+      else setReady(true);
+    });
+    return () => { mounted = false; };
+  }, []);
   function changeLocale(value: Locale) {
     setLocale(value);
     activeLocale = value;
-    void AsyncStorage.setItem('flowlary-locale', value);
-    I18nManager.allowRTL(value === 'ar');
-    if (I18nManager.isRTL !== (value === 'ar')) I18nManager.forceRTL(value === 'ar');
+    void AsyncStorage.setItem('flowlary-locale', value).then(() => {
+      if (applyLayoutDirection(value)) reloadForLayoutDirection();
+    });
   }
   function t(text: string) {
     if (locale === 'en') return text;
@@ -201,6 +233,7 @@ export function LocaleProvider({ children }: { children: ReactNode }) {
     const translated = extra[key]?.[locale === 'fr' ? 0 : 1] ?? dictionary.get(key)?.[locale] ?? key;
     return leading + translated + trailing;
   }
+  if (!ready) return null;
   return <Context.Provider value={{ locale, setLocale: changeLocale, t }}>{children}</Context.Provider>;
 }
 export const useMobileLocale = () => useContext(Context);
