@@ -220,7 +220,7 @@ function DashboardPage() {
             <p className="text-sm font-semibold text-ink dark:text-[#F1F5EF]"><T>Record income</T></p>
             <p className="mt-1 text-xs leading-5 text-ink/60 dark:text-[#AEBBB1]"><T>Add it yourself when the money arrives.</T></p>
           </div>
-          <div className="w-full sm:w-64">
+          <div className="grid w-full grid-cols-2 gap-2 sm:w-auto sm:min-w-72">
             <AddIncomeDialog onSaved={() => setRevision(value => value + 1)} />
             <ManageIncomeDialog onChanged={() => setRevision(value => value + 1)} />
           </div>

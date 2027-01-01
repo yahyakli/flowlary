@@ -79,7 +79,7 @@ export function ManageIncomeDialog({ onChanged }: { onChanged?: () => void }) {
     setOpen(value);
     if (!value) { setEditing(null); setDeleting(null); setError(""); }
   }}>
-    <DialogTrigger asChild><Button variant="outline"><T>Manage income</T></Button></DialogTrigger>
+    <DialogTrigger asChild><Button variant="outline" className="h-11 w-full rounded-xl border-line px-4 font-semibold dark:border-[#3B5145]"><Pencil className="size-4" /><T>Manage income</T></Button></DialogTrigger>
     <DialogContent className="max-h-[85dvh] overflow-y-auto sm:max-w-lg">
       <DialogHeader><DialogTitle><T>Manage income</T></DialogTitle></DialogHeader>
       {error && <p role="alert" className="text-sm text-rose-600 dark:text-rose-400">{error}</p>}

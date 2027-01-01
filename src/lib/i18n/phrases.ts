@@ -152,6 +152,11 @@ Search expenses...|Rechercher une dépense…|ابحث في les dépenses…
 Total Income|Revenus totaux|إجمالي الدخل
 Total Expenses|Dépenses totales|إجمالي المصاريف
 Net Balance|Solde net|صافي الرصيد
+Add income|Ajouter un revenu|إضافة دخل
+Manage income|Gérer les revenus|إدارة الدخل
+Income month|Mois du revenu|شهر الدخل
+Choose when to record your income.|Choisissez quand enregistrer votre revenu.|اختر وقت تسجيل الدخل.
+Other months are recorded on the first day of the selected month.|Les autres mois sont enregistrés au premier jour du mois choisi.|تُسجّل الأشهر الأخرى في اليوم الأول من الشهر المختار.
 Available Balance|Solde disponible|الرصيد المتاح
 Includes balance from previous months|Inclut le solde des mois précédents|يشمل رصيد الأشهر السابقة
 Total Spent|Total dépensé|إجمالي الإنفاق
