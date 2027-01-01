@@ -10,6 +10,10 @@ const mockGenerateText = vi.fn()
 
 vi.mock('ai', () => ({ generateText: mockGenerateText }))
 vi.mock('@/lib/ledger/refreshSnapshot', () => ({ refreshSnapshot: async (_id: string, snapshot: unknown) => snapshot }))
+vi.mock('@/lib/ledger/carryBalance', () => ({
+  getOpeningBalance: async () => 0,
+  balanceForPeriod: (opening: number, net: number) => opening + net,
+}))
 
 vi.mock('@/lib/auth', () => ({ auth: mockAuth }))
 vi.mock('@/lib/ai/groq', () => ({ getGroqModel: mockGetGroqModel }))
@@ -35,11 +39,15 @@ describe('AI insights route', () => {
   it('returns a cached insight when one is fresh', async () => {
     mockAuth.mockResolvedValue({ user: { id: 'user-1', name: 'Alex' } })
     mockConnectDB.mockResolvedValue(undefined)
+    mockFindMonthlySnapshots.mockReturnValue({ sort: () => ({ limit: () => ({ lean: async () => [
+      { month: '2024-06', totalIncome: 5000, totalExpenses: 2200, netBalance: 2800 },
+    ] }) }) })
     mockFindAiInsightsCache.mockReturnValue({
-      lean: async () => ({
+      sort: () => ({ lean: async () => ({
         result: { trend: 'stable', anomalies: [], suggestion: 'Keep tracking.' },
+        contextKey: JSON.stringify([{ month: '2024-06', totalIncome: 5000, totalExpenses: 2200, netBalance: 2800, openingBalance: 0, availableBalance: 2800 }]),
         createdAt: new Date(),
-      }),
+      }) }),
     })
 
     const { GET } = await import('./route')
@@ -57,7 +65,7 @@ describe('AI insights route', () => {
     mockAuth.mockResolvedValue({ user: { id: 'user-2', name: 'Jamie' } })
     mockConnectDB.mockResolvedValue(undefined)
     mockFindAiInsightsCache.mockReturnValue({
-      lean: async () => null,
+      sort: () => ({ lean: async () => null }),
     })
     mockFindMonthlySnapshots.mockReturnValue({
       sort: () => ({

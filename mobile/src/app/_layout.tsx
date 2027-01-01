@@ -14,6 +14,12 @@ export default function RootLayout() {
       <Stack screenOptions={{ contentStyle: { backgroundColor: palette.background } }}>
         <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
         <Stack.Screen name="add-expense" options={{ title: 'Add expense', presentation: 'modal', headerTintColor: palette.ink }} />
+        <Stack.Screen name="add-income" options={{ title: 'Record income', presentation: 'modal', headerTintColor: palette.ink }} />
+        <Stack.Screen name="manage-income" options={{ title: 'Manage income', headerTintColor: palette.ink }} />
+        <Stack.Screen name="salary" options={{ title: 'Salary setup', headerTintColor: palette.ink }} />
+        <Stack.Screen name="planning" options={{ title: 'Financial planning', headerTintColor: palette.ink }} />
+        <Stack.Screen name="history" options={{ title: 'Monthly history', headerTintColor: palette.ink }} />
+        <Stack.Screen name="copilot" options={{ title: 'Ask Flowlary', headerTintColor: palette.ink }} />
       </Stack>
     </QueryClientProvider>
   );

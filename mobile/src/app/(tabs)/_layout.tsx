@@ -15,6 +15,7 @@ export default function TabLayout() {
       <Tabs.Screen name="index" options={{ title: 'Overview', tabBarIcon: icon('▦') }} />
       <Tabs.Screen name="activity" options={{ title: 'Activity', tabBarIcon: icon('↕') }} />
       <Tabs.Screen name="goals" options={{ title: 'Goals', tabBarIcon: icon('◎') }} />
+      <Tabs.Screen name="more" options={{ title: 'More', tabBarIcon: icon('•••') }} />
       <Tabs.Screen name="settings" options={{ title: 'Settings', tabBarIcon: icon('⚙') }} />
     </Tabs>
   );

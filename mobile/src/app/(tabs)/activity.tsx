@@ -9,6 +9,8 @@ export default function Activity() {
   return <Screen>
     <Header title="Activity" subtitle="Your recorded expenses." />
     <Button label="+  Add expense" onPress={() => router.push('/add-expense')} />
+    <Button label="+  Record income" onPress={() => router.push('/add-income')} />
+    <Button label="Manage income" onPress={() => router.push('/manage-income')} />
     <QueryState loading={query.isLoading} error={query.error} retry={() => void query.refetch()} />
     {query.data?.length === 0 && <Card><Text style={s.muted}>No expenses yet.</Text></Card>}
     {query.data?.map(item => <Card key={item._id}>

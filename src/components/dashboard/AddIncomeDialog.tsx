@@ -79,28 +79,30 @@ export function AddIncomeDialog({ onSaved }: { onSaved?: () => void }) {
         </Button>
       </DialogTrigger>
       <DialogContent 
-        className="flex max-h-[90dvh] flex-col gap-0 overflow-y-auto rounded-3xl border border-line bg-white p-0 shadow-xl dark:border-[#304239] dark:bg-[#18231F] sm:max-w-[460px]"
+        className="flex max-h-[90dvh] flex-col gap-0 overflow-y-auto rounded-[1.75rem] border border-line bg-white p-0 shadow-2xl dark:border-[#304239] dark:bg-[#18231F] sm:max-w-[480px]"
       >
-        <div className="border-b border-line bg-paper/70 p-5 dark:border-[#304239] dark:bg-[#202D27] sm:p-6">
-          <div className="mb-3 flex size-10 items-center justify-center rounded-xl bg-evergreen/10 text-evergreen dark:text-[#C7DE78]">
-            <TrendingUp className="size-5" />
+        <div className="border-b border-line bg-paper/70 p-5 pe-14 dark:border-[#304239] dark:bg-[#202D27] sm:p-6 sm:pe-14">
+          <div className="flex items-start gap-3">
+            <div className="flex size-12 shrink-0 items-center justify-center rounded-2xl bg-evergreen text-white dark:bg-[#C7DE78] dark:text-[#17291E]">
+              <TrendingUp className="size-6" />
+            </div>
+            <DialogHeader className="gap-1">
+              <DialogTitle className="text-2xl font-bold tracking-tight"><T>Add income</T></DialogTitle>
+              <p className="text-sm leading-5 text-muted-foreground"><T>Choose when to record your income.</T></p>
+            </DialogHeader>
           </div>
-          <DialogHeader>
-            <DialogTitle className="text-2xl font-bold tracking-tight"><T>Add income</T></DialogTitle>
-            <p className="text-sm text-muted-foreground"><T>Choose when to record your income.</T></p>
-          </DialogHeader>
         </div>
 
         <form onSubmit={handleSubmit(onSubmit)} className="space-y-5 p-5 sm:p-6">
           <div className="space-y-5">
             <div className="space-y-2">
-              <Label htmlFor="income-month" className="flex items-center gap-2"><CalendarDays className="size-4" /><T>Income month</T></Label>
+              <Label htmlFor="income-month" className="flex items-center gap-2 font-semibold text-ink dark:text-[#E8EFE8]"><CalendarDays className="size-4 text-evergreen dark:text-[#C7DE78]" /><T>Income month</T></Label>
               <Input id="income-month" type="month" required value={month} onChange={e => setMonth(e.target.value)}
                 className="h-12 rounded-xl" />
               <p className="text-xs text-muted-foreground"><T>Other months are recorded on the first day of the selected month.</T></p>
             </div>
             <div className="space-y-2">
-              <Label htmlFor="source" className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-slate-500">
+              <Label htmlFor="source" className="flex items-center gap-2 text-sm font-semibold text-ink dark:text-[#E8EFE8]">
                 <Tag className="size-3.5" /><T> Income Source
               </T></Label>
               <Input
@@ -115,16 +117,16 @@ export function AddIncomeDialog({ onSaved }: { onSaved?: () => void }) {
             </div>
 
             <div className="space-y-2">
-              <Label htmlFor="amount" className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-slate-500">
+              <Label htmlFor="amount" className="flex items-center gap-2 text-sm font-semibold text-ink dark:text-[#E8EFE8]">
                 <Coins className="size-3.5" /><T> Amount (MAD)
               </T></Label>
-              <div className="relative group">
+              <div className="rounded-2xl border border-evergreen/20 bg-paper/60 p-1 dark:border-[#3B5145] dark:bg-[#202D27]">
                 <Input
                   id="amount"
                   type="number"
                   step="0.01"
                   placeholder="0.00"
-                  className="h-12 rounded-xl border-line bg-paper/50 px-4 text-lg font-semibold focus-visible:ring-evergreen/30 dark:bg-[#202D27]"
+                  className="h-14 rounded-xl border-0 bg-transparent px-3 text-2xl font-bold tracking-tight shadow-none focus-visible:ring-evergreen/30 dark:bg-transparent"
                   {...register("amount", { setValueAs: parseAmount })}
                 />
               </div>
@@ -134,7 +136,7 @@ export function AddIncomeDialog({ onSaved }: { onSaved?: () => void }) {
             </div>
 
             <div className="space-y-2">
-              <Label htmlFor="notes" className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-slate-500">
+              <Label htmlFor="notes" className="flex items-center gap-2 text-sm font-semibold text-ink dark:text-[#E8EFE8]">
                 <Tag className="size-3.5" /><T> Notes
               </T></Label>
               <Input

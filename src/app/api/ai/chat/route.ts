@@ -1,5 +1,6 @@
 import { getChatUsage, takeChatRequest, DAILY_CHAT_LIMIT } from "@/lib/ai/chatUsage";
 import { refreshSnapshot } from "@/lib/ledger/refreshSnapshot";
+import { balanceForPeriod, getOpeningBalance } from "@/lib/ledger/carryBalance";
 import { streamText } from 'ai'
 import { auth } from '@/lib/auth'
 import { getGroqModel } from '@/lib/ai/groq'
@@ -47,6 +48,7 @@ export async function POST(request: Request) {
 
     const rawSnapshot = await MonthlySnapshot.findOne({ userId: session.user.id }).sort({ month: -1 }).lean()
     const latestSnapshot = rawSnapshot ? await refreshSnapshot(session.user.id, rawSnapshot) : null
+    const openingBalance = latestSnapshot ? await getOpeningBalance(session.user.id, latestSnapshot.month) : 0
     const recentEntries = await LedgerEntry.find({ userId: session.user.id })
       .sort({ createdAt: -1 })
       .limit(20)
@@ -60,6 +62,8 @@ export async function POST(request: Request) {
             totalIncome: latestSnapshot.totalIncome ?? 0,
             totalExpenses: latestSnapshot.totalExpenses ?? 0,
             netBalance: latestSnapshot.netBalance ?? 0,
+            openingBalance,
+            availableBalance: balanceForPeriod(openingBalance, latestSnapshot.netBalance ?? 0),
             expenseByCategory: latestSnapshot.expenseByCategory ? Object.fromEntries(Object.entries(latestSnapshot.expenseByCategory)) : undefined,
             savingsRate: latestSnapshot.savingsRate ?? 0,
           }

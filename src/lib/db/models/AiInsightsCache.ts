@@ -2,6 +2,7 @@ import mongoose, { Model, Schema, models } from 'mongoose'
 
 export interface IAiInsightsCache {
   promptVersion?: number;
+  contextKey?: string;
   locale?: string;
   userId: mongoose.Types.ObjectId
   result: {
@@ -14,6 +15,7 @@ export interface IAiInsightsCache {
 
 const aiInsightsCacheSchema = new Schema<IAiInsightsCache>({
   promptVersion: { type: Number },
+  contextKey: { type: String },
   locale: { type: String },
   userId: { type: Schema.Types.ObjectId, ref: 'User', required: true, index: true },
   result: {

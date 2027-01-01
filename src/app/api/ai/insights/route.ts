@@ -1,5 +1,7 @@
 import { isLocale, type Locale } from "@/lib/i18n/locale";
 import { refreshSnapshot } from "@/lib/ledger/refreshSnapshot";
+import { withBalanceContext } from "@/lib/ai/balanceContext";
+import type { SnapshotBrief } from "@/lib/ai/prompts";
 import { auth } from '@/lib/auth'
 import { getGroqModel } from '@/lib/ai/groq'
 import { buildInsightsPrompt } from '@/lib/ai/prompts'
@@ -21,7 +23,7 @@ async function parseInsightsResponse(rawText: string) {
   return insightResponseSchema.parse(parsed)
 }
 
-async function generateInsightForSnapshots(monthlySnapshots: Array<{ month: string; totalIncome: number; totalExpenses: number; netBalance: number }>, locale: Locale) {
+async function generateInsightForSnapshots(monthlySnapshots: SnapshotBrief[], locale: Locale) {
   const model = await getGroqModel()
   const prompt = buildInsightsPrompt(monthlySnapshots, locale)
   const result = await generateText({
@@ -50,24 +52,6 @@ export async function GET(request?: Request): Promise<Response> {
     const forceRefresh = request
       ? new URL(request.url).searchParams.get('refresh') === '1'
       : false
-    const cacheQuery = AiInsightsCache.findOne({ userId: session.user.id, promptVersion: 2, locale })
-    const newestCacheQuery = typeof (cacheQuery as any).sort === 'function'
-      ? (cacheQuery as any).sort({ createdAt: -1 })
-      : cacheQuery
-    const freshCache = await newestCacheQuery.lean()
-    if (freshCache?.createdAt) {
-      const cacheAge = Date.now() - new Date(freshCache.createdAt).getTime()
-      if (forceRefresh && cacheAge < 60_000) {
-        return Response.json(
-          { error: 'Please wait a minute before refreshing insights again.' },
-          { status: 429, headers: { 'Retry-After': '60' } }
-        )
-      }
-      if (!forceRefresh && cacheAge < 24 * 60 * 60 * 1000) {
-        return Response.json({ insight: freshCache.result, cached: true })
-      }
-    }
-
     const monthlySnapshots = await MonthlySnapshot.find({ userId: session.user.id })
       .sort({ month: -1 })
       .limit(6)
@@ -79,17 +63,34 @@ export async function GET(request?: Request): Promise<Response> {
 
     const userId = session.user.id;
     const refreshed = await Promise.all(monthlySnapshots.map(snapshot => refreshSnapshot(userId, snapshot)))
-    const insight = await generateInsightForSnapshots(refreshed.map((snapshot) => ({
+    const context = await withBalanceContext(userId, refreshed.map((snapshot) => ({
       month: snapshot.month,
       totalIncome: snapshot.totalIncome ?? 0,
       totalExpenses: snapshot.totalExpenses ?? 0,
       netBalance: snapshot.netBalance ?? 0,
-    })), locale)
+    })))
+    const contextKey = JSON.stringify(context)
+    const cacheQuery = AiInsightsCache.findOne({ userId, promptVersion: 3, locale })
+    const freshCache = await cacheQuery.sort({ createdAt: -1 }).lean()
+    if (freshCache?.createdAt) {
+      const cacheAge = Date.now() - new Date(freshCache.createdAt).getTime()
+      if (forceRefresh && cacheAge < 60_000 && freshCache.contextKey === contextKey) {
+        return Response.json(
+          { error: 'Please wait a minute before refreshing insights again.' },
+          { status: 429, headers: { 'Retry-After': '60' } }
+        )
+      }
+      if (!forceRefresh && cacheAge < 24 * 60 * 60 * 1000 && freshCache.contextKey === contextKey) {
+        return Response.json({ insight: freshCache.result, cached: true })
+      }
+    }
+    const insight = await generateInsightForSnapshots(context, locale)
 
     await AiInsightsCache.create({
       userId: session.user.id,
       result: insight,
-      promptVersion: 2,
+      promptVersion: 3,
+      contextKey,
       locale,
       createdAt: new Date(),
     })

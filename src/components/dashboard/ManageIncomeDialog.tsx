@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { Pencil, Trash2 } from "lucide-react";
+import { Pencil, Trash2, Wallet, CalendarDays } from "lucide-react";
 import { T, useLocale } from "@/components/locale-provider";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
@@ -80,35 +80,55 @@ export function ManageIncomeDialog({ onChanged }: { onChanged?: () => void }) {
     if (!value) { setEditing(null); setDeleting(null); setError(""); }
   }}>
     <DialogTrigger asChild><Button variant="outline" className="h-11 w-full rounded-xl border-line px-4 font-semibold dark:border-[#3B5145]"><Pencil className="size-4" /><T>Manage income</T></Button></DialogTrigger>
-    <DialogContent className="max-h-[85dvh] overflow-y-auto sm:max-w-lg">
-      <DialogHeader><DialogTitle><T>Manage income</T></DialogTitle></DialogHeader>
-      {error && <p role="alert" className="text-sm text-rose-600 dark:text-rose-400">{error}</p>}
-      {loading && <p><T>Loading…</T></p>}
-      {editing ? <form className="space-y-3" onSubmit={event => { event.preventDefault(); void submit("PATCH"); }}>
-        <Label htmlFor="income-source"><T>Income Source</T></Label>
-        <Input id="income-source" value={editing.source} onChange={e => setEditing({ ...editing, source: e.target.value })} required />
-        <Label htmlFor="income-amount"><T>Amount (MAD)</T></Label>
-        <Input id="income-amount" type="number" step="0.01" min="0.01" required value={Number.isNaN(editing.amount) ? "" : editing.amount}
-          onChange={e => setEditing({ ...editing, amount: e.target.valueAsNumber })} />
-        <Label htmlFor="income-date"><T>Date</T></Label>
-        <Input id="income-date" type="date" required value={editing.date.slice(0, 10)} onChange={e => setEditing({ ...editing, date: e.target.value })} />
-        <Label htmlFor="income-notes"><T>Notes</T></Label>
-        <Input id="income-notes" value={editing.notes ?? ""} onChange={e => setEditing({ ...editing, notes: e.target.value })} />
-        <div className="flex gap-2"><Button type="submit" disabled={busy}><T>Save changes</T></Button>
-          <Button type="button" variant="outline" disabled={busy} onClick={() => { setEditing(null); setError(""); }}><T>Cancel</T></Button></div>
-      </form> : deleting ? <div className="space-y-3">
-        <p><T>Delete this income?</T> {deleting.source} · {formatCurrency(deleting.amount)}</p>
-        <div className="flex gap-2"><Button variant="destructive" disabled={busy} onClick={() => void submit("DELETE")}><T>Delete</T></Button>
-          <Button variant="outline" disabled={busy} onClick={() => { setDeleting(null); setError(""); }}><T>Cancel</T></Button></div>
-      </div> : <div className="space-y-2">
-        {!loading && !items.length && <p className="text-sm text-muted-foreground"><T>No income recorded.</T></p>}
-        {items.map(item => <div key={item._id} className="flex items-center gap-2 rounded-xl border border-line p-3">
-          <div className="min-w-0 flex-1"><p className="font-semibold">{item.source}</p>
-            <p className="text-sm text-muted-foreground">{item.date.slice(0, 10)} · {formatCurrency(item.amount)}</p></div>
-          <Button size="icon" variant="ghost" aria-label={tr("Edit") + " " + item.source} onClick={() => { setEditing(item); setError(""); }}><Pencil className="size-4" /></Button>
-          <Button size="icon" variant="ghost" aria-label={tr("Delete") + " " + item.source} onClick={() => { setDeleting(item); setError(""); }}><Trash2 className="size-4" /></Button>
-        </div>)}
-      </div>}
+    <DialogContent className="max-h-[90dvh] gap-0 overflow-y-auto rounded-[1.75rem] border border-line bg-white p-0 shadow-2xl dark:border-[#304239] dark:bg-[#18231F] sm:max-w-lg">
+      <div className="border-b border-line bg-paper/70 p-5 pe-14 dark:border-[#304239] dark:bg-[#202D27] sm:p-6 sm:pe-14">
+        <DialogHeader className="flex-row items-start gap-3">
+          <div className="flex size-12 shrink-0 items-center justify-center rounded-2xl bg-evergreen text-white dark:bg-[#C7DE78] dark:text-[#17291E]"><Wallet className="size-6" /></div>
+          <div className="space-y-1">
+            <DialogTitle className="text-2xl font-bold tracking-tight"><T>Manage income</T></DialogTitle>
+            <p className="text-sm leading-5 text-muted-foreground"><T>Review and update your recorded income.</T></p>
+          </div>
+        </DialogHeader>
+      </div>
+      <div className="space-y-4 p-5 sm:p-6">
+        {error && <p role="alert" className="rounded-xl bg-rose-50 p-3 text-sm text-rose-700 dark:bg-rose-950/30 dark:text-rose-300">{error}</p>}
+        {loading && <p className="text-muted-foreground"><T>Loading…</T></p>}
+        {editing ? <form className="space-y-4" onSubmit={event => { event.preventDefault(); void submit("PATCH"); }}>
+          <div className="space-y-2"><Label htmlFor="income-source"><T>Income Source</T></Label>
+            <Input className="h-12 rounded-xl" id="income-source" value={editing.source} onChange={e => setEditing({ ...editing, source: e.target.value })} required /></div>
+          <div className="space-y-2"><Label htmlFor="income-amount"><T>Amount (MAD)</T></Label>
+            <Input className="h-12 rounded-xl text-lg font-semibold" id="income-amount" type="number" step="0.01" min="0.01" required value={Number.isNaN(editing.amount) ? "" : editing.amount}
+              onChange={e => setEditing({ ...editing, amount: e.target.valueAsNumber })} /></div>
+          <div className="space-y-2"><Label htmlFor="income-date"><T>Date</T></Label>
+            <Input className="h-12 rounded-xl" id="income-date" type="date" required value={editing.date.slice(0, 10)} onChange={e => setEditing({ ...editing, date: e.target.value })} /></div>
+          <div className="space-y-2"><Label htmlFor="income-notes"><T>Notes</T></Label>
+            <Input className="h-12 rounded-xl" id="income-notes" value={editing.notes ?? ""} onChange={e => setEditing({ ...editing, notes: e.target.value })} /></div>
+          <div className="flex gap-2 border-t border-line pt-4">
+            <Button type="submit" className="h-11 flex-1 rounded-xl bg-evergreen text-white hover:bg-ink dark:bg-[#C7DE78] dark:text-[#17291E]" disabled={busy}><T>Save changes</T></Button>
+            <Button type="button" className="h-11 rounded-xl" variant="outline" disabled={busy} onClick={() => { setEditing(null); setError(""); }}><T>Cancel</T></Button>
+          </div>
+        </form> : deleting ? <div className="space-y-4">
+          <div className="rounded-2xl border border-rose-200 bg-rose-50 p-4 text-rose-800 dark:border-rose-900 dark:bg-rose-950/30 dark:text-rose-300">
+            <p className="font-semibold"><T>Delete this income?</T></p>
+            <p className="mt-1 text-sm">{deleting.source} · {formatCurrency(deleting.amount)}</p>
+          </div>
+          <div className="flex gap-2"><Button className="h-11 flex-1 rounded-xl" variant="destructive" disabled={busy} onClick={() => void submit("DELETE")}><T>Delete</T></Button>
+            <Button className="h-11 rounded-xl" variant="outline" disabled={busy} onClick={() => { setDeleting(null); setError(""); }}><T>Cancel</T></Button></div>
+        </div> : <div className="space-y-3">
+          {!loading && !items.length && <p className="rounded-2xl bg-paper/70 p-5 text-center text-muted-foreground dark:bg-[#202D27]"><T>No income recorded.</T></p>}
+          {items.map(item => <div key={item._id} className="flex flex-wrap items-center gap-3 rounded-2xl border border-line bg-paper/30 p-4 dark:border-[#304239] dark:bg-[#202D27]">
+            <div className="min-w-0 flex-1">
+              <p className="truncate font-semibold">{item.source}</p>
+              <p className="mt-1 flex items-center gap-1 text-xs text-muted-foreground"><CalendarDays className="size-3.5" />{item.date.slice(0, 10)}</p>
+              <p className="mt-2 font-bold text-evergreen dark:text-[#C7DE78]">{formatCurrency(item.amount)}</p>
+            </div>
+            <div className="flex gap-1">
+              <Button size="icon" className="size-10 rounded-xl" variant="outline" aria-label={tr("Edit") + " " + item.source} onClick={() => { setEditing(item); setError(""); }}><Pencil className="size-4" /></Button>
+              <Button size="icon" className="size-10 rounded-xl text-rose-600 hover:bg-rose-50 dark:text-rose-400 dark:hover:bg-rose-950/30" variant="ghost" aria-label={tr("Delete") + " " + item.source} onClick={() => { setDeleting(item); setError(""); }}><Trash2 className="size-4" /></Button>
+            </div>
+          </div>)}
+        </div>}
+      </div>
     </DialogContent>
   </Dialog>;
 }

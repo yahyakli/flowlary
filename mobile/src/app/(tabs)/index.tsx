@@ -24,6 +24,10 @@ export default function Overview() {
           </View>
         </View>
         <Button label="+  Add expense" onPress={() => router.push('/add-expense')} />
+        <Button label="+  Record income" onPress={() => router.push('/add-income')} />
+        <Pressable accessibilityRole="button" onPress={() => router.push('/salary')} style={s.card}>
+          <View style={s.row}><Text style={s.strong}>Salary setup</Text><Text style={s.strong}>→</Text></View>
+        </Pressable>
         <Card>
           <Text style={s.heading}>Spending breakdown</Text>
           {categories.length === 0 && <Text style={s.muted}>No spending recorded this month.</Text>}

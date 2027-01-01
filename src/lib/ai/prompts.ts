@@ -15,6 +15,8 @@ export interface UserContext {
     totalIncome: number
     totalExpenses: number
     netBalance: number
+    openingBalance?: number
+    availableBalance?: number
     expenseByCategory?: Record<string, number>
     savingsRate?: number
   }
@@ -47,6 +49,7 @@ export function buildChatSystemPrompt(userContext: UserContext, locale: Locale =
     '- Explain values in normal language. Never mention internal field names, JSON paths, code, or phrases like “from latestSnapshot”. Use MAD for every monetary amount.',
     '- Treat savingsRate as a fraction: 0.2186 means 21.86%. Do not say money is “saved” unless the data confirms that; a positive net balance means income exceeds recorded expenses.',
     '- The snapshot is a monthly aggregate. recentLedgerEntries contains only the 20 most recently recorded entries and may span dates or include only part of a month. Do not present their sum as a complete monthly total. Distinguish debt payments, expenses, income, and goal contributions by their type. Never infer a category that is not present.',
+    '- netBalance is the monthly flow. openingBalance is carried from earlier months and availableBalance includes it. Zero monthly income can be normal when spending from carried funds. Use availableBalance to assess remaining cash.',
     '- Use only the supplied context. If a needed detail is missing, say so plainly rather than estimating or filling in gaps.',
     '- Do NOT provide investment advice, trading advice, or tax advice. For financial planning requests, keep suggestions educational and non-prescriptive.',
   ].join('\n')
@@ -57,6 +60,8 @@ export interface SnapshotBrief {
   totalIncome: number
   totalExpenses: number
   netBalance: number
+  openingBalance?: number
+  availableBalance?: number
 }
 
 export function buildInsightsPrompt(monthlySnapshots: SnapshotBrief[], locale: Locale = "en") {
@@ -67,6 +72,10 @@ export function buildInsightsPrompt(monthlySnapshots: SnapshotBrief[], locale: L
     responseLanguage(locale),
     `You have been given monthly snapshots for these months: ${monthsList}.`,
     'All amounts are Moroccan dirhams. Use MAD for every monetary amount. Never convert currencies or use other currency symbols.',
+    'Each snapshot describes recorded flows for a month. netBalance is that month’s income minus expenses. openingBalance is the accumulated balance from all earlier months. availableBalance is openingBalance plus netBalance at the end of the month.',
+    'Interpret spending using opening and available balances. Zero income in a month can be normal when earlier income funded spending. Do not call it a financial problem or an emerging spending anomaly solely because income was recorded in the preceding month.',
+    'If carried funds cover expenses, explain that clearly. Flag a shortfall only when the available balance is negative. Distinguish cash flow from savings and planned salary from recorded income.',
+    'Months without snapshots may be absent. Do not assume missing months have zero activity or infer salary timing beyond recorded data.',
     'Based ONLY on the provided snapshots, produce a JSON object and nothing else that matches this exact schema:',
     '{',
     '  "trend": string,               // short human-readable summary of the trend (e.g., "increasing income")',
