@@ -1,8 +1,7 @@
 import { createContext, useContext, useEffect, useState, type ReactNode } from 'react';
-import { DeviceEventEmitter } from 'react-native';
+import { AppState, DeviceEventEmitter } from 'react-native';
 import * as Linking from 'expo-linking';
 import * as Crypto from 'expo-crypto';
-import * as WebBrowser from 'expo-web-browser';
 import { api, apiBase, preview } from './flowlary';
 import { clearAccessToken, getAccessToken, saveAccessToken } from './mobile-token';
 
@@ -67,39 +66,25 @@ export function SessionProvider({ children }: { children: ReactNode }) {
     const start = new URL('/mobile-google', apiBase);
     start.searchParams.set('callbackUrl', callback.pathname + callback.search);
 
-    type AuthResult = Awaited<ReturnType<typeof WebBrowser.openAuthSessionAsync>>;
-    const browserState: { result: AuthResult | null; error: unknown } = { result: null, error: null };
-    const browserSession = WebBrowser.openAuthSessionAsync(start.toString(), redirectUri);
-    void browserSession.then(result => { browserState.result = result; }).catch(error => { browserState.error = error; });
+    const browserState: { leftApp: boolean; returnedAt: number | null } = { leftApp: false, returnedAt: null };
+    const appStateSubscription = AppState.addEventListener('change', state => {
+      if (state !== 'active') browserState.leftApp = true;
+      else if (browserState.leftApp && browserState.returnedAt === null) browserState.returnedAt = Date.now();
+    });
 
-    const expectedRedirect = new URL(redirectUri);
     const deadline = Date.now() + 120_000;
     let tokenResult: { token: string; user: MobileUser } | null = null;
     try {
+      await Linking.openURL(start.toString());
       while (Date.now() < deadline) {
-        if (browserState.error) throw new Error('Could not open the Google sign-in tab. Please try again.');
-
-        if (browserState.result?.type === 'success') {
-          const callbackResult = new URL(browserState.result.url);
-          if (callbackResult.protocol !== expectedRedirect.protocol || callbackResult.host !== expectedRedirect.host || callbackResult.pathname !== expectedRedirect.pathname) {
-            throw new Error('Google returned an invalid sign-in response.');
-          }
-          if (callbackResult.searchParams.get('state') !== state) throw new Error('Google sign-in could not be verified. Please try again.');
-          const callbackError = callbackResult.searchParams.get('error');
-          if (callbackError === 'google_session_missing') {
-            throw new Error('Google sign-in finished, but Flowlary did not receive the Google session. Check the deployed Google callback settings and try again.');
-          }
-          if (callbackError === 'google_server_error') {
-            throw new Error('Flowlary could not finish Google sign-in because the server failed. Please try again; if it repeats, check the Vercel function logs.');
-          }
-        }
-
         const response = await fetch(apiBase + '/api/mobile/auth/google/exchange', {
           method: 'POST', headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ state, verifier }),
         });
         if (response.status === 202) {
-          if (browserState.result && browserState.result.type !== 'success') throw new Error('Google sign-in was cancelled.');
+          if (browserState.returnedAt !== null && Date.now() - browserState.returnedAt > 15_000) {
+            throw new Error('Google sign-in was cancelled.');
+          }
           await new Promise(resolve => setTimeout(resolve, 900));
           continue;
         }
@@ -115,12 +100,14 @@ export function SessionProvider({ children }: { children: ReactNode }) {
         break;
       }
     } finally {
-      try { WebBrowser.dismissAuthSession(); } catch {}
+      appStateSubscription.remove();
     }
     if (!tokenResult) throw new Error('Google sign-in did not finish. Please try again.');
+    if (browserState.leftApp && browserState.returnedAt === null) {
+      try { await Linking.openURL(redirectUri); } catch {}
+    }
     await saveAccessToken(tokenResult.token);
     setUser(tokenResult.user); setStatus('signed-in');
-    try { await Linking.openURL(redirectUri); } catch {}
   }
 
   async function signUp(name: string, email: string, password: string) {

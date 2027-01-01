@@ -47,9 +47,9 @@ export async function GET(request: NextRequest) {
       expiresAt: new Date(Date.now() + 2 * 60_000),
     });
 
-    callback.searchParams.set('code', code);
-    callback.searchParams.set('state', state);
-    return NextResponse.redirect(callback);
+    const finish = new URL('/mobile-google/finish', request.nextUrl.origin);
+    finish.searchParams.set('redirect_uri', callback.toString());
+    return NextResponse.redirect(finish);
   } catch (error) {
     console.error('Mobile Google sign-in completion failed.', error);
     return redirectToApp(callback, 'google_server_error');

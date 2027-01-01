@@ -31,7 +31,7 @@ export default function RootLayout() {
 function AppRoutes() {
   const { status } = useSession();
   const pathname = usePathname();
-  const authRoute = pathname === '/login' || pathname === '/register';
+  const authRoute = pathname === '/login' || pathname === '/register' || pathname === '/auth/callback';
   if (!preview && status === 'loading') return <View style={{ flex: 1, justifyContent: 'center', backgroundColor: palette.background }}><ActivityIndicator color={palette.green} /></View>;
   if (!preview && status === 'signed-out' && !authRoute) return <Redirect href="/login" />;
   if (!preview && status === 'signed-in' && authRoute) return <Redirect href="/" />;
@@ -39,6 +39,7 @@ function AppRoutes() {
     <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
     <Stack.Screen name="login" options={{ title: 'Sign in', headerShown: false }} />
     <Stack.Screen name="register" options={{ title: 'Create account', headerShown: false }} />
+    <Stack.Screen name="auth/callback" options={{ headerShown: false }} />
     <Stack.Screen name="add-expense" options={{ title: 'Add expense', presentation: 'modal', headerTintColor: palette.ink }} />
     <Stack.Screen name="add-income" options={{ title: 'Record income', presentation: 'modal', headerTintColor: palette.ink }} />
     <Stack.Screen name="manage-income" options={{ title: 'Manage income', headerTintColor: palette.ink }} />
