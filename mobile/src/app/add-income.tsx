@@ -1,8 +1,9 @@
 import { useState } from 'react';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { router } from 'expo-router';
-import { Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
-import { Button, Screen } from '@/components/finance-ui';
+import { SymbolView } from 'expo-symbols';
+import { Pressable, StyleSheet, View } from 'react-native';
+import { Button, Screen, Text, TextInput } from '@/components/finance-ui';
 import { api, currency, currentMonth, demoIncomes, demoSnapshot, monthLabel, palette as p, preview, type Income, type Snapshot } from '@/lib/flowlary';
 
 function shiftMonth(month: string, offset: number) {
@@ -48,7 +49,7 @@ export default function AddIncome() {
   }
   return <Screen>
     <View style={styles.hero}>
-      <View style={styles.mark}><Text style={styles.markText}>↗</Text></View>
+      <View style={styles.mark}><SymbolView name={{ android: 'payments', ios: 'banknote.fill', web: 'payments' }} size={22} tintColor="#FFFFFF" /></View>
       <Text style={styles.eyebrow}>CASH FLOW</Text>
       <Text style={styles.title}>Record income</Text>
       <Text style={styles.subtitle}>Add money you received to your monthly balance.</Text>

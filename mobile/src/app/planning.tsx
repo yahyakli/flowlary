@@ -1,8 +1,8 @@
 import { useState } from 'react';
 import { router } from 'expo-router';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
-import { Text, TextInput } from 'react-native';
-import { Button, Card, QueryState, Screen, s } from '@/components/finance-ui';
+import { View } from 'react-native';
+import { Button, Card, QueryState, Screen, Text, TextInput, s } from '@/components/finance-ui';
 import { api, categories, currentMonth, money, palette, preview, previewPayment, type Snapshot } from '@/lib/flowlary';
 
 type Debt = { _id: string; title: string; currentBalance: number; lender: string; totalAmount: number;
@@ -52,19 +52,23 @@ export default function Planning() {
   return <Screen>
     <Text style={s.heading}>Monthly budgets</Text>
     <QueryState loading={budgets.isLoading} error={budgets.error} retry={() => void budgets.refetch()} />
-    {budgets.data?.map(b => <Card key={b._id}><Text style={s.strong}>{b.category}</Text>
-      <Text style={s.muted}>{money(b.spent)} spent · {money(b.remaining)} remaining</Text>
+    {budgets.data?.map(b => { const used = b.monthlyLimit > 0 ? Math.min(1, b.spent / b.monthlyLimit) : 0; return <Card key={b._id}><Text style={s.strong}>{b.category}</Text>
+      <Text style={s.muted}>{money(b.spent)} spent of {money(b.monthlyLimit)} · {money(b.remaining)} remaining</Text>
+      <View style={{ height: 9, borderRadius: 9, overflow: 'hidden', backgroundColor: palette.line }}><View style={{ height: 9, backgroundColor: b.remaining < 0 ? '#C75A4A' : palette.green, width: (used * 100) + '%' as `${number}%` }} /></View>
+      <Text style={s.muted}>{Math.round(b.monthlyLimit > 0 ? b.spent / b.monthlyLimit * 100 : 0)}% of limit used</Text>
       <Button label="Edit limit" onPress={() => { setSelected('budget:' + b._id); setAmount(String(b.monthlyLimit)); setMessage(''); }} />
-    </Card>)}
+    </Card>; })}
     <Button label="Add budget" onPress={() => { setSelected('budget'); setAmount(''); setMessage(''); }} />
     <Text style={s.heading}>Debts</Text>
     <Button label="+ New debt" onPress={() => router.push('/debt-setup')} />
     <QueryState loading={debts.isLoading} error={debts.error} retry={() => void debts.refetch()} />
-    {debts.data?.map(d => <Card key={d._id}><Text style={s.strong}>{d.title}</Text>
-      <Text style={s.muted}>{money(d.currentBalance)} remaining</Text>
+    {debts.data?.map(d => { const paid = d.totalAmount > 0 ? Math.min(1, Math.max(0, 1 - d.currentBalance / d.totalAmount)) : 0; return <Card key={d._id}><Text style={s.strong}>{d.title}</Text>
+      <Text style={s.muted}>{d.lender} · {money(d.currentBalance)} remaining of {money(d.totalAmount)}</Text>
+      <View style={{ height: 9, borderRadius: 9, overflow: 'hidden', backgroundColor: palette.line }}><View style={{ height: 9, backgroundColor: palette.green, width: (paid * 100) + '%' as `${number}%` }} /></View>
+      <Text style={s.muted}>{Math.round(paid * 100)}% repaid · Monthly payment {money(d.monthlyPayment)} · Due day {d.dueDay}</Text>
       <Button label="Edit debt" onPress={() => router.push({ pathname: '/debt-setup', params: { id: d._id } })} />
       {d.currentBalance > 0 && <Button label="Record payment" onPress={() => { setSelected(d._id); setAmount(''); setMessage(''); }} />}
-    </Card>)}
+    </Card>; })}
     {selected && <Card><Text style={s.heading}>{selected === 'budget' ? 'New budget' : selected.startsWith('budget:') ? 'Edit budget' : 'Debt payment'}</Text>
       {selected === 'budget' && categories.map(c => <Button key={c} label={(c === category ? '✓ ' : '') + c} onPress={() => setCategory(c)} />)}
       <TextInput value={amount} onChangeText={setAmount} keyboardType="decimal-pad" placeholder="Amount"

@@ -1,6 +1,7 @@
 import { router } from 'expo-router';
-import { Pressable, Text, View } from 'react-native';
-import { Header, Screen, s } from '@/components/finance-ui';
+import { SymbolView } from 'expo-symbols';
+import { Pressable, View } from 'react-native';
+import { Header, Screen, Text, s } from '@/components/finance-ui';
 
 export default function More() {
   return <Screen>
@@ -11,7 +12,7 @@ export default function More() {
       ['Monthly history', '/history'], ['Ask Flowlary', '/copilot'],
       ['Recurring rules', '/recurring'],
     ] as const).map(([label, path]) => <Pressable key={path} accessibilityRole="button" style={s.card} onPress={() => router.push(path)}>
-      <View style={s.row}><Text style={s.strong}>{label}</Text><Text style={s.strong}>→</Text></View>
+      <View style={s.row}><Text style={[s.strong, { flex: 1 }]}>{label}</Text><SymbolView name={{ android: 'chevron_right', ios: 'chevron.right', web: 'chevron_right' }} size={20} tintColor="#596E62" /></View>
     </Pressable>)}
   </Screen>;
 }

@@ -1,8 +1,7 @@
 import { useEffect, useState } from 'react';
 import { useLocalSearchParams, router } from 'expo-router';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
-import { Text, TextInput } from 'react-native';
-import { Button, Card, Screen, s } from '@/components/finance-ui';
+import { Button, Card, Screen, Text, TextInput, s } from '@/components/finance-ui';
 import { api, palette, preview } from '@/lib/flowlary';
 
 type Debt = { _id: string; title: string; lender: string; totalAmount: number; remainingAmount: number;

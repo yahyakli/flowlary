@@ -1,7 +1,8 @@
 import { useEffect, useState } from 'react';
-import { ActivityIndicator, Alert, Platform, Pressable, StyleSheet, Text, View } from 'react-native';
+import { ActivityIndicator, Alert, Platform, Pressable, StyleSheet, View } from 'react-native';
 import * as Updates from 'expo-updates';
 import { palette } from '@/lib/flowlary';
+import { Text } from '@/components/finance-ui';
 
 export function UpdatePrompt() {
   const [ready, setReady] = useState(false);

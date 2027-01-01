@@ -1,5 +1,5 @@
-import type { ReactNode } from 'react';
-import { ActivityIndicator, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { Children, type ReactNode } from 'react';
+import { ActivityIndicator, Pressable, ScrollView, StyleSheet, Text as NativeText, TextInput as NativeTextInput, View, type TextInputProps, type TextProps } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { palette as p, preview } from '@/lib/flowlary';
 import { useMobileLocale } from '@/lib/locale';
@@ -10,6 +10,24 @@ export function Screen({ children }: { children: ReactNode }) {
       <ScrollView contentContainerStyle={s.content} keyboardShouldPersistTaps="handled">{children}</ScrollView>
     </SafeAreaView>
   );
+}
+export function Text({ children, style, ...props }: TextProps) {
+  const { locale, t } = useMobileLocale();
+  const weight = StyleSheet.flatten(style)?.fontWeight;
+  const localizedChildren = Children.map(children, child => typeof child === 'string' ? t(child) : child);
+  return <NativeText {...props} style={[style, {
+    fontFamily: locale === 'ar' ? (weight === '700' || weight === 'bold' ? 'Amiri_700Bold' : 'Amiri_400Regular') : 'Manrope_400Regular',
+    flexShrink: 1, minWidth: 0,
+  }, locale === 'ar' && { textAlign: 'right', writingDirection: 'rtl' }]}>{localizedChildren}</NativeText>;
+}
+export function TextInput({ placeholder, accessibilityLabel, style, ...props }: TextInputProps) {
+  const { locale, t } = useMobileLocale();
+  const flattened = StyleSheet.flatten(style);
+  return <NativeTextInput {...props}
+    placeholder={placeholder ? t(placeholder) : placeholder}
+    accessibilityLabel={accessibilityLabel ? t(accessibilityLabel) : accessibilityLabel}
+    style={[style, { fontFamily: locale === 'ar' ? 'Amiri_400Regular' : 'Manrope_400Regular', flexShrink: 1, minWidth: 0 },
+      locale === 'ar' && { textAlign: flattened?.textAlign ?? 'right', writingDirection: 'rtl' }]} />;
 }
 export function Header({ title, subtitle }: { title: string; subtitle: string }) {
   const { t, locale } = useMobileLocale();
@@ -55,9 +73,9 @@ export const s = StyleSheet.create({
   muted: { color: p.muted, fontSize: 15, lineHeight: 22, fontFamily: 'Manrope_400Regular' },
   text: { color: p.ink, fontSize: 16, fontFamily: 'Manrope_400Regular' },
   strong: { color: p.ink, fontSize: 16, fontWeight: '700', fontFamily: 'Manrope_700Bold' },
-  card: { backgroundColor: p.white, borderRadius: 22, padding: 18, gap: 12, borderWidth: 1, borderColor: p.line },
+  card: { backgroundColor: p.white, borderRadius: 22, padding: 18, gap: 12, borderWidth: 1, borderColor: p.line, width: '100%', minWidth: 0 },
   button: { backgroundColor: p.green, borderRadius: 16, padding: 15, alignItems: 'center', minHeight: 48 },
   buttonText: { color: p.white, fontWeight: '700', fontSize: 16, fontFamily: 'Manrope_700Bold' },
-  row: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 10 },
+  row: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 10, minWidth: 0 },
   line: { height: 1, backgroundColor: p.line },
 });

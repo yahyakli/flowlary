@@ -1,8 +1,7 @@
 import { useState } from 'react';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
-import { Text, TextInput } from 'react-native';
-import { Button, Card, QueryState, Screen, s } from '@/components/finance-ui';
-import { api, currentMonth, demoIncomes, money, palette, preview, type Income, type Snapshot } from '@/lib/flowlary';
+import { Button, Card, QueryState, Screen, Text, TextInput, s } from '@/components/finance-ui';
+import { api, currentMonth, dateLabel, demoIncomes, money, palette, preview, type Income, type Snapshot } from '@/lib/flowlary';
 export default function ManageIncome() {
   const client = useQueryClient();
   const query = useQuery({ queryKey: ['incomes'], queryFn: async () => (await api<{ incomes: Income[] }>('/api/income')).incomes,
@@ -47,7 +46,7 @@ export default function ManageIncome() {
       <Button label={deleting ? 'Confirm deletion' : 'Save changes'} disabled={action.isPending} onPress={save} />
       <Button label="Cancel" onPress={() => { setItem(null); setError(''); action.reset(); }} />
     </Card> : query.data?.map(i => <Card key={i._id}><Text style={s.strong}>{i.source} · {money(i.amount)}</Text>
-      <Text style={s.muted}>{i.date.slice(0, 10)}</Text>
+      <Text style={s.muted}>{dateLabel(i.date)}</Text>
       <Button label="Edit" onPress={() => { setItem(i); setAmount(String(i.amount)); setDeleting(false); }} />
       <Button label="Delete" onPress={() => { setItem(i); setDeleting(true); }} />
     </Card>)}

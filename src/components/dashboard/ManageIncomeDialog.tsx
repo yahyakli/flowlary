@@ -8,6 +8,7 @@ import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from 
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { formatCurrency } from "@/lib/utils/currency";
+import { MoneyText } from "@/components/money-text";
 
 type Income = { _id: string; source: string; amount: number; date: string; notes?: string };
 
@@ -110,7 +111,7 @@ export function ManageIncomeDialog({ onChanged }: { onChanged?: () => void }) {
         </form> : deleting ? <div className="space-y-4">
           <div className="rounded-2xl border border-rose-200 bg-rose-50 p-4 text-rose-800 dark:border-rose-900 dark:bg-rose-950/30 dark:text-rose-300">
             <p className="font-semibold"><T>Delete this income?</T></p>
-            <p className="mt-1 text-sm">{deleting.source} · {formatCurrency(deleting.amount)}</p>
+            <p className="mt-1 text-sm">{deleting.source} · <MoneyText value={formatCurrency(deleting.amount)} /></p>
           </div>
           <div className="flex gap-2"><Button className="h-11 flex-1 rounded-xl" variant="destructive" disabled={busy} onClick={() => void submit("DELETE")}><T>Delete</T></Button>
             <Button className="h-11 rounded-xl" variant="outline" disabled={busy} onClick={() => { setDeleting(null); setError(""); }}><T>Cancel</T></Button></div>
@@ -120,7 +121,7 @@ export function ManageIncomeDialog({ onChanged }: { onChanged?: () => void }) {
             <div className="min-w-0 flex-1">
               <p className="truncate font-semibold text-ink dark:text-[#F1F5EF]">{item.source}</p>
               <p className="mt-1 flex items-center gap-1.5 text-xs text-muted-foreground"><CalendarDays className="size-3.5" />{item.date.slice(0, 10)}</p>
-              <p className="mt-2 text-sm font-semibold tabular-nums text-evergreen dark:text-[#C7DE78]">{formatCurrency(item.amount)}</p>
+              <p className="mt-2 text-sm font-semibold tabular-nums text-evergreen dark:text-[#C7DE78]"><MoneyText value={formatCurrency(item.amount)} /></p>
             </div>
             <div className="flex gap-1">
               <Button size="icon" className="size-10 rounded-xl" variant="outline" aria-label={tr("Edit") + " " + item.source} onClick={() => { setEditing(item); setError(""); }}><Pencil className="size-4" /></Button>

@@ -42,9 +42,16 @@ export function currentMonth() {
   return new Date().toISOString().slice(0, 7);
 }
 export function monthLabel(month: string) {
-  return new Date(month + '-01T12:00:00Z').toLocaleDateString('en-US', {
+  const locale = getMobileLocale();
+  const tag = locale === 'ar' ? 'ar-MA' : locale === 'fr' ? 'fr-MA' : 'en-US';
+  return new Date(month + '-01T12:00:00Z').toLocaleDateString(tag, {
     month: 'long', year: 'numeric', timeZone: 'UTC',
   });
+}
+export function dateLabel(date: string) {
+  const locale = getMobileLocale();
+  const tag = locale === 'ar' ? 'ar-MA' : locale === 'fr' ? 'fr-MA' : 'en-US';
+  return new Date(date).toLocaleDateString(tag, { year: 'numeric', month: 'short', day: 'numeric', timeZone: 'UTC' });
 }
 
 /** Update the in-memory preview after an uncategorized debt or goal payment. */

@@ -1,7 +1,6 @@
 import { useState } from 'react';
 import { useQuery } from '@tanstack/react-query';
-import { Text, TextInput } from 'react-native';
-import { Button, Card, Header, QueryState, Screen, s } from '@/components/finance-ui';
+import { Button, Card, Header, QueryState, Screen, Text, TextInput, s } from '@/components/finance-ui';
 import { api, palette, preview } from '@/lib/flowlary';
 type Insight = { trend: string; anomalies: string[]; suggestion: string };
 export default function Copilot() {
@@ -33,7 +32,9 @@ export default function Copilot() {
   return <Screen><Header title="Ask Flowlary" subtitle="Explore your recorded finances." />
     <QueryState loading={insights.isLoading} error={insights.error} retry={() => void insights.refetch()} />
     {insights.data?.insight && <Card><Text style={s.heading}>AI insights</Text><Text style={s.text}>{insights.data.insight.trend}</Text>
-      <Text style={s.muted}>{insights.data.insight.suggestion}</Text></Card>}
+      {!!insights.data.insight.anomalies?.length && <><Text style={s.strong}>Worth a look</Text>
+        {insights.data.insight.anomalies.map((item, index) => <Text key={index} style={s.muted}>• {item}</Text>)}</>}
+      <Text style={s.strong}>Suggestion</Text><Text style={s.muted}>{insights.data.insight.suggestion}</Text></Card>}
     {messages.map((m, i) => <Card key={i}><Text style={s.strong}>{m.role === 'user' ? 'You' : 'Flowlary'}</Text><Text style={s.text}>{m.content}</Text></Card>)}
     <TextInput value={draft} onChangeText={setDraft} maxLength={2000} multiline placeholder="Ask about your finances…"
       style={{ borderWidth: 1, borderColor: palette.line, borderRadius: 12, padding: 12, color: palette.ink }} />

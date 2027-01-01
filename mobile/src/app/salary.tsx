@@ -1,7 +1,6 @@
 import { useEffect, useState } from 'react';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
-import { Text, TextInput } from 'react-native';
-import { Button, Card, QueryState, Screen, s } from '@/components/finance-ui';
+import { Button, Card, QueryState, Screen, Text, TextInput, s } from '@/components/finance-ui';
 import { api, palette, preview } from '@/lib/flowlary';
 
 type Salary = { amount: number; payDay: number; initialBalance: number; frequency: 'monthly' | 'biweekly' | 'weekly' };

@@ -1,8 +1,8 @@
 import { router } from 'expo-router';
 import { useState } from 'react';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
-import { Text, TextInput, View } from 'react-native';
-import { Button, Card, Header, QueryState, Screen, s } from '@/components/finance-ui';
+import { View } from 'react-native';
+import { Button, Card, Header, QueryState, Screen, Text, TextInput, s } from '@/components/finance-ui';
 import { api, money, palette, preview } from '@/lib/flowlary';
 
 type Debt = { _id: string; title: string; lender: string; currentBalance: number;

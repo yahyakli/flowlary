@@ -1,7 +1,6 @@
 import { useState } from 'react';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
-import { Text, TextInput } from 'react-native';
-import { Button, Card, Header, QueryState, Screen, s } from '@/components/finance-ui';
+import { Button, Card, Header, QueryState, Screen, Text, TextInput, s } from '@/components/finance-ui';
 import { api, categories, currentMonth, money, palette, preview } from '@/lib/flowlary';
 type Rule = { _id: string; type: 'income' | 'expense'; category?: string; amount: number;
   description: string; frequency: 'monthly' | 'weekly'; nextRunDate: string; active: boolean };

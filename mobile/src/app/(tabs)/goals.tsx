@@ -1,8 +1,8 @@
 import { useState } from 'react';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
-import { Text, TextInput, View } from 'react-native';
-import { Button, Card, Header, QueryState, Screen, s } from '@/components/finance-ui';
-import { api, currentMonth, money, palette, preview, previewPayment, type Goal, type Snapshot } from '@/lib/flowlary';
+import { View } from 'react-native';
+import { Button, Card, Header, QueryState, Screen, Text, TextInput, s } from '@/components/finance-ui';
+import { api, currentMonth, dateLabel, money, palette, preview, previewPayment, type Goal, type Snapshot } from '@/lib/flowlary';
 import { useGoals } from '@/lib/queries';
 
 export default function Goals() {
@@ -52,6 +52,8 @@ export default function Goals() {
       return <Card key={goal._id}>
         <Text style={s.heading}>{goal.name}</Text>
         <Text style={s.muted}>{money(goal.currentSaved)} of {money(goal.targetAmount)}</Text>
+        <Text style={s.text}>{money(Math.max(0, goal.targetAmount - goal.currentSaved))} remaining to reach your target</Text>
+        {goal.deadline && <Text style={s.muted}>{'Target date'} · {dateLabel(goal.deadline)}</Text>}
         <View style={{ height: 10, borderRadius: 10, overflow: 'hidden', backgroundColor: palette.line }}>
           <View style={{ height: 10, backgroundColor: palette.green, width: (progress * 100) + '%' as `${number}%` }} />
         </View>

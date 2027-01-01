@@ -1,13 +1,15 @@
 import { router } from 'expo-router';
 import { useState } from 'react';
-import { useMutation, useQueryClient } from '@tanstack/react-query';
-import { Text, View } from 'react-native';
-import { Button, Card, Header, QueryState, Screen, s } from '@/components/finance-ui';
-import { api, currentMonth, money, preview, type Expense, type Snapshot } from '@/lib/flowlary';
+import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
+import { View } from 'react-native';
+import { Button, Card, Header, QueryState, Screen, Text, s } from '@/components/finance-ui';
+import { api, currentMonth, dateLabel, demoIncomes, money, preview, type Expense, type Income, type Snapshot } from '@/lib/flowlary';
 import { useExpenses } from '@/lib/queries';
 
 export default function Activity() {
   const query = useExpenses();
+  const incomes = useQuery({ queryKey: ['incomes'], queryFn: async () => (await api<{ incomes: Income[] }>('/api/income')).incomes,
+    initialData: preview ? demoIncomes : undefined, enabled: !preview });
   const client = useQueryClient();
   const [deleting, setDeleting] = useState<Expense | null>(null);
   const remove = useMutation({
@@ -32,15 +34,23 @@ export default function Activity() {
     },
   });
   return <Screen>
-    <Header title="Activity" subtitle="Your recorded expenses." />
+    <Header title="Activity" subtitle="Review income and spending records, with dates and categories." />
     <Button label="+  Add expense" onPress={() => router.push('/add-expense')} />
     <Button label="+  Record income" onPress={() => router.push('/add-income')} />
     <Button label="Manage income" onPress={() => router.push('/manage-income')} />
     <QueryState loading={query.isLoading} error={query.error} retry={() => void query.refetch()} />
-    {query.data?.length === 0 && <Card><Text style={s.muted}>No expenses yet.</Text></Card>}
+    <Card><Text style={s.heading}>Income</Text><Text style={s.muted}>Recorded money added to your monthly balance.</Text>
+      {incomes.data?.length === 0 && <Text style={s.muted}>No income recorded yet.</Text>}
+      {incomes.data?.map(item => <View key={item._id} style={{ gap: 4 }}>
+        <View style={s.row}><Text style={[s.strong, { flex: 1 }]}>{item.source}</Text><Text style={[s.strong, { color: '#245B43' }]}>+{money(item.amount)}</Text></View>
+        <Text style={s.muted}>{dateLabel(item.date)}{item.notes ? ' · ' + item.notes : ''}</Text>
+      </View>)}
+    </Card>
+    <Card><Text style={s.heading}>Expenses</Text><Text style={s.muted}>Each expense reduces your available balance.</Text>
+    {query.data?.length === 0 && <Text style={s.muted}>No expenses yet.</Text>}
     {query.data?.map(item => <Card key={item._id}>
       <View style={s.row}><Text style={[s.strong, { flex: 1 }]}>{item.description}</Text><Text style={s.strong}>{money(item.amount)}</Text></View>
-      <Text style={s.muted}>{item.category} · {new Date(item.date).toLocaleDateString('en-US', { timeZone: 'UTC' })}</Text>
+      <Text style={s.muted}>{item.category} · {dateLabel(item.date)}</Text>
       {deleting?._id === item._id ? <>
         <Text style={s.text}>Delete this expense?</Text>
         <Button label="Confirm deletion" disabled={remove.isPending} onPress={() => remove.mutate(item)} />
@@ -51,5 +61,6 @@ export default function Activity() {
         <Button label="Delete expense" onPress={() => { setDeleting(item); remove.reset(); }} />
       </>}
     </Card>)}
+    </Card>
   </Screen>;
 }

@@ -1,5 +1,4 @@
-import { Text } from 'react-native';
-import { Button, Card, Header, Screen, s } from '@/components/finance-ui';
+import { Button, Card, Header, Screen, Text, s } from '@/components/finance-ui';
 import { apiBase, currency, preview } from '@/lib/flowlary';
 import { useMobileLocale, type Locale } from '@/lib/locale';
 
