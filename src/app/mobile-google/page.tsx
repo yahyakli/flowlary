@@ -12,7 +12,13 @@ export default async function MobileGooglePage({ searchParams }: {
   if (parsed.origin !== 'https://flowlary.invalid' || parsed.pathname !== '/api/mobile/auth/google/complete') redirect('/login');
   const state = parsed.searchParams.get('state') ?? '';
   const challenge = parsed.searchParams.get('challenge') ?? '';
-  if (!/^[a-f0-9]{64}$/i.test(state) || !/^[a-f0-9]{64}$/i.test(challenge)) redirect('/login');
+  const redirectUri = parsed.searchParams.get('redirect_uri') ?? '';
+  let appRedirect: URL;
+  try { appRedirect = new URL(redirectUri); }
+  catch { redirect('/login'); }
+  const standaloneRedirect = appRedirect.protocol === 'flowlary:' && appRedirect.hostname === 'auth' && appRedirect.pathname === '/callback';
+  const expoGoRedirect = (appRedirect.protocol === 'exp:' || appRedirect.protocol === 'exps:') && !!appRedirect.hostname && appRedirect.pathname === '/--/auth/callback';
+  if (!/^[a-f0-9]{64}$/i.test(state) || !/^[a-f0-9]{64}$/i.test(challenge) || (!standaloneRedirect && !expoGoRedirect)) redirect('/login');
 
   return <GoogleSignInStart callbackUrl={parsed.pathname + parsed.search} />;
 }

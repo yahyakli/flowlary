@@ -1,5 +1,6 @@
 import { createContext, useContext, useEffect, useState, type ReactNode } from 'react';
 import { DeviceEventEmitter } from 'react-native';
+import * as Linking from 'expo-linking';
 import * as Crypto from 'expo-crypto';
 import * as WebBrowser from 'expo-web-browser';
 import { api, apiBase, preview } from './flowlary';
@@ -58,16 +59,19 @@ export function SessionProvider({ children }: { children: ReactNode }) {
     const state = await randomHex();
     const verifier = await randomHex();
     const challenge = await Crypto.digestStringAsync(Crypto.CryptoDigestAlgorithm.SHA256, verifier, { encoding: Crypto.CryptoEncoding.HEX });
+    const redirectUri = Linking.createURL('auth/callback');
     const callback = new URL('/api/mobile/auth/google/complete', apiBase);
     callback.searchParams.set('state', state);
     callback.searchParams.set('challenge', challenge);
+    callback.searchParams.set('redirect_uri', redirectUri);
     const start = new URL('/mobile-google', apiBase);
     start.searchParams.set('callbackUrl', callback.pathname + callback.search);
 
-    const result = await WebBrowser.openAuthSessionAsync(start.toString(), 'flowlary://auth/callback');
+    const result = await WebBrowser.openAuthSessionAsync(start.toString(), redirectUri);
     if (result.type !== 'success') throw new Error('Google sign-in was cancelled.');
     const callbackResult = new URL(result.url);
-    if (callbackResult.protocol !== 'flowlary:' || callbackResult.hostname !== 'auth' || callbackResult.pathname !== '/callback') {
+    const expectedRedirect = new URL(redirectUri);
+    if (callbackResult.protocol !== expectedRedirect.protocol || callbackResult.host !== expectedRedirect.host || callbackResult.pathname !== expectedRedirect.pathname) {
       throw new Error('Google returned an invalid sign-in response.');
     }
     const code = callbackResult.searchParams.get('code');

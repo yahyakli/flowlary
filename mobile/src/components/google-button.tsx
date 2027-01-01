@@ -13,9 +13,9 @@ export function GoogleButton({ onPress, disabled = false, label = 'Continue with
 }
 
 const styles = StyleSheet.create({
-  button: { minHeight: 52, paddingHorizontal: 16, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 12,
+  button: { minHeight: 56, paddingHorizontal: 18, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 12,
     borderWidth: 1, borderColor: palette.line, borderRadius: 15, backgroundColor: palette.white },
-  googleMark: { width: 29, height: 29, borderRadius: 15, alignItems: 'center', justifyContent: 'center', backgroundColor: '#FFFFFF' },
-  googleLetter: { color: '#4285F4', fontFamily: 'Manrope_700Bold', fontSize: 20, fontWeight: '800' },
-  label: { color: palette.ink, fontFamily: 'Manrope_600SemiBold', fontSize: 15, fontWeight: '700' },
+  googleMark: { width: 32, height: 32, borderRadius: 16, alignItems: 'center', justifyContent: 'center', backgroundColor: '#F5F7F4' },
+  googleLetter: { color: '#4285F4', fontFamily: 'Manrope_700Bold', fontSize: 20, fontWeight: '800', lineHeight: 24, includeFontPadding: false, textAlign: 'center' },
+  label: { color: palette.ink, fontFamily: 'Manrope_600SemiBold', fontSize: 15, fontWeight: '700', lineHeight: 24, includeFontPadding: false, textAlign: 'center', minHeight: 24 },
 });
