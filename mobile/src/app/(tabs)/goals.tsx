@@ -4,8 +4,10 @@ import { View } from 'react-native';
 import { Button, Card, Header, QueryState, Screen, Text, TextInput, s } from '@/components/finance-ui';
 import { api, currentMonth, dateLabel, money, palette, preview, previewPayment, type Goal, type Snapshot } from '@/lib/flowlary';
 import { useGoals } from '@/lib/queries';
+import { useMobileLocale } from '@/lib/locale';
 
 export default function Goals() {
+  useMobileLocale();
   const query = useGoals();
   const client = useQueryClient();
   const [mode, setMode] = useState<string | null>(null);

@@ -4,8 +4,10 @@ import { Pressable, StyleSheet, View } from 'react-native';
 import { Button, Card, Header, QueryState, Screen, Text, s } from '@/components/finance-ui';
 import { money, monthLabel, palette as p } from '@/lib/flowlary';
 import { useSnapshot } from '@/lib/queries';
+import { useMobileLocale } from '@/lib/locale';
 
 export default function Overview() {
+  useMobileLocale();
   const query = useSnapshot();
   const data = query.data;
   const categories = Object.entries(data?.expenseByCategory ?? {}).sort((a, b) => b[1] - a[1]);

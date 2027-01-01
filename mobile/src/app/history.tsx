@@ -1,8 +1,10 @@
 import { useQuery } from '@tanstack/react-query';
 import { Card, Header, QueryState, Screen, Text, s } from '@/components/finance-ui';
 import { api, currentMonth, money, monthLabel, preview } from '@/lib/flowlary';
+import { useMobileLocale } from '@/lib/locale';
 type Point = { month: string; totalIncome: number; totalExpenses: number; netBalance: number };
 export default function History() {
+  useMobileLocale();
   const query = useQuery({ queryKey: ['trend'], queryFn: () => api<Point[]>('/api/dashboard/trend?months=6'),
     initialData: preview ? [{ month: currentMonth(), totalIncome: 4200, totalExpenses: 1850, netBalance: 2350 }] : undefined, enabled: !preview });
   return <Screen><Header title="Monthly history" subtitle="Recorded income and spending over six months." />

@@ -14,7 +14,12 @@ export function Screen({ children }: { children: ReactNode }) {
 export function Text({ children, style, ...props }: TextProps) {
   const { locale, t } = useMobileLocale();
   const weight = StyleSheet.flatten(style)?.fontWeight;
-  const localizedChildren = Children.map(children, child => typeof child === 'string' ? t(child) : child);
+  const localizedChildren = Children.map(children, child => {
+    if (typeof child !== 'string') return child;
+    let localized = t(child);
+    localized = locale === 'ar' ? localized.replace(/\bMAD\b/g, 'درهم') : localized.replace(/درهم/g, 'MAD');
+    return localized;
+  });
   return <NativeText {...props} style={[style, {
     fontFamily: locale === 'ar' ? (weight === '700' || weight === 'bold' ? 'Amiri_700Bold' : 'Amiri_400Regular') : 'Manrope_400Regular',
     flexShrink: 1, minWidth: 0,

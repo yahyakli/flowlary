@@ -5,8 +5,10 @@ import { View } from 'react-native';
 import { Button, Card, Header, QueryState, Screen, Text, s } from '@/components/finance-ui';
 import { api, currentMonth, dateLabel, demoIncomes, money, preview, type Expense, type Income, type Snapshot } from '@/lib/flowlary';
 import { useExpenses } from '@/lib/queries';
+import { useMobileLocale } from '@/lib/locale';
 
 export default function Activity() {
+  useMobileLocale();
   const query = useExpenses();
   const incomes = useQuery({ queryKey: ['incomes'], queryFn: async () => (await api<{ incomes: Income[] }>('/api/income')).incomes,
     initialData: preview ? demoIncomes : undefined, enabled: !preview });

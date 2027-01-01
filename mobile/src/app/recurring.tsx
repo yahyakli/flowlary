@@ -2,10 +2,12 @@ import { useState } from 'react';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { Button, Card, Header, QueryState, Screen, Text, TextInput, s } from '@/components/finance-ui';
 import { api, categories, currentMonth, money, palette, preview } from '@/lib/flowlary';
+import { useMobileLocale } from '@/lib/locale';
 type Rule = { _id: string; type: 'income' | 'expense'; category?: string; amount: number;
   description: string; frequency: 'monthly' | 'weekly'; nextRunDate: string; active: boolean };
 const example: Rule[] = [];
 export default function Recurring() {
+  useMobileLocale();
   const client = useQueryClient();
   const query = useQuery({ queryKey: ['rules'], queryFn: async () => (await api<{ rules: Rule[] }>('/api/recurring-rules')).rules,
     initialData: preview ? example : undefined, enabled: !preview });

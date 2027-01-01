@@ -5,6 +5,7 @@ import { SymbolView } from 'expo-symbols';
 import { Pressable, StyleSheet, View } from 'react-native';
 import { Button, Screen, Text, TextInput } from '@/components/finance-ui';
 import { api, currencyLabel, currentMonth, demoIncomes, demoSnapshot, monthLabel, palette as p, preview, type Income, type Snapshot } from '@/lib/flowlary';
+import { useMobileLocale } from '@/lib/locale';
 
 function shiftMonth(month: string, offset: number) {
   const date = new Date(month + '-01T12:00:00Z');
@@ -13,6 +14,7 @@ function shiftMonth(month: string, offset: number) {
 }
 
 export default function AddIncome() {
+  useMobileLocale();
   const client = useQueryClient();
   const [source, setSource] = useState('');
   const [amount, setAmount] = useState('');

@@ -4,12 +4,14 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { View } from 'react-native';
 import { Button, Card, Header, QueryState, Screen, Text, TextInput, s } from '@/components/finance-ui';
 import { api, money, palette, preview } from '@/lib/flowlary';
+import { useMobileLocale } from '@/lib/locale';
 
 type Debt = { _id: string; title: string; lender: string; currentBalance: number;
   totalAmount: number; remainingAmount: number; monthlyPayment: number; interestRate: number; dueDay: number };
 const demo: Debt[] = [{ _id: 'demo-debt', title: 'Personal loan', lender: 'Local bank', currentBalance: 1500,
   totalAmount: 3000, remainingAmount: 1500, monthlyPayment: 250, interestRate: 4, dueDay: 15 }];
 export default function Debts() {
+  useMobileLocale();
   const client = useQueryClient();
   const query = useQuery({ queryKey: ['debts'], queryFn: async () => (await api<{ debts: Debt[] }>('/api/debts')).debts,
     initialData: preview ? demo : undefined, enabled: !preview });

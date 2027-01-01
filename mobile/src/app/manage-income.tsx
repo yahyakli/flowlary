@@ -2,7 +2,9 @@ import { useState } from 'react';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { Button, Card, QueryState, Screen, Text, TextInput, s } from '@/components/finance-ui';
 import { api, currentMonth, dateLabel, demoIncomes, money, palette, preview, type Income, type Snapshot } from '@/lib/flowlary';
+import { useMobileLocale } from '@/lib/locale';
 export default function ManageIncome() {
+  useMobileLocale();
   const client = useQueryClient();
   const query = useQuery({ queryKey: ['incomes'], queryFn: async () => (await api<{ incomes: Income[] }>('/api/income')).incomes,
     initialData: preview ? demoIncomes : undefined, enabled: !preview });
