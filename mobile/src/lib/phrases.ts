@@ -383,6 +383,28 @@ This month's spending|Dépenses de ce mois|إنفاق هذا الشهر
 Your financial cycle starts on the|Votre cycle financier commence le|تبدأ دورتك المالية يوم
 e.g., Bank, Family, Credit Card...|Ex. banque, famille, carte de crédit…|مثل بنك أو العائلة أو بطاقة ائتمان…
 e.g., Car Loan, Student Loan...|Ex. prêt automobile, prêt étudiant…|مثل قرض سيارة أو قرض دراسي…
+e.g., 30,000|Ex. 30 000|مثال: 30,000
+e.g., 20,000|Ex. 20 000|مثال: 20,000
+e.g., 1,000|Ex. 1 000|مثال: 1,000
+e.g., 5|Ex. 5|مثال: 5
+e.g., 15|Ex. 15|مثال: 15
+e.g., 10,000|Ex. 10 000|مثال: 10,000
+e.g., 500|Ex. 500|مثال: 500
+This field is required.|Ce champ est obligatoire.|هذا الحقل مطلوب.
+Debt title is required.|Le titre de la dette est obligatoire.|عنوان الدين مطلوب.
+Enter a valid number.|Saisissez un nombre valide.|أدخل رقمًا صحيحًا.
+Total amount must be positive.|Le montant total doit être positif.|يجب أن يكون المبلغ الإجمالي موجبًا.
+Remaining amount cannot be negative.|Le montant restant ne peut pas être négatif.|لا يمكن أن يكون المبلغ المتبقي سالبًا.
+Remaining amount cannot exceed the total amount.|Le montant restant ne peut pas dépasser le montant total.|لا يمكن أن يتجاوز المتبقي المبلغ الإجمالي.
+Monthly payment must be positive.|La mensualité doit être positive.|يجب أن يكون القسط الشهري موجبًا.
+Interest rate cannot be negative.|Le taux d’intérêt ne peut pas être négatif.|لا يمكن أن يكون معدل الفائدة سالبًا.
+Enter a day from 1 to 31.|Saisissez un jour entre 1 et 31.|أدخل يومًا بين 1 و31.
+Add a monthly contribution to estimate the finish date.|Ajoutez un versement mensuel pour estimer la date de fin.|أضف مساهمة شهرية لتقدير تاريخ الانتهاء.
+Enter a valid amount within the remaining goal.|Saisissez un montant valide inférieur au montant restant.|أدخل مبلغًا صحيحًا لا يتجاوز المتبقي من الهدف.
+Conversation|Conversation|المحادثة
+Ask a question to start chatting with Flowlary.|Posez une question pour commencer à discuter avec Flowlary.|اطرح سؤالًا لبدء المحادثة مع Flowlary.
+Message Flowlary|Message à Flowlary|راسل Flowlary
+Flowlary is typing…|Flowlary écrit…|Flowlary يكتب…
 e.g., Freelance Project, Gift|Ex. mission freelance, cadeau|مثل مشروع حر أو هدية
 e.g., New Laptop, Vacation...|Ex. ordinateur portable, vacances…|مثل حاسوب جديد أو عطلة…
 Pay received|Paie reçue|تم استلام الراتب

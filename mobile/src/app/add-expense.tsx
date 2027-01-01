@@ -1,11 +1,10 @@
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { router, useLocalSearchParams } from 'expo-router';
-import * as DocumentPicker from 'expo-document-picker';
 import { useEffect, useState } from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
 import { Button, Card, Screen, Text, TextInput, s } from '@/components/finance-ui';
 import {
-  api, authenticatedFetch, categories, currentMonth, demoExpenses, demoSnapshot, palette as p, parseNumberInput, preview,
+  api, categories, currentMonth, demoExpenses, demoSnapshot, palette as p, parseNumberInput, preview,
   type Category, type Expense, type ExpenseInput, type Snapshot,
 } from '@/lib/flowlary';
 
@@ -15,9 +14,6 @@ export default function AddExpense() {
   const [ready, setReady] = useState(!id);
   const [loadError, setLoadError] = useState('');
   const [date, setDate] = useState(() => new Date().toISOString());
-  const [attachment, setAttachment] = useState<DocumentPicker.DocumentPickerAsset | null>(null);
-  const [attachmentName, setAttachmentName] = useState('');
-  const [uploadedUrl, setUploadedUrl] = useState<string | undefined>();
   const [description, setDescription] = useState('');
   const [amount, setAmount] = useState('');
   const [category, setCategory] = useState<Category>('Food');
@@ -33,8 +29,7 @@ export default function AddExpense() {
         if (!expense) throw new Error('Expense not found.');
         if (!cancelled) {
           setDescription(expense.description); setAmount(String(expense.amount)); setCategory(expense.category);
-          setDate(expense.date); setUploadedUrl(expense.attachmentUrl);
-          setAttachmentName(expense.attachmentUrl ? 'Existing attachment' : ''); setReady(true);
+          setDate(expense.date); setReady(true);
         }
       } catch { if (!cancelled) setLoadError('Unable to load this expense.'); }
     };
@@ -44,17 +39,8 @@ export default function AddExpense() {
   const mutation = useMutation({
     mutationFn: async (input: ExpenseInput) => {
       if (preview) return { ...input, _id: id ?? 'demo-' + Date.now() };
-      let url = uploadedUrl;
-      if (attachment && !url) {
-        const form = new FormData();
-        form.append('file', { uri: attachment.uri, name: attachment.name, type: attachment.mimeType ?? 'application/octet-stream' } as unknown as Blob);
-        const response = await authenticatedFetch('/api/expenses/attachment', { method: 'POST', body: form });
-        if (!response.ok) throw new Error('Attachment upload failed.');
-        url = (await response.json()).attachmentUrl as string;
-        setUploadedUrl(url);
-      }
       const result = await api<{ expense: Expense }>(id ? '/api/expenses/' + id : '/api/expenses', {
-        method: id ? 'PATCH' : 'POST', body: JSON.stringify({ ...input, ...(!id ? { type: 'variable' } : {}), attachmentUrl: url }),
+        method: id ? 'PATCH' : 'POST', body: JSON.stringify({ ...input, ...(!id ? { type: 'variable' } : {}) }),
       });
       return result.expense;
     },
@@ -101,15 +87,6 @@ export default function AddExpense() {
       router.back();
     },
   });
-  async function pickAttachment() {
-    try {
-      const result = await DocumentPicker.getDocumentAsync({ type: ['image/jpeg', 'image/png', 'image/webp', 'image/gif', 'application/pdf'], copyToCacheDirectory: true });
-      if (result.canceled) return;
-      const file = result.assets[0];
-      if (file.size && file.size > 5 * 1024 * 1024) { setFormError('Attachments must be 5 MB or smaller.'); return; }
-      setAttachment(file); setAttachmentName(file.name); setUploadedUrl(undefined); setFormError('');
-    } catch { setFormError('Unable to select a file.'); }
-  }
   function submit() {
     const value = parseNumberInput(amount);
     if (!description.trim() || !Number.isFinite(value) || value <= 0) {
@@ -135,9 +112,6 @@ export default function AddExpense() {
           <Text style={[styles.chipText, category === item && { color: p.white }]}>{item}</Text>
         </Pressable>)}
       </View>
-      <Text style={s.strong}>Receipt · optional</Text>
-      {attachmentName ? <Text style={s.muted}>{attachmentName}</Text> : null}
-      <Button label={attachmentName ? 'Replace attachment' : 'Choose attachment'} onPress={() => void pickAttachment()} />
     </Card>
     {(formError || mutation.error) ? <Text accessibilityRole="alert" style={{ color: '#A02D26' }}>{formError || mutation.error?.message}</Text> : null}
     <Button label={mutation.isPending ? 'Saving…' : id ? 'Update expense' : preview ? 'Add preview expense' : 'Save expense'} disabled={mutation.isPending || !ready} onPress={submit} />

@@ -24,6 +24,7 @@ export type Expense = {
 };
 export type Goal = {
   _id: string; name: string; targetAmount: number; currentSaved: number; deadline: string;
+  monthlyContribution?: number; icon?: string; color?: string;
 };
 export type ExpenseInput = Pick<Expense, 'description' | 'amount' | 'category' | 'date' | 'attachmentUrl'>;
 export type Income = { _id: string; source: string; amount: number; date: string; notes?: string };
