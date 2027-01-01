@@ -3,8 +3,13 @@
     "name": "Flowlary",
     "slug": "flowlary",
     "version": "1.0.0",
-    "runtimeVersion": { "policy": "appVersion" },
-    "updates": { "checkAutomatically": "ON_LOAD", "fallbackToCacheTimeout": 0 },
+    "runtimeVersion": {
+      "policy": "appVersion"
+    },
+    "updates": {
+      "checkAutomatically": "ON_LOAD",
+      "fallbackToCacheTimeout": 0
+    },
     "orientation": "portrait",
     "icon": "./assets/images/icon.png",
     "scheme": "flowlary",
@@ -39,6 +44,16 @@
     "experiments": {
       "typedRoutes": true,
       "reactCompiler": true
+    },
+    "extra": {
+      "router": {
+        "asyncRoutes": {
+          "web": true
+        }
+      },
+      "eas": {
+        "projectId": "a0cb3356-c1e8-40a0-8ad7-e201675b46e1"
+      }
     }
   }
 }

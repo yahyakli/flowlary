@@ -43,6 +43,11 @@ Questions or feedback?|Une question ou une remarque ?|لديك سؤال أو م�
 Email the Flowlary team|Écrire à l’équipe Flowlary|راسل فريق Flowlary
 Made with care by|Conçu avec soin par|صمّمه بعناية
 Sign in|Se connecter|تسجيل الدخول
+Flowlary for Android|Flowlary pour Android|Flowlary لنظام Android
+Your money overview, on your phone.|Votre vue financière, sur votre téléphone.|ملخص أموالك على هاتفك.
+Install the Android app to check your balance and record income and expenses wherever you are.|Installez l’application Android pour consulter votre solde et enregistrer revenus et dépenses où que vous soyez.|ثبّت تطبيق Android لمراجعة رصيدك وتسجيل الدخل والمصاريف أينما كنت.
+Download Android app|Télécharger l’application Android|تنزيل تطبيق Android
+Android app|Application Android|تطبيق Android
 Sign out|Se déconnecter|تسجيل الخروج
 Sign Out|Se déconnecter|تسجيل الخروج
 Get started|Commencer|ابدأ الآن

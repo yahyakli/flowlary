@@ -1,7 +1,7 @@
 import { T } from "@/components/locale-provider";
 import { redirect } from "next/navigation";
 import Link from "next/link";
-import { ArrowUpRight, CalendarDays, Check, ClipboardList, HandCoins, LockKeyhole } from "lucide-react";
+import { ArrowDownToLine, ArrowUpRight, CalendarDays, Check, ClipboardList, HandCoins, LockKeyhole, Smartphone } from "lucide-react";
 import { auth } from "@/lib/auth";
 
 const features = [
@@ -105,6 +105,22 @@ export default async function Home() {
               Flowlary records a change only after you make it.
             </T></div>
           </div>
+        </div>
+      </section>
+
+      <section id="android-app" className="border-y border-line bg-[#173F30] text-white dark:border-[#304239] dark:bg-[#152A20]">
+        <div className="mx-auto flex w-full max-w-7xl flex-col gap-6 px-4 py-10 sm:flex-row sm:items-center sm:justify-between sm:px-10 sm:py-12 lg:px-14">
+          <div className="flex items-start gap-4">
+            <span className="flex size-12 shrink-0 items-center justify-center rounded-2xl bg-white/10 text-[#C7E488]"><Smartphone aria-hidden="true" className="size-6" /></span>
+            <div>
+              <p className="text-xs font-bold uppercase tracking-[0.16em] text-[#C7E488]"><T>Flowlary for Android</T></p>
+              <h2 className="mt-1 font-display text-2xl font-semibold sm:text-3xl"><T>Your money overview, on your phone.</T></h2>
+              <p className="mt-2 max-w-2xl text-sm leading-6 text-white/75"><T>Install the Android app to check your balance and record income and expenses wherever you are.</T></p>
+            </div>
+          </div>
+          <a href="/downloads/flowlary-android.apk" download="flowlary-android.apk" className="inline-flex min-h-12 shrink-0 items-center justify-center gap-2 rounded-xl bg-[#C7E488] px-5 py-3 text-sm font-bold text-[#193329] transition hover:bg-[#D8F09A] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-[#173F30]">
+            <ArrowDownToLine aria-hidden="true" className="size-4" /><T>Download Android app</T>
+          </a>
         </div>
       </section>
 

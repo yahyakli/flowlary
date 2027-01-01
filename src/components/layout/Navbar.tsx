@@ -4,7 +4,7 @@ import { T, useLocale } from "@/components/locale-provider";
 import { useState } from "react"
 import Link from "next/link"
 import { usePathname } from "next/navigation"
-import { LogOut, Menu } from "lucide-react"
+import { ArrowDownToLine, LogOut, Menu } from "lucide-react"
 import { ThemeToggle } from "@/components/ui/theme-toggle"
 import { useSession, signOut } from "next-auth/react"
 import { Button } from "@/components/ui/button"
@@ -75,6 +75,9 @@ export function Navbar() {
         </div>
 
         <div className="flex shrink-0 items-center gap-2 sm:gap-3">
+          <a href="/downloads/flowlary-android.apk" download="flowlary-android.apk" className="hidden min-h-10 items-center gap-2 rounded-xl border border-line px-3 text-sm font-semibold text-ink transition-colors hover:border-evergreen hover:bg-paper focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-evergreen sm:inline-flex dark:border-[#3B5045] dark:text-[#E8EFE8] dark:hover:bg-[#1C2A23]">
+            <ArrowDownToLine aria-hidden="true" className="size-4" /><T>Android app</T>
+          </a>
           {isLoading ? (
             <div className="flex items-center gap-3">
               {/* Theme Toggle Skeleton - matching the shape and border of the real button */}

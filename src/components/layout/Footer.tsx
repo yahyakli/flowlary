@@ -3,13 +3,15 @@
 import { T, useLocale } from "@/components/locale-provider";
 import Image from "next/image";
 import Link from "next/link";
+import { ArrowDownToLine } from "lucide-react";
 
-const footerLinks = [
+const footerLinks: { href: string; label: string; download?: boolean }[] = [
   { href: "/", label: "Home" },
   { href: "/expenses", label: "Expenses" },
   { href: "/goals", label: "Goals" },
   { href: "/debts", label: "Debts" },
   { href: "/settings", label: "Settings" },
+  { href: "/downloads/flowlary-android.apk", label: "Download Android app", download: true },
 ];
 
 export function Footer() {
@@ -30,9 +32,10 @@ export function Footer() {
         <nav aria-label={tr("Footer navigation")} className="grid content-start gap-3">
           <h2 className="font-sans text-xs font-bold uppercase tracking-[0.16em] text-ink/55 dark:text-[#9BAAA0]"><T>Explore</T></h2>
           {footerLinks.map((item) => (
-            <Link key={item.href} href={item.href} className="w-fit text-sm text-ink/75 transition-colors hover:text-evergreen hover:underline hover:underline-offset-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-evergreen dark:text-[#C2CEC4] dark:hover:text-[#C7DE78] dark:focus-visible:ring-[#A8C96D]">
-              <T>{item.label}</T>
-            </Link>
+            item.download ? <a key={item.href} href={item.href} download="flowlary-android.apk" className="inline-flex w-fit items-center gap-2 text-sm text-ink/75 transition-colors hover:text-evergreen hover:underline hover:underline-offset-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-evergreen dark:text-[#C2CEC4] dark:hover:text-[#C7DE78] dark:focus-visible:ring-[#A8C96D]"><ArrowDownToLine aria-hidden="true" className="size-4" /><T>{item.label}</T></a> :
+              <Link key={item.href} href={item.href} className="w-fit text-sm text-ink/75 transition-colors hover:text-evergreen hover:underline hover:underline-offset-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-evergreen dark:text-[#C2CEC4] dark:hover:text-[#C7DE78] dark:focus-visible:ring-[#A8C96D]">
+                <T>{item.label}</T>
+              </Link>
           ))}
         </nav>
 
