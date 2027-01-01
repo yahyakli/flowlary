@@ -6,7 +6,10 @@ export function getAccessToken() {
   return SecureStore.getItemAsync(tokenKey);
 }
 
-export function saveAccessToken(token: string) {
+export function saveAccessToken(token: unknown) {
+  if (typeof token !== 'string' || token.length === 0) {
+    throw new Error('Sign-in did not return a valid session token. Please try again.');
+  }
   return SecureStore.setItemAsync(tokenKey, token);
 }
 

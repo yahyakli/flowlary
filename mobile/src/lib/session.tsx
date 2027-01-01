@@ -98,16 +98,21 @@ export function SessionProvider({ children }: { children: ReactNode }) {
           method: 'POST', headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ state, verifier }),
         });
-        if (response.ok) {
-          tokenResult = await response.json() as { token: string; user: MobileUser };
-          break;
+        if (response.status === 202) {
+          if (browserState.result && browserState.result.type !== 'success') throw new Error('Google sign-in was cancelled.');
+          await new Promise(resolve => setTimeout(resolve, 900));
+          continue;
         }
-        if (response.status !== 202) {
+        if (!response.ok) {
           const payload = await response.json().catch(() => null) as { error?: string } | null;
           throw new Error(payload?.error || 'Flowlary could not finish Google sign-in. Please try again.');
         }
-        if (browserState.result && browserState.result.type !== 'success') throw new Error('Google sign-in was cancelled.');
-        await new Promise(resolve => setTimeout(resolve, 900));
+        const payload = await response.json().catch(() => null) as { token?: unknown; user?: MobileUser } | null;
+        if (!payload || typeof payload.token !== 'string' || !payload.token || !payload.user?.id || !payload.user.email) {
+          throw new Error('The server completed Google sign-in without returning a valid session. Please try again.');
+        }
+        tokenResult = { token: payload.token, user: payload.user };
+        break;
       }
     } finally {
       try { WebBrowser.dismissAuthSession(); } catch {}
