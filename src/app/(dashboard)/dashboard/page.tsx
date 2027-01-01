@@ -147,7 +147,7 @@ function DashboardPage() {
     {
       label: "Available Balance",
       value: summary ? formatCurrency(summary.availableBalance ?? summary.netBalance) : "—",
-      hint: "Includes balance from previous months",
+      hint: "Income + carried balance - expenses",
     },
     {
       label: "Savings Rate",

@@ -1,12 +1,11 @@
 import { useQuery } from '@tanstack/react-query';
 import { api, currentMonth, demoExpenses, demoGoals, demoSnapshot, preview, type Expense, type Goal, type Snapshot } from './flowlary';
 
-export function useSnapshot() {
-  const month = currentMonth();
+export function useSnapshot(month = currentMonth()) {
   return useQuery({
     queryKey: ['snapshot', month],
     queryFn: () => api<Snapshot>('/api/dashboard?month=' + month),
-    initialData: preview ? demoSnapshot : undefined,
+    initialData: preview ? { ...demoSnapshot, month } : undefined,
     enabled: !preview,
   });
 }

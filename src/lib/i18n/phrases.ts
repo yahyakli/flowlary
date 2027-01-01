@@ -159,6 +159,7 @@ Choose when to record your income.|Choisissez quand enregistrer votre revenu.|ا
 Other months are recorded on the first day of the selected month.|Les autres mois sont enregistrés au premier jour du mois choisi.|تُسجّل الأشهر الأخرى في اليوم الأول من الشهر المختار.
 Available Balance|Solde disponible|الرصيد المتاح
 Includes balance from previous months|Inclut le solde des mois précédents|يشمل رصيد الأشهر السابقة
+Income + carried balance - expenses|Revenus + solde reporté - dépenses|الدخل + الرصيد المرحّل - المصاريف
 Total Spent|Total dépensé|إجمالي الإنفاق
 Total Saved|Total épargné|إجمالي المدخرات
 Total Outstanding|Solde restant dû|إجمالي الدين المتبقي

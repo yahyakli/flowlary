@@ -120,6 +120,7 @@ export function SessionProvider({ children }: { children: ReactNode }) {
     if (!tokenResult) throw new Error('Google sign-in did not finish. Please try again.');
     await saveAccessToken(tokenResult.token);
     setUser(tokenResult.user); setStatus('signed-in');
+    try { await Linking.openURL(redirectUri); } catch {}
   }
 
   async function signUp(name: string, email: string, password: string) {

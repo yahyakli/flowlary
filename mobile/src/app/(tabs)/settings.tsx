@@ -1,5 +1,5 @@
 import { Button, Card, Header, Screen, Text, s } from '@/components/finance-ui';
-import { apiBase, currencyLabel, preview } from '@/lib/flowlary';
+import { apiBase, currencyLabel } from '@/lib/flowlary';
 import { useMobileLocale, type Locale } from '@/lib/locale';
 import { useSession } from '@/lib/session';
 import { router } from 'expo-router';
@@ -12,11 +12,6 @@ export default function Settings() {
     <Card><Text style={s.heading}>{t('Language')}</Text>
       {([['en', 'English'], ['fr', 'Français'], ['ar', 'العربية']] as [Locale, string][]).map(([code, label]) =>
         <Button key={code} label={(locale === code ? '✓ ' : '') + label} onPress={() => setLocale(code)} />)}
-    </Card>
-    <Card>
-      <Text style={s.heading}>Data source</Text>
-      <Text style={s.text}>{preview ? 'Preview data' : 'Backend configured'}</Text>
-      <Text style={s.muted}>{preview ? 'Sample data stays in memory and resets when the app restarts.' : apiBase}</Text>
     </Card>
     <Card><Text style={s.heading}>Currency</Text><Text style={s.text}>{currencyLabel()}</Text>
       <Text style={s.muted}>Currency display follows your selected app language.</Text>

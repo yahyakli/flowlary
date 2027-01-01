@@ -1,19 +1,36 @@
 import { router } from 'expo-router';
 import { SymbolView } from 'expo-symbols';
 import { Pressable, StyleSheet, View } from 'react-native';
+import { useState } from 'react';
 import { Button, Card, Header, QueryState, Screen, Text, s } from '@/components/finance-ui';
-import { money, monthLabel, palette as p } from '@/lib/flowlary';
+import { currentMonth, money, monthLabel, palette as p } from '@/lib/flowlary';
 import { useSnapshot } from '@/lib/queries';
 import { useMobileLocale } from '@/lib/locale';
 
+function shiftMonth(month: string, offset: number) {
+  const date = new Date(month + '-01T12:00:00Z');
+  date.setUTCMonth(date.getUTCMonth() + offset);
+  return date.toISOString().slice(0, 7);
+}
+
 export default function Overview() {
-  useMobileLocale();
-  const query = useSnapshot();
+  const { t } = useMobileLocale();
+  const [selectedMonth, setSelectedMonth] = useState(currentMonth);
+  const query = useSnapshot(selectedMonth);
   const data = query.data;
   const categories = Object.entries(data?.expenseByCategory ?? {}).sort((a, b) => b[1] - a[1]);
   return (
     <Screen>
-      <Header title="Your overview" subtitle={data ? monthLabel(data.month) : 'Monthly summary'} />
+      <Header title="Your overview" subtitle={t('Review by month')} />
+      <View style={styles.monthPicker}>
+        <Pressable accessibilityRole="button" accessibilityLabel={t('Previous month')} onPress={() => setSelectedMonth(month => shiftMonth(month, -1))} style={styles.monthArrow}>
+          <SymbolView name={{ android: 'chevron_left', ios: 'chevron.left', web: 'chevron_left' }} size={21} tintColor={p.green} />
+        </Pressable>
+        <Text accessibilityLiveRegion="polite" style={styles.monthText}>{monthLabel(selectedMonth)}</Text>
+        <Pressable accessibilityRole="button" accessibilityLabel={t('Next month')} disabled={selectedMonth >= currentMonth()} onPress={() => setSelectedMonth(month => shiftMonth(month, 1))} style={[styles.monthArrow, selectedMonth >= currentMonth() && styles.monthArrowDisabled]}>
+          <SymbolView name={{ android: 'chevron_right', ios: 'chevron.right', web: 'chevron_right' }} size={21} tintColor={selectedMonth >= currentMonth() ? p.muted : p.green} />
+        </Pressable>
+      </View>
       <QueryState loading={query.isLoading} error={query.error} retry={() => void query.refetch()} />
       {data && <>
         <View style={styles.hero}>
@@ -26,7 +43,7 @@ export default function Overview() {
             <View style={styles.metric}><Text style={styles.heroLabel}>Expenses</Text><Text style={styles.metricValue}>{money(data.totalExpenses)}</Text></View>
           </View>
           <View style={styles.insightRow}>
-            <View style={styles.insight}><Text style={styles.heroLabel}>Monthly net</Text><Text style={styles.insightValue}>{money(data.netBalance)}</Text></View>
+            <View style={styles.insight}><Text style={styles.heroLabel}>Monthly net</Text><Text style={styles.insightValue}>{money(data.availableBalance ?? data.netBalance)}</Text></View>
             <View style={styles.insight}><Text style={styles.heroLabel}>Saved from income</Text><Text style={styles.insightValue}>{Math.round((data.savingsRate ?? 0) * 100)}%</Text></View>
           </View>
         </View>
@@ -54,6 +71,10 @@ export default function Overview() {
   );
 }
 const styles = StyleSheet.create({
+  monthPicker: { minHeight: 52, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', paddingHorizontal: 4 },
+  monthArrow: { width: 42, height: 42, alignItems: 'center', justifyContent: 'center', borderRadius: 13, borderWidth: 1, borderColor: p.line, backgroundColor: p.white },
+  monthArrowDisabled: { opacity: 0.45 },
+  monthText: { flex: 1, textAlign: 'center', color: p.ink, fontSize: 17, fontWeight: '700' },
   hero: { backgroundColor: p.deep, borderRadius: 26, padding: 23, gap: 7 },
   heroLabel: { color: '#D1E1CF', fontSize: 14 },
   balance: { color: p.white, fontSize: 40, fontWeight: '700', letterSpacing: -1.5 },
