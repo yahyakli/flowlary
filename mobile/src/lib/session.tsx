@@ -74,6 +74,13 @@ export function SessionProvider({ children }: { children: ReactNode }) {
     if (callbackResult.protocol !== expectedRedirect.protocol || callbackResult.host !== expectedRedirect.host || callbackResult.pathname !== expectedRedirect.pathname) {
       throw new Error('Google returned an invalid sign-in response.');
     }
+    const callbackError = callbackResult.searchParams.get('error');
+    if (callbackError === 'google_session_missing') {
+      throw new Error('Google sign-in finished, but Flowlary did not receive the Google session. Check the deployed Google callback settings and try again.');
+    }
+    if (callbackError === 'google_server_error') {
+      throw new Error('Flowlary could not finish Google sign-in because the server failed. Please try again; if it repeats, check the Vercel function logs.');
+    }
     const code = callbackResult.searchParams.get('code');
     if (!code || callbackResult.searchParams.get('state') !== state) throw new Error('Google sign-in could not be verified. Please try again.');
     const tokenResult = await api<{ token: string; user: MobileUser }>('/api/mobile/auth/google/exchange', {
