@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { ActivityIndicator, Alert, AppState, Linking, Platform, Pressable, StyleSheet, View } from 'react-native';
-import Constants from 'expo-constants';
+import * as Application from 'expo-application';
 import * as Updates from 'expo-updates';
 import { palette } from '@/lib/flowlary';
 import { Text } from '@/components/finance-ui';
@@ -19,7 +19,13 @@ export function UpdatePrompt() {
       if (state === 'active') setChecking(false);
     });
     let active = true;
-    const installedCode = Constants.expoConfig?.android?.versionCode ?? 0;
+    // EAS remote versioning can leave expoConfig.android.versionCode stale.
+    // nativeBuildVersion comes from the installed APK's Android versionCode.
+    const installedCode = Number(Application.nativeBuildVersion);
+    if (!Number.isSafeInteger(installedCode) || installedCode <= 0) {
+      subscription.remove();
+      return;
+    }
     const checkApkRelease = fetch(`https://flowlary.vercel.app/downloads/latest.json?t=${Date.now()}`, {
       headers: { Accept: 'application/json' },
     }).then(async response => {
