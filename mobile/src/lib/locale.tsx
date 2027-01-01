@@ -11,12 +11,11 @@ const dictionary = new Map(phrases.trim().split('\n').filter(Boolean).map(line =
   const [en, fr, ar] = line.split('|');
   return [en.trim(), { fr, ar }] as const;
 }));
+const layoutDirectionKey = 'flowlary-layout-direction';
 function applyLayoutDirection(locale: Locale) {
   const shouldBeRTL = locale === 'ar';
   I18nManager.allowRTL(shouldBeRTL);
-  if (I18nManager.isRTL === shouldBeRTL) return false;
   I18nManager.forceRTL(shouldBeRTL);
-  return true;
 }
 function reloadForLayoutDirection(onUnavailable?: () => void) {
   if (__DEV__) {
@@ -201,28 +200,36 @@ export function LocaleProvider({ children }: { children: ReactNode }) {
   const [ready, setReady] = useState(false);
   useEffect(() => {
     let mounted = true;
-    void AsyncStorage.getItem('flowlary-locale').then(value => {
+    void AsyncStorage.getItem('flowlary-locale').then(async value => {
       if (!mounted) return;
       const initial: Locale = value === 'en' || value === 'fr' || value === 'ar' ? value : 'en';
       activeLocale = initial;
       setLocale(initial);
-      const directionChanged = applyLayoutDirection(initial);
-      if (directionChanged) reloadForLayoutDirection(() => setReady(true));
-      else setReady(true);
+      const direction = initial === 'ar' ? 'rtl' : 'ltr';
+      const appliedDirection = await AsyncStorage.getItem(layoutDirectionKey);
+      if (appliedDirection !== direction) {
+        applyLayoutDirection(initial);
+        await AsyncStorage.setItem(layoutDirectionKey, direction);
+        reloadForLayoutDirection(() => setReady(true));
+      } else setReady(true);
     }).catch(() => {
       if (!mounted) return;
       activeLocale = 'en';
-      const directionChanged = applyLayoutDirection('en');
-      if (directionChanged) reloadForLayoutDirection(() => setReady(true));
-      else setReady(true);
+      setReady(true);
     });
     return () => { mounted = false; };
   }, []);
   function changeLocale(value: Locale) {
     setLocale(value);
     activeLocale = value;
-    void AsyncStorage.setItem('flowlary-locale', value).then(() => {
-      if (applyLayoutDirection(value)) reloadForLayoutDirection();
+    void AsyncStorage.setItem('flowlary-locale', value).then(async () => {
+      const direction = value === 'ar' ? 'rtl' : 'ltr';
+      const appliedDirection = await AsyncStorage.getItem(layoutDirectionKey);
+      if (appliedDirection !== direction) {
+        applyLayoutDirection(value);
+        await AsyncStorage.setItem(layoutDirectionKey, direction);
+        reloadForLayoutDirection();
+      }
     });
   }
   function t(text: string) {
