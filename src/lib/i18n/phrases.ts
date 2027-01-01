@@ -161,8 +161,7 @@ Available Balance|Solde disponible|الرصيد المتاح
 Includes balance from previous months|Inclut le solde des mois précédents|يشمل رصيد الأشهر السابقة
 Income + carried balance - expenses|Revenus + solde reporté - dépenses|الدخل + الرصيد المرحّل - المصاريف
 Google sign-in complete|Connexion Google terminée|اكتمل تسجيل الدخول عبر Google
-Your account is connected. Continue to Flowlary to finish signing in.|Votre compte est connecté. Continuez vers Flowlary pour terminer la connexion.|تم ربط حسابك. انتقل إلى Flowlary لإكمال تسجيل الدخول.
-Continue to Flowlary|Continuer vers Flowlary|المتابعة إلى Flowlary
+Your account is connected. Returning to Flowlary…|Votre compte est connecté. Retour vers Flowlary…|تم ربط حسابك. جارٍ الرجوع إلى Flowlary…
 Total Spent|Total dépensé|إجمالي الإنفاق
 Total Saved|Total épargné|إجمالي المدخرات
 Total Outstanding|Solde restant dû|إجمالي الدين المتبقي

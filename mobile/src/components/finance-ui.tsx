@@ -1,5 +1,5 @@
 import { Children, type ReactNode } from 'react';
-import { ActivityIndicator, Pressable, ScrollView, StyleSheet, Text as NativeText, TextInput as NativeTextInput, View, type TextInputProps, type TextProps } from 'react-native';
+import { ActivityIndicator, Image, Pressable, ScrollView, StyleSheet, Text as NativeText, TextInput as NativeTextInput, View, type TextInputProps, type TextProps } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { formatNumberInput, palette as p, preview } from '@/lib/flowlary';
 import { useMobileLocale } from '@/lib/locale';
@@ -42,7 +42,7 @@ export function Header({ title, subtitle }: { title: string; subtitle: string })
   const { t, locale } = useMobileLocale();
   return (
     <View style={s.header}>
-      <View style={s.brandRow}><Text style={s.brand}>flowlary</Text>
+      <View style={s.brandRow}><View style={s.brandIdentity}><Image source={require('../../assets/images/icon.png')} style={s.brandIcon} /><Text style={s.brand}>flowlary</Text></View>
         {preview && <Text style={s.badge}>PREVIEW</Text>}
       </View>
       <Text style={[s.title, locale === 'ar' && s.arabic]}>{t(title)}</Text>
@@ -74,7 +74,9 @@ export const s = StyleSheet.create({
   content: { padding: 20, gap: 16, paddingBottom: 32 },
   header: { gap: 5, marginBottom: 4 },
   brandRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', marginBottom: 12 },
-  brand: { color: p.green, fontSize: 19, fontWeight: '800', letterSpacing: -0.8, fontFamily: 'Manrope_700Bold' },
+  brandIdentity: { flexDirection: 'row', alignItems: 'center', gap: 10 },
+  brandIcon: { width: 42, height: 42, borderRadius: 13 },
+  brand: { color: p.green, fontSize: 21, fontWeight: '800', letterSpacing: -0.8, fontFamily: 'Manrope_700Bold' },
   badge: { color: p.green, backgroundColor: '#E0EACB', paddingHorizontal: 10, paddingVertical: 5, borderRadius: 20, fontSize: 10, fontWeight: '700', letterSpacing: 1 },
   title: { color: p.ink, fontSize: 30, fontWeight: '700', letterSpacing: -0.8, fontFamily: 'Manrope_700Bold' },
   arabic: { fontFamily: 'Amiri_400Regular', textAlign: 'right', writingDirection: 'rtl' },

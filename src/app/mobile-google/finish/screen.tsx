@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect } from 'react';
-import { CheckCircle2, ExternalLink } from 'lucide-react';
+import { CheckCircle2 } from 'lucide-react';
 import { T, useLocale } from '@/components/locale-provider';
 
 export default function MobileGoogleFinish({ redirectUri }: { redirectUri: string }) {
@@ -17,10 +17,7 @@ export default function MobileGoogleFinish({ redirectUri }: { redirectUri: strin
         <CheckCircle2 size={28} aria-hidden="true" />
       </div>
       <h1 className="mt-5 text-2xl font-semibold"><T>Google sign-in complete</T></h1>
-      <p className="mt-3 text-sm leading-6 text-ink/65 dark:text-[#B8C6BB]"><T>Your account is connected. Continue to Flowlary to finish signing in.</T></p>
-      <a href={redirectUri} className="mt-7 inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-xl bg-evergreen px-5 py-3 text-sm font-semibold text-white transition hover:bg-[#194A36] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-evergreen focus-visible:ring-offset-2 dark:bg-[#C7E488] dark:text-[#193329]">
-        <T>Continue to Flowlary</T><ExternalLink size={16} aria-hidden="true" />
-      </a>
+      <p className="mt-3 text-sm leading-6 text-ink/65 dark:text-[#B8C6BB]"><T>Your account is connected. Returning to Flowlary…</T></p>
     </section>
   </main>;
 }
