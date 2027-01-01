@@ -22,7 +22,13 @@ Copy `.env.example` to `.env.local` and set `EXPO_PUBLIC_API_URL` to the reachab
 
 The app calls the existing financial endpoints when a base URL is set. **Mobile sign-in is not implemented yet.** The existing endpoints require a signed-in session, so live requests can return a sign-in-required message. Complete and verify the mobile account integration before using real financial data. The web app remains the owner of ledger calculations.
 
-The mobile income form uses the first day of the chosen month. Preview mode is intended for UI exploration and does not reproduce all historical ledger behavior. Debt creation, full budget editing, recurring rules, attachments, localization and store release preparation remain outstanding.
+The mobile income form uses the first day of the chosen month. The app includes expense editing and deletion, receipt upload, salary setup, income management, goals and contributions, budgets, debts and payments, recurring rules, monthly history, AI insights and chat, and English, French and Arabic labels. Arabic turns on right-to-left layout and saves the language preference on device.
+
+Mobile sign-in is the release blocker. Existing endpoints authenticate with a browser Auth.js session cookie. The React Native app does not yet have a supported native session flow, so configuring an API URL alone will produce unauthorized responses. Preview mode works without an account. Do not treat preview data as a synced account or use it as a backup.
+
+## Android release
+
+Set a permanent Android package identifier in `app.json`, create an Expo EAS project, and add an `eas.json` build profile before producing store builds. Android emulator/device testing and Google Play privacy, signing, screenshots and release setup are not complete. The iOS target is not being prepared as part of this work.
 
 ## Checks
 

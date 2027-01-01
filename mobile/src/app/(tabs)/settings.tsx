@@ -20,7 +20,7 @@ export default function Settings() {
       <Text style={s.muted}>Set EXPO_PUBLIC_CURRENCY in the mobile environment to change the display currency.</Text>
     </Card>
     <Card><Text style={s.heading}>Account</Text>
-      <Text style={s.muted}>Mobile account sign-in is not connected in this first build.</Text>
+      <Text style={s.muted}>Live account access needs mobile sign-in. Until that is connected, keep the app in preview mode.</Text>
     </Card>
   </Screen>;
 }
