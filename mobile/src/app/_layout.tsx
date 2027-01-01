@@ -4,12 +4,17 @@ import { StatusBar } from 'expo-status-bar';
 import { palette } from '@/lib/flowlary';
 import { LocaleProvider } from '@/lib/locale';
 import { UpdatePrompt } from '@/components/update-prompt';
+import { useFonts } from 'expo-font';
+import { Manrope_400Regular, Manrope_500Medium, Manrope_600SemiBold, Manrope_700Bold } from '@expo-google-fonts/manrope';
+import { Amiri_400Regular, Amiri_700Bold } from '@expo-google-fonts/amiri';
 
 const client = new QueryClient({
   defaultOptions: { queries: { retry: false, staleTime: 30_000 }, mutations: { retry: false } },
 });
 
 export default function RootLayout() {
+  const [fontsLoaded] = useFonts({ Manrope_400Regular, Manrope_500Medium, Manrope_600SemiBold, Manrope_700Bold, Amiri_400Regular, Amiri_700Bold });
+  if (!fontsLoaded) return null;
   return (
     <QueryClientProvider client={client}>
       <LocaleProvider>
@@ -22,6 +27,7 @@ export default function RootLayout() {
         <Stack.Screen name="manage-income" options={{ title: 'Manage income', headerTintColor: palette.ink }} />
         <Stack.Screen name="salary" options={{ title: 'Salary setup', headerTintColor: palette.ink }} />
         <Stack.Screen name="planning" options={{ title: 'Financial planning', headerTintColor: palette.ink }} />
+        <Stack.Screen name="debts" options={{ title: 'Debts', headerTintColor: palette.ink }} />
         <Stack.Screen name="debt-setup" options={{ title: 'Debt details', presentation: 'modal', headerTintColor: palette.ink }} />
         <Stack.Screen name="history" options={{ title: 'Monthly history', headerTintColor: palette.ink }} />
         <Stack.Screen name="recurring" options={{ title: 'Recurring rules', headerTintColor: palette.ink }} />

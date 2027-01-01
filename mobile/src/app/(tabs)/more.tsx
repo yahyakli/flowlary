@@ -7,6 +7,7 @@ export default function More() {
     <Header title="More" subtitle="Your financial tools." />
     {([
       ['Salary setup', '/salary'], ['Financial planning', '/planning'],
+      ['Debts', '/debts'],
       ['Monthly history', '/history'], ['Ask Flowlary', '/copilot'],
       ['Recurring rules', '/recurring'],
     ] as const).map(([label, path]) => <Pressable key={path} accessibilityRole="button" style={s.card} onPress={() => router.push(path)}>

@@ -1,3 +1,5 @@
+import { getMobileLocale } from './locale';
+
 export const palette = {
   background: '#F4F2E9', ink: '#193329', muted: '#596E62', green: '#245B43',
   deep: '#174632', lime: '#C7E488', white: '#FFFFFF', line: '#DCE2D5',
@@ -29,7 +31,12 @@ export const apiBase = (process.env.EXPO_PUBLIC_API_URL ?? '').replace(/\/+$/, '
 export const preview = !apiBase;
 export const currency = process.env.EXPO_PUBLIC_CURRENCY || 'MAD';
 export function money(value: number) {
-  return new Intl.NumberFormat('en-US', { style: 'currency', currency }).format(value);
+  const locale = getMobileLocale();
+  const tag = locale === 'ar' ? 'ar-MA' : locale === 'fr' ? 'fr-MA' : 'en-US';
+  if (currency === 'MAD' && locale === 'ar') {
+    return `${new Intl.NumberFormat(tag, { maximumFractionDigits: 2 }).format(value)} درهم`;
+  }
+  return new Intl.NumberFormat(tag, { style: 'currency', currency }).format(value);
 }
 export function currentMonth() {
   return new Date().toISOString().slice(0, 7);

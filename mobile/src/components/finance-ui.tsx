@@ -12,14 +12,14 @@ export function Screen({ children }: { children: ReactNode }) {
   );
 }
 export function Header({ title, subtitle }: { title: string; subtitle: string }) {
-  const { t } = useMobileLocale();
+  const { t, locale } = useMobileLocale();
   return (
     <View style={s.header}>
       <View style={s.brandRow}><Text style={s.brand}>flowlary</Text>
         {preview && <Text style={s.badge}>PREVIEW</Text>}
       </View>
-      <Text style={s.title}>{t(title)}</Text>
-      <Text style={s.muted}>{t(subtitle)}</Text>
+      <Text style={[s.title, locale === 'ar' && s.arabic]}>{t(title)}</Text>
+      <Text style={[s.muted, locale === 'ar' && s.arabic]}>{t(subtitle)}</Text>
     </View>
   );
 }
@@ -29,10 +29,10 @@ export function Card({ children }: { children: ReactNode }) {
 export function Button({ label, onPress, disabled = false }: {
   label: string; onPress: () => void; disabled?: boolean;
 }) {
-  const { t } = useMobileLocale();
+  const { t, locale } = useMobileLocale();
   return <Pressable accessibilityRole="button" disabled={disabled} onPress={onPress}
     style={({ pressed }) => [s.button, (pressed || disabled) && { opacity: 0.65 }]}>
-    <Text style={s.buttonText}>{t(label.replace(/^\+  /, '')) === label.replace(/^\+  /, '') ? label : (label.startsWith('+  ') ? '+  ' : '') + t(label.replace(/^\+  /, ''))}</Text>
+    <Text style={[s.buttonText, locale === 'ar' && s.arabic]}>{t(label.replace(/^\+  /, '')) === label.replace(/^\+  /, '') ? label : (label.startsWith('+  ') ? '+  ' : '') + t(label.replace(/^\+  /, ''))}</Text>
   </Pressable>;
 }
 export function QueryState({ loading, error, retry }: {
@@ -47,16 +47,17 @@ export const s = StyleSheet.create({
   content: { padding: 20, gap: 16, paddingBottom: 32 },
   header: { gap: 5, marginBottom: 4 },
   brandRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', marginBottom: 12 },
-  brand: { color: p.green, fontSize: 19, fontWeight: '800', letterSpacing: -0.8 },
+  brand: { color: p.green, fontSize: 19, fontWeight: '800', letterSpacing: -0.8, fontFamily: 'Manrope_700Bold' },
   badge: { color: p.green, backgroundColor: '#E0EACB', paddingHorizontal: 10, paddingVertical: 5, borderRadius: 20, fontSize: 10, fontWeight: '700', letterSpacing: 1 },
-  title: { color: p.ink, fontSize: 32, fontWeight: '700', letterSpacing: -1.2 },
-  heading: { color: p.ink, fontSize: 20, fontWeight: '700', letterSpacing: -0.4 },
-  muted: { color: p.muted, fontSize: 15, lineHeight: 22 },
-  text: { color: p.ink, fontSize: 16 },
-  strong: { color: p.ink, fontSize: 16, fontWeight: '700' },
+  title: { color: p.ink, fontSize: 30, fontWeight: '700', letterSpacing: -0.8, fontFamily: 'Manrope_700Bold' },
+  arabic: { fontFamily: 'Amiri_400Regular', textAlign: 'right', writingDirection: 'rtl' },
+  heading: { color: p.ink, fontSize: 20, fontWeight: '700', letterSpacing: -0.4, fontFamily: 'Manrope_700Bold' },
+  muted: { color: p.muted, fontSize: 15, lineHeight: 22, fontFamily: 'Manrope_400Regular' },
+  text: { color: p.ink, fontSize: 16, fontFamily: 'Manrope_400Regular' },
+  strong: { color: p.ink, fontSize: 16, fontWeight: '700', fontFamily: 'Manrope_700Bold' },
   card: { backgroundColor: p.white, borderRadius: 22, padding: 18, gap: 12, borderWidth: 1, borderColor: p.line },
   button: { backgroundColor: p.green, borderRadius: 16, padding: 15, alignItems: 'center', minHeight: 48 },
-  buttonText: { color: p.white, fontWeight: '700', fontSize: 16 },
+  buttonText: { color: p.white, fontWeight: '700', fontSize: 16, fontFamily: 'Manrope_700Bold' },
   row: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 10 },
   line: { height: 1, backgroundColor: p.line },
 });
