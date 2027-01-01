@@ -80,7 +80,7 @@ export function ManageIncomeDialog({ onChanged }: { onChanged?: () => void }) {
     if (!value) { setEditing(null); setDeleting(null); setError(""); }
   }}>
     <DialogTrigger asChild><Button variant="outline" className="h-11 w-full rounded-xl border-line px-4 font-semibold dark:border-[#3B5145]"><Pencil className="size-4" /><T>Manage income</T></Button></DialogTrigger>
-    <DialogContent className="max-h-[90dvh] gap-0 overflow-y-auto rounded-[1.75rem] border border-line bg-white p-0 shadow-2xl dark:border-[#304239] dark:bg-[#18231F] sm:max-w-lg">
+    <DialogContent className="flex max-h-[90dvh] flex-col gap-0 overflow-hidden rounded-[1.75rem] border border-line bg-white p-0 shadow-2xl dark:border-[#304239] dark:bg-[#18231F] sm:max-w-lg">
       <div className="border-b border-line bg-paper/70 p-5 pe-14 dark:border-[#304239] dark:bg-[#202D27] sm:p-6 sm:pe-14">
         <DialogHeader className="flex-row items-start gap-3">
           <div className="flex size-12 shrink-0 items-center justify-center rounded-2xl bg-evergreen text-white dark:bg-[#C7DE78] dark:text-[#17291E]"><Wallet className="size-6" /></div>
@@ -90,7 +90,7 @@ export function ManageIncomeDialog({ onChanged }: { onChanged?: () => void }) {
           </div>
         </DialogHeader>
       </div>
-      <div className="space-y-4 p-5 sm:p-6">
+      <div className="min-h-0 space-y-4 overflow-y-auto overscroll-contain p-5 sm:p-6">
         {error && <p role="alert" className="rounded-xl bg-rose-50 p-3 text-sm text-rose-700 dark:bg-rose-950/30 dark:text-rose-300">{error}</p>}
         {loading && <p className="text-muted-foreground"><T>Loading…</T></p>}
         {editing ? <form className="space-y-4" onSubmit={event => { event.preventDefault(); void submit("PATCH"); }}>
@@ -116,11 +116,11 @@ export function ManageIncomeDialog({ onChanged }: { onChanged?: () => void }) {
             <Button className="h-11 rounded-xl" variant="outline" disabled={busy} onClick={() => { setDeleting(null); setError(""); }}><T>Cancel</T></Button></div>
         </div> : <div className="space-y-3">
           {!loading && !items.length && <p className="rounded-2xl bg-paper/70 p-5 text-center text-muted-foreground dark:bg-[#202D27]"><T>No income recorded.</T></p>}
-          {items.map(item => <div key={item._id} className="flex flex-wrap items-center gap-3 rounded-2xl border border-line bg-paper/30 p-4 dark:border-[#304239] dark:bg-[#202D27]">
+          {items.map(item => <div key={item._id} className="flex flex-wrap items-center gap-3 border-b border-line py-4 first:pt-1 last:border-b-0 last:pb-0 dark:border-[#304239]">
             <div className="min-w-0 flex-1">
-              <p className="truncate font-semibold">{item.source}</p>
-              <p className="mt-1 flex items-center gap-1 text-xs text-muted-foreground"><CalendarDays className="size-3.5" />{item.date.slice(0, 10)}</p>
-              <p className="mt-2 font-bold text-evergreen dark:text-[#C7DE78]">{formatCurrency(item.amount)}</p>
+              <p className="truncate font-semibold text-ink dark:text-[#F1F5EF]">{item.source}</p>
+              <p className="mt-1 flex items-center gap-1.5 text-xs text-muted-foreground"><CalendarDays className="size-3.5" />{item.date.slice(0, 10)}</p>
+              <p className="mt-2 text-sm font-semibold tabular-nums text-evergreen dark:text-[#C7DE78]">{formatCurrency(item.amount)}</p>
             </div>
             <div className="flex gap-1">
               <Button size="icon" className="size-10 rounded-xl" variant="outline" aria-label={tr("Edit") + " " + item.source} onClick={() => { setEditing(item); setError(""); }}><Pencil className="size-4" /></Button>

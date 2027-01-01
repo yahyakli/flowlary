@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { Text, TextInput, View } from 'react-native';
 import { Button, Card, Header, QueryState, Screen, s } from '@/components/finance-ui';
-import { api, money, palette, preview, type Goal } from '@/lib/flowlary';
+import { api, currentMonth, money, palette, preview, previewPayment, type Goal, type Snapshot } from '@/lib/flowlary';
 import { useGoals } from '@/lib/queries';
 
 export default function Goals() {
@@ -24,8 +24,11 @@ export default function Goals() {
       return api<Goal>('/api/goals/' + v.mode + '/contribute', { method: 'POST', body: JSON.stringify({ amount: v.amount }) });
     },
     onSuccess: async (goal, v) => {
-      if (preview) client.setQueryData<Goal[]>(['goals'], old => v.mode === 'new' && goal
-        ? [...(old ?? []), goal] : old?.map(g => g._id === v.mode ? { ...g, currentSaved: g.currentSaved + v.amount } : g));
+      if (preview) {
+        client.setQueryData<Goal[]>(['goals'], old => v.mode === 'new' && goal
+          ? [...(old ?? []), goal] : old?.map(g => g._id === v.mode ? { ...g, currentSaved: g.currentSaved + v.amount } : g));
+        if (v.mode !== 'new') client.setQueryData<Snapshot>(['snapshot', currentMonth()], old => old && previewPayment(old, v.amount));
+      }
       else await client.invalidateQueries();
       setMode(null); setAmount(''); setName(''); setDeadline(''); setError('');
     },

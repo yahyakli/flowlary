@@ -16,18 +16,18 @@ export type Snapshot = {
   expenseByCategory: Record<string, number>; savingsRate: number;
 };
 export type Expense = {
-  _id: string; description: string; amount: number; category: Category; date: string;
+  _id: string; description: string; amount: number; category: Category; date: string; attachmentUrl?: string;
 };
 export type Goal = {
   _id: string; name: string; targetAmount: number; currentSaved: number; deadline: string;
 };
-export type ExpenseInput = Pick<Expense, 'description' | 'amount' | 'category' | 'date'>;
+export type ExpenseInput = Pick<Expense, 'description' | 'amount' | 'category' | 'date' | 'attachmentUrl'>;
 export type Income = { _id: string; source: string; amount: number; date: string; notes?: string };
 export const demoIncomes: Income[] = [{ _id: 'demo-income', source: 'Salary', amount: 4200, date: currentMonth() + '-01T12:00:00Z' }];
 
 export const apiBase = (process.env.EXPO_PUBLIC_API_URL ?? '').replace(/\/+$/, '');
 export const preview = !apiBase;
-export const currency = process.env.EXPO_PUBLIC_CURRENCY || 'USD';
+export const currency = process.env.EXPO_PUBLIC_CURRENCY || 'MAD';
 export function money(value: number) {
   return new Intl.NumberFormat('en-US', { style: 'currency', currency }).format(value);
 }
@@ -38,6 +38,14 @@ export function monthLabel(month: string) {
   return new Date(month + '-01T12:00:00Z').toLocaleDateString('en-US', {
     month: 'long', year: 'numeric', timeZone: 'UTC',
   });
+}
+
+/** Update the in-memory preview after an uncategorized debt or goal payment. */
+export function previewPayment(snapshot: Snapshot, amount: number): Snapshot {
+  const net = snapshot.netBalance - amount;
+  return { ...snapshot, totalExpenses: snapshot.totalExpenses + amount, netBalance: net,
+    savingsRate: snapshot.totalIncome ? net / snapshot.totalIncome : 0,
+    ...(snapshot.availableBalance !== undefined ? { availableBalance: snapshot.availableBalance - amount } : {}) };
 }
 
 export async function api<T>(path: string, init?: RequestInit): Promise<T> {

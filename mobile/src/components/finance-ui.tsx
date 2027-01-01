@@ -2,6 +2,7 @@ import type { ReactNode } from 'react';
 import { ActivityIndicator, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { palette as p, preview } from '@/lib/flowlary';
+import { useMobileLocale } from '@/lib/locale';
 
 export function Screen({ children }: { children: ReactNode }) {
   return (
@@ -11,13 +12,14 @@ export function Screen({ children }: { children: ReactNode }) {
   );
 }
 export function Header({ title, subtitle }: { title: string; subtitle: string }) {
+  const { t } = useMobileLocale();
   return (
     <View style={s.header}>
       <View style={s.brandRow}><Text style={s.brand}>flowlary</Text>
         {preview && <Text style={s.badge}>PREVIEW</Text>}
       </View>
-      <Text style={s.title}>{title}</Text>
-      <Text style={s.muted}>{subtitle}</Text>
+      <Text style={s.title}>{t(title)}</Text>
+      <Text style={s.muted}>{t(subtitle)}</Text>
     </View>
   );
 }
@@ -27,9 +29,10 @@ export function Card({ children }: { children: ReactNode }) {
 export function Button({ label, onPress, disabled = false }: {
   label: string; onPress: () => void; disabled?: boolean;
 }) {
+  const { t } = useMobileLocale();
   return <Pressable accessibilityRole="button" disabled={disabled} onPress={onPress}
     style={({ pressed }) => [s.button, (pressed || disabled) && { opacity: 0.65 }]}>
-    <Text style={s.buttonText}>{label}</Text>
+    <Text style={s.buttonText}>{t(label.replace(/^\+  /, '')) === label.replace(/^\+  /, '') ? label : (label.startsWith('+  ') ? '+  ' : '') + t(label.replace(/^\+  /, ''))}</Text>
   </Pressable>;
 }
 export function QueryState({ loading, error, retry }: {

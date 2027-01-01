@@ -8,6 +8,7 @@ export default function More() {
     {([
       ['Salary setup', '/salary'], ['Financial planning', '/planning'],
       ['Monthly history', '/history'], ['Ask Flowlary', '/copilot'],
+      ['Recurring rules', '/recurring'],
     ] as const).map(([label, path]) => <Pressable key={path} accessibilityRole="button" style={s.card} onPress={() => router.push(path)}>
       <View style={s.row}><Text style={s.strong}>{label}</Text><Text style={s.strong}>→</Text></View>
     </Pressable>)}

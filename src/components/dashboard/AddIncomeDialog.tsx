@@ -79,7 +79,7 @@ export function AddIncomeDialog({ onSaved }: { onSaved?: () => void }) {
         </Button>
       </DialogTrigger>
       <DialogContent 
-        className="flex max-h-[90dvh] flex-col gap-0 overflow-y-auto rounded-[1.75rem] border border-line bg-white p-0 shadow-2xl dark:border-[#304239] dark:bg-[#18231F] sm:max-w-[480px]"
+        className="flex max-h-[90dvh] flex-col gap-0 overflow-hidden rounded-[1.75rem] border border-line bg-white p-0 shadow-2xl dark:border-[#304239] dark:bg-[#18231F] sm:max-w-[480px]"
       >
         <div className="border-b border-line bg-paper/70 p-5 pe-14 dark:border-[#304239] dark:bg-[#202D27] sm:p-6 sm:pe-14">
           <div className="flex items-start gap-3">
@@ -93,7 +93,7 @@ export function AddIncomeDialog({ onSaved }: { onSaved?: () => void }) {
           </div>
         </div>
 
-        <form onSubmit={handleSubmit(onSubmit)} className="space-y-5 p-5 sm:p-6">
+        <form onSubmit={handleSubmit(onSubmit)} className="min-h-0 space-y-5 overflow-y-auto overscroll-contain p-5 sm:p-6">
           <div className="space-y-5">
             <div className="space-y-2">
               <Label htmlFor="income-month" className="flex items-center gap-2 font-semibold text-ink dark:text-[#E8EFE8]"><CalendarDays className="size-4 text-evergreen dark:text-[#C7DE78]" /><T>Income month</T></Label>
