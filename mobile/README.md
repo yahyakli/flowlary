@@ -14,17 +14,17 @@ npm start
 
 Open the project on a compatible Android or iOS device, or use an Android emulator. The iOS simulator requires macOS and Xcode. If your installed Expo Go version does not support this SDK, use an Expo development build.
 
-The app starts in **preview mode** by default. Sample data and newly added preview expenses live in memory and reset when the app restarts.
+The app starts in **preview mode** while `EXPO_PUBLIC_API_URL` is empty. Preview entries live in memory and reset when the app restarts.
 
 ## Connect the API
 
-Copy `.env.example` to `.env.local` and set `EXPO_PUBLIC_API_URL` to the reachable Next.js base URL, for example `http://192.168.1.20:3000` on a development LAN. A physical device cannot reach your computer using its own localhost. Currency labels follow the selected app language: Arabic uses درهم, while English and French use MAD.
+Copy `.env.example` to `.env.local` and set `EXPO_PUBLIC_API_URL` to the reachable Next.js base URL. Use your computer's LAN address for a physical Android device; `localhost` refers to the phone itself. Use `http://10.0.2.2:3000` from the Android emulator. For a release build, use the deployed HTTPS URL. Restart Expo after changing the URL.
 
-The app calls the existing financial endpoints when a base URL is set. **Mobile sign-in is not implemented yet.** The existing endpoints require a signed-in session, so live requests can return a sign-in-required message. Complete and verify the mobile account integration before using real financial data. The web app remains the owner of ledger calculations.
+When the API URL is set, the app opens a sign-in screen and supports the same email/password accounts as the website, plus account creation. It stores a signed mobile access token in Android SecureStore and sends it to the existing finance APIs. Tokens expire after 30 days; sign in again after expiry. Sign-out deletes the token from the device. Google sign-in is currently available on the website only. The web API remains the owner of ledger calculations.
 
 The mobile income form uses the first day of the chosen month. The app includes expense editing and deletion, receipt upload, salary setup, income management, goals and contributions, budgets, debts and payments, recurring rules, monthly history, AI insights and chat, and English, French and Arabic labels. Arabic turns on right-to-left layout and saves the language preference on device.
 
-Mobile sign-in is the release blocker. Existing endpoints authenticate with a browser Auth.js session cookie. The React Native app does not yet have a supported native session flow, so configuring an API URL alone will produce unauthorized responses. Preview mode works without an account. Do not treat preview data as a synced account or use it as a backup.
+The mobile bearer token uses the server's existing `AUTH_SECRET` (or `NEXTAUTH_SECRET`) and is verified by the shared server auth function, so the mobile app and website use the same account records. Preview mode works without an account; do not treat preview data as synced or backed up.
 
 ## Android release
 

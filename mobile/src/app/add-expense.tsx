@@ -5,7 +5,7 @@ import { useEffect, useState } from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
 import { Button, Card, Screen, Text, TextInput, s } from '@/components/finance-ui';
 import {
-  api, apiBase, categories, currentMonth, demoExpenses, demoSnapshot, palette as p, parseNumberInput, preview,
+  api, authenticatedFetch, categories, currentMonth, demoExpenses, demoSnapshot, palette as p, parseNumberInput, preview,
   type Category, type Expense, type ExpenseInput, type Snapshot,
 } from '@/lib/flowlary';
 
@@ -48,7 +48,7 @@ export default function AddExpense() {
       if (attachment && !url) {
         const form = new FormData();
         form.append('file', { uri: attachment.uri, name: attachment.name, type: attachment.mimeType ?? 'application/octet-stream' } as unknown as Blob);
-        const response = await fetch(apiBase + '/api/expenses/attachment', { method: 'POST', credentials: 'include', body: form });
+        const response = await authenticatedFetch('/api/expenses/attachment', { method: 'POST', body: form });
         if (!response.ok) throw new Error('Attachment upload failed.');
         url = (await response.json()).attachmentUrl as string;
         setUploadedUrl(url);

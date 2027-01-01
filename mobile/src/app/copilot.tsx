@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import { Button, Card, Header, QueryState, Screen, Text, TextInput, s } from '@/components/finance-ui';
-import { api, palette, preview } from '@/lib/flowlary';
+import { api, authenticatedFetch, palette, preview } from '@/lib/flowlary';
 type Insight = { trend: string; anomalies: string[]; suggestion: string };
 export default function Copilot() {
   const [draft, setDraft] = useState('');
@@ -18,8 +18,8 @@ export default function Copilot() {
     try {
       let answer = 'Preview mode shows sample data. Connect your account to use the live copilot.';
       if (!preview) {
-        const response = await fetch((await import('@/lib/flowlary')).apiBase + '/api/ai/chat', {
-          method: 'POST', credentials: 'include', headers: { 'Content-Type': 'application/json' },
+        const response = await authenticatedFetch('/api/ai/chat', {
+          method: 'POST', headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ messages: next }),
         });
         if (!response.ok) throw new Error('Chat unavailable or daily limit reached.');

@@ -1,4 +1,6 @@
 import { getMobileLocale } from './locale';
+import { DeviceEventEmitter } from 'react-native';
+import { clearAccessToken, getAccessToken } from './mobile-token';
 
 export const palette = {
   background: '#F4F2E9', ink: '#193329', muted: '#596E62', green: '#245B43',
@@ -92,14 +94,28 @@ export function previewPayment(snapshot: Snapshot, amount: number): Snapshot {
     ...(snapshot.availableBalance !== undefined ? { availableBalance: snapshot.availableBalance - amount } : {}) };
 }
 
-export async function api<T>(path: string, init?: RequestInit): Promise<T> {
+export async function authenticatedFetch(path: string, init?: RequestInit) {
   if (!apiBase) throw new Error('Set EXPO_PUBLIC_API_URL to connect a backend.');
+  const token = await getAccessToken();
+  const isFormData = typeof FormData !== 'undefined' && init?.body instanceof FormData;
   const response = await fetch(apiBase + path, {
     ...init, credentials: 'include',
-    headers: { 'Content-Type': 'application/json', ...init?.headers },
+    headers: { ...(!isFormData ? { 'Content-Type': 'application/json' } : {}), ...(token ? { Authorization: `Bearer ${token}` } : {}), ...init?.headers },
   });
-  if (response.status === 401) throw new Error('A signed-in session is required. Mobile sign-in is not connected yet.');
-  if (!response.ok) throw new Error('The request could not be completed. Please try again.');
+  if (response.status === 401) {
+    await clearAccessToken();
+    DeviceEventEmitter.emit('flowlary:auth-expired');
+    throw new Error('Your session ended. Sign in again to continue.');
+  }
+  return response;
+}
+
+export async function api<T>(path: string, init?: RequestInit): Promise<T> {
+  const response = await authenticatedFetch(path, init);
+  if (!response.ok) {
+    const payload = await response.json().catch(() => null) as { error?: string; message?: string } | null;
+    throw new Error(payload?.error || payload?.message || 'The request could not be completed. Please try again.');
+  }
   return response.json() as Promise<T>;
 }
 

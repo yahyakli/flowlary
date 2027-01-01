@@ -192,6 +192,17 @@ const extra: Record<string, [string, string]> = {
   'A newer version is ready to install.': ['Une nouvelle version est prête à installer.', 'إصدار جديد جاهز للتثبيت.'],
   'Check for updates': ['Rechercher des mises à jour', 'التحقق من وجود تحديثات'],
   'Income and expenses': ['Revenus et dépenses', 'الدخل والمصاريف'],
+  'Email': ['E-mail', 'البريد الإلكتروني'],
+  'Name': ['Nom', 'الاسم'],
+  'Use your Flowlary account to open your live financial data.': ['Connectez-vous à Flowlary pour accéder à vos données financières.', 'سجّل الدخول إلى Flowlary للوصول إلى بياناتك المالية.'],
+  'Create a Flowlary account to sync your finances.': ['Créez un compte Flowlary pour synchroniser vos finances.', 'أنشئ حساب Flowlary لمزامنة بياناتك المالية.'],
+  'Create an account': ['Créer un compte', 'إنشاء حساب'],
+  'Already have an account? Sign in': ['Vous avez déjà un compte ? Connectez-vous', 'لديك حساب بالفعل؟ سجّل الدخول'],
+  'Your name': ['Votre nom', 'اسمك'],
+  'At least 8 characters': ['8 caractères minimum', '8 أحرف على الأقل'],
+  'Signing in…': ['Connexion…', 'جارٍ تسجيل الدخول…'],
+  'Creating account…': ['Création du compte…', 'جارٍ إنشاء الحساب…'],
+  'Password must be at least 8 characters.': ['Le mot de passe doit contenir au moins 8 caractères.', 'يجب أن تتكون كلمة المرور من 8 أحرف على الأقل.'],
 };
 type Value = { locale: Locale; setLocale: (l: Locale) => void; t: (text: string) => string };
 const Context = createContext<Value>({ locale: 'en', setLocale: () => {}, t: text => text });

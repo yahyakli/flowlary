@@ -5,8 +5,10 @@ import { compare } from "bcryptjs";
 import connectDB, { clientPromise } from "@/lib/db/mongoose";
 import { User } from "@/lib/db/models/User";
 import { authConfig } from "./auth.config";
+import { headers } from "next/headers";
+import { verifyMobileToken } from "@/lib/mobile-auth";
 
-export const { handlers, auth, signIn, signOut } = NextAuth({
+const nextAuth = NextAuth({
   ...authConfig,
   adapter: MongoDBAdapter(clientPromise),
   providers: [
@@ -48,3 +50,22 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
     }),
   ],
 });
+
+export const { handlers, signIn, signOut } = nextAuth;
+
+/** Auth.js browser sessions plus short-lived bearer sessions issued to the native app. */
+export async function auth() {
+  const session = await nextAuth.auth();
+  if (session?.user?.id) return session;
+
+  const authorization = (await headers()).get("authorization");
+  const match = authorization?.match(/^Bearer\s+(.+)$/i);
+  if (!match) return session;
+  const user = await verifyMobileToken(match[1]);
+  if (!user) return null;
+
+  return {
+    user: { id: user.id, name: user.name, email: user.email },
+    expires: new Date(Date.now() + 60_000).toISOString(),
+  };
+}

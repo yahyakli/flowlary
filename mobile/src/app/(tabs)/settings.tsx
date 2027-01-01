@@ -1,9 +1,12 @@
 import { Button, Card, Header, Screen, Text, s } from '@/components/finance-ui';
 import { apiBase, currencyLabel, preview } from '@/lib/flowlary';
 import { useMobileLocale, type Locale } from '@/lib/locale';
+import { useSession } from '@/lib/session';
+import { router } from 'expo-router';
 
 export default function Settings() {
   const { locale, setLocale, t } = useMobileLocale();
+  const session = useSession();
   return <Screen>
     <Header title="Settings" subtitle="Mobile app configuration." />
     <Card><Text style={s.heading}>{t('Language')}</Text>
@@ -19,7 +22,14 @@ export default function Settings() {
       <Text style={s.muted}>Currency display follows your selected app language.</Text>
     </Card>
     <Card><Text style={s.heading}>Account</Text>
-      <Text style={s.muted}>Live account access needs mobile sign-in. Until that is connected, keep the app in preview mode.</Text>
+      {session.user ? <>
+        <Text style={s.strong}>{session.user.name}</Text>
+        <Text style={s.muted}>{session.user.email}</Text>
+        <Button label="Sign out" onPress={() => void session.signOut()} />
+      </> : apiBase ? <>
+        <Text style={s.muted}>Sign in to load your live financial data.</Text>
+        <Button label="Sign in" onPress={() => router.push('/login')} />
+      </> : <Text style={s.muted}>Set the API URL to sign in and sync your real account data.</Text>}
     </Card>
   </Screen>;
 }
