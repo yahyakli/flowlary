@@ -9,7 +9,7 @@ import { issueMobileToken } from '@/lib/mobile-auth';
 export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
 
-const exchangeSchema = z.object({ code: z.string().regex(/^[a-f0-9]{64}$/i), state: z.string().regex(/^[a-f0-9]{64}$/i), verifier: z.string().regex(/^[a-f0-9]{64}$/i) });
+const exchangeSchema = z.object({ code: z.string().regex(/^[a-f0-9]{64}$/i).optional(), state: z.string().regex(/^[a-f0-9]{64}$/i), verifier: z.string().regex(/^[a-f0-9]{64}$/i) });
 const sha256 = (value: string) => createHash('sha256').update(value).digest('hex');
 
 export async function POST(request: NextRequest) {
@@ -17,10 +17,17 @@ export async function POST(request: NextRequest) {
   if (!parsed.success) return NextResponse.json({ error: 'Invalid Google sign-in response.' }, { status: 400 });
   const { code, state, verifier } = parsed.data;
   await connectDB();
-  const authCode = await MobileAuthCode.findOneAndDelete({
-    codeHash: sha256(code), stateHash: sha256(state), codeChallenge: sha256(verifier), expiresAt: { $gt: new Date() },
-  }).lean();
-  if (!authCode) return NextResponse.json({ error: 'Google sign-in expired. Please try again.' }, { status: 401 });
+  const query = {
+    ...(code ? { codeHash: sha256(code) } : {}),
+    stateHash: sha256(state),
+    codeChallenge: sha256(verifier),
+    expiresAt: { $gt: new Date() },
+  };
+  const authCode = await MobileAuthCode.findOneAndDelete(query).lean();
+  if (!authCode) {
+    if (!code) return NextResponse.json({ pending: true }, { status: 202, headers: { 'Cache-Control': 'no-store' } });
+    return NextResponse.json({ error: 'Google sign-in expired. Please try again.' }, { status: 401 });
+  }
 
   const user = await User.findById(authCode.userId).select('_id name email').lean();
   if (!user) return NextResponse.json({ error: 'Account no longer exists.' }, { status: 401 });

@@ -67,25 +67,52 @@ export function SessionProvider({ children }: { children: ReactNode }) {
     const start = new URL('/mobile-google', apiBase);
     start.searchParams.set('callbackUrl', callback.pathname + callback.search);
 
-    const result = await WebBrowser.openAuthSessionAsync(start.toString(), redirectUri);
-    if (result.type !== 'success') throw new Error('Google sign-in was cancelled.');
-    const callbackResult = new URL(result.url);
+    type AuthResult = Awaited<ReturnType<typeof WebBrowser.openAuthSessionAsync>>;
+    const browserState: { result: AuthResult | null; error: unknown } = { result: null, error: null };
+    const browserSession = WebBrowser.openAuthSessionAsync(start.toString(), redirectUri);
+    void browserSession.then(result => { browserState.result = result; }).catch(error => { browserState.error = error; });
+
     const expectedRedirect = new URL(redirectUri);
-    if (callbackResult.protocol !== expectedRedirect.protocol || callbackResult.host !== expectedRedirect.host || callbackResult.pathname !== expectedRedirect.pathname) {
-      throw new Error('Google returned an invalid sign-in response.');
+    const deadline = Date.now() + 120_000;
+    let tokenResult: { token: string; user: MobileUser } | null = null;
+    try {
+      while (Date.now() < deadline) {
+        if (browserState.error) throw new Error('Could not open the Google sign-in tab. Please try again.');
+
+        if (browserState.result?.type === 'success') {
+          const callbackResult = new URL(browserState.result.url);
+          if (callbackResult.protocol !== expectedRedirect.protocol || callbackResult.host !== expectedRedirect.host || callbackResult.pathname !== expectedRedirect.pathname) {
+            throw new Error('Google returned an invalid sign-in response.');
+          }
+          if (callbackResult.searchParams.get('state') !== state) throw new Error('Google sign-in could not be verified. Please try again.');
+          const callbackError = callbackResult.searchParams.get('error');
+          if (callbackError === 'google_session_missing') {
+            throw new Error('Google sign-in finished, but Flowlary did not receive the Google session. Check the deployed Google callback settings and try again.');
+          }
+          if (callbackError === 'google_server_error') {
+            throw new Error('Flowlary could not finish Google sign-in because the server failed. Please try again; if it repeats, check the Vercel function logs.');
+          }
+        }
+
+        const response = await fetch(apiBase + '/api/mobile/auth/google/exchange', {
+          method: 'POST', headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ state, verifier }),
+        });
+        if (response.ok) {
+          tokenResult = await response.json() as { token: string; user: MobileUser };
+          break;
+        }
+        if (response.status !== 202) {
+          const payload = await response.json().catch(() => null) as { error?: string } | null;
+          throw new Error(payload?.error || 'Flowlary could not finish Google sign-in. Please try again.');
+        }
+        if (browserState.result && browserState.result.type !== 'success') throw new Error('Google sign-in was cancelled.');
+        await new Promise(resolve => setTimeout(resolve, 900));
+      }
+    } finally {
+      try { WebBrowser.dismissAuthSession(); } catch {}
     }
-    const callbackError = callbackResult.searchParams.get('error');
-    if (callbackError === 'google_session_missing') {
-      throw new Error('Google sign-in finished, but Flowlary did not receive the Google session. Check the deployed Google callback settings and try again.');
-    }
-    if (callbackError === 'google_server_error') {
-      throw new Error('Flowlary could not finish Google sign-in because the server failed. Please try again; if it repeats, check the Vercel function logs.');
-    }
-    const code = callbackResult.searchParams.get('code');
-    if (!code || callbackResult.searchParams.get('state') !== state) throw new Error('Google sign-in could not be verified. Please try again.');
-    const tokenResult = await api<{ token: string; user: MobileUser }>('/api/mobile/auth/google/exchange', {
-      method: 'POST', body: JSON.stringify({ code, state, verifier }),
-    });
+    if (!tokenResult) throw new Error('Google sign-in did not finish. Please try again.');
     await saveAccessToken(tokenResult.token);
     setUser(tokenResult.user); setStatus('signed-in');
   }
