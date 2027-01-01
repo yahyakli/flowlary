@@ -6,11 +6,14 @@ const { auth } = NextAuth(authConfig);
 
 export default auth(async (req) => {
   const { pathname } = req.nextUrl;
+  const hasBearerToken = /^Bearer\s+\S+$/i.test(req.headers.get("authorization") ?? "");
 
   if (
     pathname.startsWith("/_next") ||
     pathname.startsWith("/favicon.ico") ||
     pathname.startsWith("/api/auth") ||
+    pathname.startsWith("/api/mobile/auth/") ||
+    hasBearerToken ||
     pathname === "/login" ||
     pathname === "/register"
   ) {
