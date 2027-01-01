@@ -136,7 +136,7 @@ const extra: Record<string, [string, string]> = {
   'Delete': ['Supprimer', 'حذف'],
   'Try again': ['Réessayer', 'حاول مجددًا'],
   'Data source': ['Source des données', 'مصدر البيانات'],
-  'Set EXPO_PUBLIC_CURRENCY in the mobile environment to change the display currency.': ['Définissez EXPO_PUBLIC_CURRENCY dans l’environnement mobile pour changer la devise.', 'غيّر EXPO_PUBLIC_CURRENCY في إعدادات التطبيق لتغيير العملة المعروضة.'],
+  'Currency display follows your selected app language.': ['La devise affichée suit la langue choisie dans l’application.', 'تتغير العملة المعروضة حسب لغة التطبيق المختارة.'],
   'Live account access needs mobile sign-in. Until that is connected, keep the app in preview mode.': ['L’accès au compte nécessite une connexion mobile. En attendant, utilisez le mode aperçu.', 'يتطلب الوصول إلى الحساب تسجيل الدخول من الهاتف. استخدم وضع المعاينة حتى يتوفر ذلك.'],
   'Previous month': ['Mois précédent', 'الشهر السابق'],
   'Next month': ['Mois suivant', 'الشهر التالي'],

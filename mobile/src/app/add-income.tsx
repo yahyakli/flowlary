@@ -4,7 +4,7 @@ import { router } from 'expo-router';
 import { SymbolView } from 'expo-symbols';
 import { Pressable, StyleSheet, View } from 'react-native';
 import { Button, Screen, Text, TextInput } from '@/components/finance-ui';
-import { api, currency, currentMonth, demoIncomes, demoSnapshot, monthLabel, palette as p, preview, type Income, type Snapshot } from '@/lib/flowlary';
+import { api, currencyLabel, currentMonth, demoIncomes, demoSnapshot, monthLabel, palette as p, preview, type Income, type Snapshot } from '@/lib/flowlary';
 
 function shiftMonth(month: string, offset: number) {
   const date = new Date(month + '-01T12:00:00Z');
@@ -55,7 +55,7 @@ export default function AddIncome() {
       <Text style={styles.subtitle}>Add money you received to your monthly balance.</Text>
     </View>
     <View style={styles.card}>
-      <Text style={styles.label}>Amount · {currency}</Text>
+      <Text style={styles.label}>Amount · {currencyLabel()}</Text>
       <TextInput accessibilityLabel="Income amount" style={styles.amount} value={amount} onChangeText={setAmount}
         keyboardType="decimal-pad" placeholder="0.00" placeholderTextColor={p.muted} />
       <Text style={styles.label}>Income source</Text>

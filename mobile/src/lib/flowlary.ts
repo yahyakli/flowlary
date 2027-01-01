@@ -29,11 +29,14 @@ export const demoIncomes: Income[] = [{ _id: 'demo-income', source: 'Salary', am
 
 export const apiBase = (process.env.EXPO_PUBLIC_API_URL ?? '').replace(/\/+$/, '');
 export const preview = !apiBase;
-export const currency = process.env.EXPO_PUBLIC_CURRENCY || 'MAD';
+export const currency = 'MAD';
+export function currencyLabel() {
+  return getMobileLocale() === 'ar' ? 'درهم' : 'MAD';
+}
 export function money(value: number) {
   const locale = getMobileLocale();
   const tag = locale === 'ar' ? 'ar-MA' : locale === 'fr' ? 'fr-MA' : 'en-US';
-  if (currency === 'MAD' && locale === 'ar') {
+  if (locale === 'ar') {
     return `${new Intl.NumberFormat(tag, { maximumFractionDigits: 2 }).format(value)} درهم`;
   }
   return new Intl.NumberFormat(tag, { style: 'currency', currency }).format(value);

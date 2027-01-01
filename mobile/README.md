@@ -18,7 +18,7 @@ The app starts in **preview mode** by default. Sample data and newly added previ
 
 ## Connect the API
 
-Copy `.env.example` to `.env.local` and set `EXPO_PUBLIC_API_URL` to the reachable Next.js base URL, for example `http://192.168.1.20:3000` on a development LAN. A physical device cannot reach your computer using its own localhost. Set `EXPO_PUBLIC_CURRENCY` to the desired three-letter currency code and restart Expo after changes.
+Copy `.env.example` to `.env.local` and set `EXPO_PUBLIC_API_URL` to the reachable Next.js base URL, for example `http://192.168.1.20:3000` on a development LAN. A physical device cannot reach your computer using its own localhost. Currency labels follow the selected app language: Arabic uses درهم, while English and French use MAD.
 
 The app calls the existing financial endpoints when a base URL is set. **Mobile sign-in is not implemented yet.** The existing endpoints require a signed-in session, so live requests can return a sign-in-required message. Complete and verify the mobile account integration before using real financial data. The web app remains the owner of ledger calculations.
 

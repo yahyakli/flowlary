@@ -1,5 +1,5 @@
 import { Button, Card, Header, Screen, Text, s } from '@/components/finance-ui';
-import { apiBase, currency, preview } from '@/lib/flowlary';
+import { apiBase, currencyLabel, preview } from '@/lib/flowlary';
 import { useMobileLocale, type Locale } from '@/lib/locale';
 
 export default function Settings() {
@@ -15,8 +15,8 @@ export default function Settings() {
       <Text style={s.text}>{preview ? 'Preview data' : 'Backend configured'}</Text>
       <Text style={s.muted}>{preview ? 'Sample data stays in memory and resets when the app restarts.' : apiBase}</Text>
     </Card>
-    <Card><Text style={s.heading}>Currency</Text><Text style={s.text}>{currency}</Text>
-      <Text style={s.muted}>Set EXPO_PUBLIC_CURRENCY in the mobile environment to change the display currency.</Text>
+    <Card><Text style={s.heading}>Currency</Text><Text style={s.text}>{currencyLabel()}</Text>
+      <Text style={s.muted}>Currency display follows your selected app language.</Text>
     </Card>
     <Card><Text style={s.heading}>Account</Text>
       <Text style={s.muted}>Live account access needs mobile sign-in. Until that is connected, keep the app in preview mode.</Text>
