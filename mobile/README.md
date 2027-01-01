@@ -44,6 +44,18 @@ npx eas-cli@latest update --channel production --message "Release notes"
 
 Changing native Android code, adding native modules, or changing the Expo SDK requires a new Android build distributed through Google Play or an APK install flow. The app cannot silently replace its own Android package. Builds need a unique signing key, and Play Store installs should receive native releases through Play.
 
+For direct APK releases, the Android app also checks `https://flowlary.vercel.app/downloads/latest.json` on launch. If its `versionCode` is greater than the installed build, the app shows a download prompt and opens the APK URL. Android then asks the user to allow installs from the browser and confirm the installation.
+
+For each APK release:
+
+1. Increase `expo.android.versionCode` in `app.json` and update `expo.version` when the user-facing version changes.
+2. Build an APK with `eas build --platform android --profile preview` from the `mobile` directory.
+3. Replace `public/downloads/flowlary-android.apk` in the website repository with the new APK.
+4. Update `public/downloads/latest.json` so `versionCode` matches `app.json` and `versionName` matches `expo.version`. Keep `apkUrl` pointed at the stable APK path.
+5. Deploy the website so the new manifest and APK are available together.
+
+Keep Android's `versionCode` increasing on every release. An APK cannot update an installed app if the package name changes or its signing key differs from the key used for the installed build.
+
 ## Checks
 
 ```powershell

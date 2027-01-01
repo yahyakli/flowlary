@@ -1,49 +1,74 @@
 import { useEffect, useState } from 'react';
-import { ActivityIndicator, Alert, Platform, Pressable, StyleSheet, View } from 'react-native';
+import { ActivityIndicator, Alert, AppState, Linking, Platform, Pressable, StyleSheet, View } from 'react-native';
+import Constants from 'expo-constants';
 import * as Updates from 'expo-updates';
 import { palette } from '@/lib/flowlary';
 import { Text } from '@/components/finance-ui';
+
+type AndroidRelease = { versionCode: number; versionName: string; apkUrl: string };
 
 export function UpdatePrompt() {
   const [ready, setReady] = useState(false);
   const [checking, setChecking] = useState(false);
   const [available, setAvailable] = useState(false);
+  const [release, setRelease] = useState<AndroidRelease | null>(null);
 
   useEffect(() => {
-    if (Platform.OS !== 'android' || __DEV__ || !Updates.isEnabled) return;
+    if (Platform.OS !== 'android' || __DEV__) return;
+    const subscription = AppState.addEventListener('change', state => {
+      if (state === 'active') setChecking(false);
+    });
     let active = true;
-    void Updates.checkForUpdateAsync()
-      .then(async result => {
-        if (!active || !result.isAvailable) return;
-        const fetched = await Updates.fetchUpdateAsync();
-        if (active && fetched.isNew) setAvailable(true);
-      })
-      .catch(() => {
-        // Update checks are best effort. Keep the installed version usable offline.
-      })
-      .finally(() => { if (active) setReady(true); });
-    return () => { active = false; };
+    const installedCode = Constants.expoConfig?.android?.versionCode ?? 0;
+    const checkApkRelease = fetch(`https://flowlary.vercel.app/downloads/latest.json?t=${Date.now()}`, {
+      headers: { Accept: 'application/json' },
+    }).then(async response => {
+      if (!response.ok) return;
+      const data = await response.json() as Partial<AndroidRelease>;
+      if (typeof data.versionCode !== 'number' || typeof data.versionName !== 'string' || typeof data.apkUrl !== 'string') return;
+      if (data.apkUrl !== 'https://flowlary.vercel.app/downloads/flowlary-android.apk') return;
+      if (data.versionCode > installedCode && active) {
+        setRelease({ versionCode: data.versionCode, versionName: data.versionName, apkUrl: data.apkUrl });
+      }
+    }).catch(() => {});
+    const checkOta = Updates.isEnabled
+      ? Updates.checkForUpdateAsync()
+        .then(async result => {
+          if (!active || !result.isAvailable) return;
+          const fetched = await Updates.fetchUpdateAsync();
+          if (active && fetched.isNew) setAvailable(true);
+        })
+        .catch(() => {})
+      : Promise.resolve();
+    void Promise.all([checkApkRelease, checkOta]).finally(() => { if (active) setReady(true); });
+    return () => { active = false; subscription.remove(); };
   }, []);
 
   async function applyUpdate() {
     if (checking) return;
     setChecking(true);
     try {
+      if (release) {
+        await Linking.openURL(release.apkUrl);
+        return;
+      }
       await Updates.reloadAsync();
     } catch {
       setChecking(false);
-      Alert.alert('Update ready', 'Close and reopen Flowlary to apply the downloaded update.');
+      Alert.alert('Update', release ? 'Could not open the APK download. Please try again.' : 'Close and reopen Flowlary to apply the downloaded update.');
     }
   }
 
-  if (!ready || !available) return null;
+  if (!ready || (!release && !available)) return null;
+  const title = release ? 'Update available' : 'Update ready';
   return <View accessibilityLiveRegion="polite" style={styles.banner}>
     <View style={styles.copy}>
-      <Text style={styles.title}>Update ready</Text>
-      <Text style={styles.description}>A newer Flowlary update has been downloaded.</Text>
+      <Text style={styles.title}>{title}</Text>
+      {release && <Text style={styles.description}>{release.versionName}</Text>}
+      <Text style={styles.description}>{release ? 'Download the APK to install the latest version.' : 'A newer Flowlary update has been downloaded.'}</Text>
     </View>
     <Pressable accessibilityRole="button" disabled={checking} onPress={() => void applyUpdate()} style={styles.button}>
-      {checking ? <ActivityIndicator color={palette.white} /> : <Text style={styles.buttonText}>Restart</Text>}
+      {checking ? <ActivityIndicator color={palette.white} /> : <Text style={styles.buttonText}>{release ? 'Download' : 'Restart'}</Text>}
     </Pressable>
   </View>;
 }

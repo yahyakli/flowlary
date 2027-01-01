@@ -190,6 +190,8 @@ const extra: Record<string, [string, string]> = {
   'Income updated.': ['Revenu modifié.', 'تم تعديل الدخل.'],
   'Update available': ['Mise à jour disponible', 'يتوفر تحديث'],
   'A newer version is ready to install.': ['Une nouvelle version est prête à installer.', 'إصدار جديد جاهز للتثبيت.'],
+  'Download the APK to install the latest version.': ['Téléchargez l’APK pour installer la dernière version.', 'نزّل ملف APK لتثبيت أحدث إصدار.'],
+  'Download': ['Télécharger', 'تنزيل'],
   'Check for updates': ['Rechercher des mises à jour', 'التحقق من وجود تحديثات'],
   'Income and expenses': ['Revenus et dépenses', 'الدخل والمصاريف'],
   'Email': ['E-mail', 'البريد الإلكتروني'],
