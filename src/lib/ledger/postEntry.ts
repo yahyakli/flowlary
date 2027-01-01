@@ -93,7 +93,7 @@ async function createLedgerEntry(
     throw new Error('Cannot post a ledger entry for a user that does not exist.');
   }
 
-  const previousEntry = await LedgerEntry.findOne({ userId }).sort({ createdAt: -1 }).session(session);
+  const previousEntry = await LedgerEntry.findOne({ userId }).sort({ createdAt: -1, _id: -1 }).session(session);
   const previousBalance = previousEntry?.resultingBalance ?? 0;
   const amountIn = entryInput.amountIn ?? 0;
   const amountOut = entryInput.amountOut ?? 0;

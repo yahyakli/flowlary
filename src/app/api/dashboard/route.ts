@@ -1,4 +1,5 @@
 import { refreshSnapshot } from "@/lib/ledger/refreshSnapshot";
+import { getOpeningBalance, balanceForPeriod } from "@/lib/ledger/carryBalance";
 import { auth } from '@/lib/auth';
 import connectDB from '@/lib/db/mongoose';
 import { MonthlySnapshot } from '@/lib/db/models/MonthlySnapshot';
@@ -94,11 +95,13 @@ export async function GET(request: Request) {
     return new Response(JSON.stringify({ error: 'Invalid month format' }), { status: 400 });
   }
 
+  const openingBalance = await getOpeningBalance(userId, monthParam);
+
   const findOneQuery = MonthlySnapshot.findOne({ userId: userId.toString(), month: monthParam }).lean();
   const rawSnapshot = typeof (findOneQuery as any).exec === 'function' ? await (findOneQuery as any).exec() : await findOneQuery;
 
   if (!rawSnapshot) {
-    return new Response(JSON.stringify(zeroSnapshot(userId, monthParam)), { status: 200 });
+    return Response.json({ ...zeroSnapshot(userId, monthParam), openingBalance, availableBalance: openingBalance });
   }
 
   const snapshot = await refreshSnapshot(userId, rawSnapshot);
@@ -119,6 +122,8 @@ export async function GET(request: Request) {
       totalIncome: snapshot.totalIncome ?? 0,
       totalExpenses: snapshot.totalExpenses ?? 0,
       netBalance: snapshot.netBalance ?? 0,
+      openingBalance,
+      availableBalance: balanceForPeriod(openingBalance, snapshot.netBalance ?? 0),
       expenseByCategory,
       savingsRate: snapshot.savingsRate ?? 0,
       updatedAt: snapshot.updatedAt ? new Date(snapshot.updatedAt).toISOString() : new Date().toISOString(),

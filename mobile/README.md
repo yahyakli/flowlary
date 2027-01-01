@@ -1,56 +1,32 @@
-# Welcome to your Expo app 👋
+# Flowlary Mobile
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+Expo and React Native app for Android and iOS. The first slice includes an overview, expense activity, expense entry, savings goals and settings.
 
-## Get started
+## Run locally
 
-1. Install dependencies
+Install Node.js 22 or a version supported by the installed Expo SDK. From the repository root run
 
-   ```bash
-   npm install
-   ```
-
-2. Start the app
-
-   ```bash
-   npx expo start
-   ```
-
-In the output, you'll find options to open the app in a
-
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
-
-You can start developing by editing the files inside the **src/app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
-
-## Get a fresh project
-
-When you're ready, run:
-
-```bash
-npm run reset-project
+```powershell
+cd mobile
+npm ci
+npm start
 ```
 
-This command will move the starter code to the **example** directory and create a blank **src/app** directory where you can start developing.
+Open the project on a compatible Android or iOS device, or use an Android emulator. The iOS simulator requires macOS and Xcode. If your installed Expo Go version does not support this SDK, use an Expo development build.
 
-### Other setup steps
+The app starts in **preview mode** by default. Sample data and newly added preview expenses live in memory and reset when the app restarts.
 
-- To set up ESLint for linting, run `npx expo lint`, or follow our guide on ["Using ESLint and Prettier"](https://docs.expo.dev/guides/using-eslint/)
-- If you'd like to set up unit testing, follow our guide on ["Unit Testing with Jest"](https://docs.expo.dev/develop/unit-testing/)
-- Learn more about the TypeScript setup in this template in our guide on ["Using TypeScript"](https://docs.expo.dev/guides/typescript/)
+## Connect the API
 
-## Learn more
+Copy `.env.example` to `.env.local` and set `EXPO_PUBLIC_API_URL` to the reachable Next.js base URL, for example `http://192.168.1.20:3000` on a development LAN. A physical device cannot reach your computer using its own localhost. Set `EXPO_PUBLIC_CURRENCY` to the desired three-letter currency code and restart Expo after changes.
 
-To learn more about developing your project with Expo, look at the following resources:
+The app calls the existing dashboard, expenses and goals endpoints when a base URL is set. **Mobile sign-in is not implemented yet.** The existing endpoints require a signed-in session, so live requests can return a sign-in-required message. Complete and verify the mobile account integration before using real financial data. The web app remains the owner of ledger calculations.
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
+## Checks
 
-## Join the community
+```powershell
+npm run typecheck
+npx expo export --platform all
+```
 
-Join our community of developers creating universal apps.
-
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+The export verifies JavaScript bundling. Test navigation, forms and layout on actual devices before release. The brand assets can be regenerated with `node scripts/create-brand-assets.cjs`.

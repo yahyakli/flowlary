@@ -4,6 +4,7 @@ import { auth } from "@/lib/auth";
 import connectDB from "@/lib/db/mongoose";
 import { Income } from "@/lib/db/models/Income";
 import { incomeSchema } from "@/lib/validations/income.schema";
+import { manageIncome, IncomeConflict } from "@/lib/ledger/manageIncome";
 import { ZodError } from "zod";
 
 function unauthorizedResponse() {
@@ -69,21 +70,15 @@ export async function PATCH(
     const body = await request.json();
     const validatedData = incomeSchema.partial().parse(body);
 
-    await connectDB();
-    const income = await Income.findOneAndUpdate(
-      { _id: id, userId: session.user.id },
-      { $set: validatedData },
-      { new: true }
-    ).lean();
-
-    if (!income) {
+    const result = await manageIncome(session.user.id, id, validatedData);
+    if (!result) {
       return notFoundResponse();
     }
-
-    return NextResponse.json({ income });
+    return NextResponse.json(result);
   } catch (error) {
-    if (error instanceof ZodError || (error as any)?.name === "ZodError") {
-      return validationErrorResponse((error as any).issues ?? (error as any).errors);
+    if (error instanceof IncomeConflict) return NextResponse.json({ error: error.message }, { status: 409 });
+    if (error instanceof ZodError) {
+      return validationErrorResponse(error.issues);
     }
     return serverErrorResponse(error);
   }
@@ -104,15 +99,13 @@ export async function DELETE(
       return notFoundResponse();
     }
 
-    await connectDB();
-    const deletedIncome = await Income.findOneAndDelete({ _id: id, userId: session.user.id });
-
-    if (!deletedIncome) {
+    const result = await manageIncome(session.user.id, id, null);
+    if (!result) {
       return notFoundResponse();
     }
-
     return NextResponse.json({ message: "Income deleted successfully" });
   } catch (error) {
+    if (error instanceof IncomeConflict) return NextResponse.json({ error: error.message }, { status: 409 });
     return serverErrorResponse(error);
   }
 }

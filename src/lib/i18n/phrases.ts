@@ -152,6 +152,8 @@ Search expenses...|Rechercher une dépense…|ابحث في les dépenses…
 Total Income|Revenus totaux|إجمالي الدخل
 Total Expenses|Dépenses totales|إجمالي المصاريف
 Net Balance|Solde net|صافي الرصيد
+Available Balance|Solde disponible|الرصيد المتاح
+Includes balance from previous months|Inclut le solde des mois précédents|يشمل رصيد الأشهر السابقة
 Total Spent|Total dépensé|إجمالي الإنفاق
 Total Saved|Total épargné|إجمالي المدخرات
 Total Outstanding|Solde restant dû|إجمالي الدين المتبقي

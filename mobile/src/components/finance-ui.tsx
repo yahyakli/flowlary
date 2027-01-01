@@ -1,0 +1,59 @@
+import type { ReactNode } from 'react';
+import { ActivityIndicator, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
+import { palette as p, preview } from '@/lib/flowlary';
+
+export function Screen({ children }: { children: ReactNode }) {
+  return (
+    <SafeAreaView style={s.safe} edges={['top', 'left', 'right']}>
+      <ScrollView contentContainerStyle={s.content} keyboardShouldPersistTaps="handled">{children}</ScrollView>
+    </SafeAreaView>
+  );
+}
+export function Header({ title, subtitle }: { title: string; subtitle: string }) {
+  return (
+    <View style={s.header}>
+      <View style={s.brandRow}><Text style={s.brand}>flowlary</Text>
+        {preview && <Text style={s.badge}>PREVIEW</Text>}
+      </View>
+      <Text style={s.title}>{title}</Text>
+      <Text style={s.muted}>{subtitle}</Text>
+    </View>
+  );
+}
+export function Card({ children }: { children: ReactNode }) {
+  return <View style={s.card}>{children}</View>;
+}
+export function Button({ label, onPress, disabled = false }: {
+  label: string; onPress: () => void; disabled?: boolean;
+}) {
+  return <Pressable accessibilityRole="button" disabled={disabled} onPress={onPress}
+    style={({ pressed }) => [s.button, (pressed || disabled) && { opacity: 0.65 }]}>
+    <Text style={s.buttonText}>{label}</Text>
+  </Pressable>;
+}
+export function QueryState({ loading, error, retry }: {
+  loading: boolean; error: Error | null; retry: () => void;
+}) {
+  if (loading) return <ActivityIndicator color={p.green} />;
+  if (!error) return null;
+  return <Card><Text style={s.muted}>{error.message}</Text><Button label="Try again" onPress={retry} /></Card>;
+}
+export const s = StyleSheet.create({
+  safe: { flex: 1, backgroundColor: p.background },
+  content: { padding: 20, gap: 16, paddingBottom: 32 },
+  header: { gap: 5, marginBottom: 4 },
+  brandRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', marginBottom: 12 },
+  brand: { color: p.green, fontSize: 19, fontWeight: '800', letterSpacing: -0.8 },
+  badge: { color: p.green, backgroundColor: '#E0EACB', paddingHorizontal: 10, paddingVertical: 5, borderRadius: 20, fontSize: 10, fontWeight: '700', letterSpacing: 1 },
+  title: { color: p.ink, fontSize: 32, fontWeight: '700', letterSpacing: -1.2 },
+  heading: { color: p.ink, fontSize: 20, fontWeight: '700', letterSpacing: -0.4 },
+  muted: { color: p.muted, fontSize: 15, lineHeight: 22 },
+  text: { color: p.ink, fontSize: 16 },
+  strong: { color: p.ink, fontSize: 16, fontWeight: '700' },
+  card: { backgroundColor: p.white, borderRadius: 22, padding: 18, gap: 12, borderWidth: 1, borderColor: p.line },
+  button: { backgroundColor: p.green, borderRadius: 16, padding: 15, alignItems: 'center', minHeight: 48 },
+  buttonText: { color: p.white, fontWeight: '700', fontSize: 16 },
+  row: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 10 },
+  line: { height: 1, backgroundColor: p.line },
+});

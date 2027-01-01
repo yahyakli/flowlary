@@ -6,6 +6,7 @@ import { localeTags, type Locale } from "@/lib/i18n/locale";
 import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import dynamic from "next/dynamic";
 import { AddIncomeDialog } from "@/components/dashboard/AddIncomeDialog";
+import { ManageIncomeDialog } from "@/components/dashboard/ManageIncomeDialog";
 import { SetSalaryDialog } from "@/components/dashboard/SetSalaryDialog";
 import { Skeleton } from "@/components/ui/skeleton";
 import { formatCurrency } from "@/lib/utils/currency";
@@ -35,6 +36,8 @@ interface DashboardSummary {
   totalIncome: number;
   totalExpenses: number;
   netBalance: number;
+  openingBalance?: number;
+  availableBalance?: number;
   expenseByCategory: Record<string, number>;
   savingsRate: number;
 }
@@ -142,9 +145,9 @@ function DashboardPage() {
       hint: "Spending for the selected month",
     },
     {
-      label: "Net Balance",
-      value: summary ? formatCurrency(summary.netBalance) : "—",
-      hint: "Income minus expenses",
+      label: "Available Balance",
+      value: summary ? formatCurrency(summary.availableBalance ?? summary.netBalance) : "—",
+      hint: "Includes balance from previous months",
     },
     {
       label: "Savings Rate",
@@ -219,6 +222,7 @@ function DashboardPage() {
           </div>
           <div className="w-full sm:w-64">
             <AddIncomeDialog onSaved={() => setRevision(value => value + 1)} />
+            <ManageIncomeDialog onChanged={() => setRevision(value => value + 1)} />
           </div>
         </div>
       </div>

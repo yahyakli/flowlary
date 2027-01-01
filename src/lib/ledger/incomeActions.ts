@@ -23,6 +23,7 @@ export async function createIncomeEntry(
   try {
     await postLedgerEntry(userId, {
       type: "income",
+      sourceRefId: income._id,
       amountIn: data.amount,
       date: income.date,
       note: data.notes,

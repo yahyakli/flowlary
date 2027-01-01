@@ -1,0 +1,69 @@
+export const palette = {
+  background: '#F4F2E9', ink: '#193329', muted: '#596E62', green: '#245B43',
+  deep: '#174632', lime: '#C7E488', white: '#FFFFFF', line: '#DCE2D5',
+};
+
+export const categories = [
+  'Housing/Rent', 'Food', 'Investments', 'Transport', 'Utilities', 'Health/Gym',
+  'Education', 'Entertainment', 'Subscriptions', 'Clothing', 'Personal Care',
+  'Phone/Internet', 'Insurance', 'Travel', 'Gifts/Donations', 'Debt Payment',
+  'Savings Transfer', 'Miscellaneous/Other',
+] as const;
+export type Category = typeof categories[number];
+export type Snapshot = {
+  month: string; totalIncome: number; totalExpenses: number; netBalance: number;
+  openingBalance?: number; availableBalance?: number;
+  expenseByCategory: Record<string, number>; savingsRate: number;
+};
+export type Expense = {
+  _id: string; description: string; amount: number; category: Category; date: string;
+};
+export type Goal = {
+  _id: string; name: string; targetAmount: number; currentSaved: number; deadline: string;
+};
+export type ExpenseInput = Pick<Expense, 'description' | 'amount' | 'category' | 'date'>;
+
+export const apiBase = (process.env.EXPO_PUBLIC_API_URL ?? '').replace(/\/+$/, '');
+export const preview = !apiBase;
+export const currency = process.env.EXPO_PUBLIC_CURRENCY || 'USD';
+export function money(value: number) {
+  return new Intl.NumberFormat('en-US', { style: 'currency', currency }).format(value);
+}
+export function currentMonth() {
+  return new Date().toISOString().slice(0, 7);
+}
+export function monthLabel(month: string) {
+  return new Date(month + '-01T12:00:00Z').toLocaleDateString('en-US', {
+    month: 'long', year: 'numeric', timeZone: 'UTC',
+  });
+}
+
+export async function api<T>(path: string, init?: RequestInit): Promise<T> {
+  if (!apiBase) throw new Error('Set EXPO_PUBLIC_API_URL to connect a backend.');
+  const response = await fetch(apiBase + path, {
+    ...init, credentials: 'include',
+    headers: { 'Content-Type': 'application/json', ...init?.headers },
+  });
+  if (response.status === 401) throw new Error('A signed-in session is required. Mobile sign-in is not connected yet.');
+  if (!response.ok) throw new Error('The request could not be completed. Please try again.');
+  return response.json() as Promise<T>;
+}
+
+export const demoSnapshot: Snapshot = {
+  month: currentMonth(), totalIncome: 4200, totalExpenses: 1850, netBalance: 2350,
+  expenseByCategory: { 'Housing/Rent': 1100, Food: 380, Transport: 170, Utilities: 200 },
+  savingsRate: 2350 / 4200,
+};
+export const demoExpenses: Expense[] = [
+  { _id: 'demo-1', description: 'Groceries', amount: 85, category: 'Food', date: new Date().toISOString() },
+  { _id: 'demo-2', description: 'Metro pass', amount: 40, category: 'Transport', date: new Date().toISOString() },
+  { _id: 'demo-3', description: 'Electricity', amount: 120, category: 'Utilities', date: new Date().toISOString() },
+  { _id: 'demo-4', description: 'Monthly rent', amount: 1100, category: 'Housing/Rent', date: new Date().toISOString() },
+  { _id: 'demo-5', description: 'Food shopping', amount: 295, category: 'Food', date: new Date().toISOString() },
+  { _id: 'demo-6', description: 'Transport', amount: 130, category: 'Transport', date: new Date().toISOString() },
+  { _id: 'demo-7', description: 'Water bill', amount: 80, category: 'Utilities', date: new Date().toISOString() },
+];
+export const demoGoals: Goal[] = [
+  { _id: 'goal-1', name: 'Emergency fund', targetAmount: 6000, currentSaved: 2400, deadline: '' },
+  { _id: 'goal-2', name: 'Summer trip', targetAmount: 1800, currentSaved: 650, deadline: '' },
+];

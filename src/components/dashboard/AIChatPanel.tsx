@@ -21,6 +21,16 @@ function createMessage(role: ChatRole, content: string): ChatMessage {
   return { id: `${Date.now()}-${Math.random().toString(36).slice(2)}`, role, content };
 }
 
+function aiTabStyle(active: boolean) {
+  return [
+    "inline-flex min-h-10 items-center justify-center gap-2 rounded-lg px-3 py-2 text-sm font-semibold transition-colors",
+    "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#387554] dark:focus-visible:outline-[#C7DE78]",
+    active
+      ? "bg-[#245B43] text-white shadow-sm dark:bg-[#C7DE78] dark:text-[#17291E]"
+      : "bg-transparent text-[#46594B] hover:bg-[#DDE6D4] hover:text-[#193329] dark:text-[#B8C8BC] dark:hover:bg-[#304439] dark:hover:text-white",
+  ].join(" ");
+}
+
 export function AIChatPanel() {
   const { t: tr, locale } = useLocale();
   const [messages, setMessages] = useState<ChatMessage[]>([]);
@@ -122,13 +132,15 @@ export function AIChatPanel() {
         </div>
       </div>
 
-      <div className="flex gap-2 border-b border-line px-4 py-2 dark:border-[#304239]" aria-label={tr("Ask Flowlary")}>
-        <Button type="button" size="sm" variant={view === "chat" ? "default" : "outline"} aria-pressed={view === "chat"} onClick={() => setView("chat")}>
+      <div className="border-b border-line px-4 py-3 dark:border-[#304239]">
+        <div role="group" aria-label={tr("Ask Flowlary")} className="inline-flex max-w-full gap-1 rounded-xl border border-[#D4DDCE] bg-[#EDF0E5] p-1 dark:border-[#3B5145] dark:bg-[#202D27]">
+        <button type="button" className={aiTabStyle(view === "chat")} aria-pressed={view === "chat"} onClick={() => setView("chat")}>
           <T>Ask Flowlary</T>
-        </Button>
-        <Button type="button" size="sm" variant={view === "insights" ? "default" : "outline"} aria-pressed={view === "insights"} onClick={() => { setOpenedInsights(true); setView("insights"); }}>
+        </button>
+        <button type="button" className={aiTabStyle(view === "insights")} aria-pressed={view === "insights"} onClick={() => { setOpenedInsights(true); setView("insights"); }}>
           <Sparkles aria-hidden="true" className="size-4" /><T>AI insights</T>
-        </Button>
+        </button>
+        </div>
       </div>
       <div className={view === "chat" ? "flex min-h-0 flex-1 flex-col" : "hidden"}>
       <div ref={messagesRef} className="min-h-0 flex-1 space-y-3 overflow-x-hidden overflow-y-auto overscroll-contain cursor-ns-resize p-4" role="log" aria-live="polite" aria-label={tr("Conversation with Flowlary AI")}>
