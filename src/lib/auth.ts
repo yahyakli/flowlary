@@ -55,17 +55,19 @@ export const { handlers, signIn, signOut } = nextAuth;
 
 /** Auth.js browser sessions plus short-lived bearer sessions issued to the native app. */
 export async function auth() {
-  const session = await nextAuth.auth();
-  if (session?.user?.id) return session;
-
   const authorization = (await headers()).get("authorization");
-  const match = authorization?.match(/^Bearer\s+(.+)$/i);
-  if (!match) return session;
-  const user = await verifyMobileToken(match[1]);
-  if (!user) return null;
+  if (authorization) {
+    const match = authorization.match(/^Bearer\s+(.+)$/i);
+    if (!match) return null;
 
-  return {
-    user: { id: user.id, name: user.name, email: user.email },
-    expires: new Date(Date.now() + 60_000).toISOString(),
-  };
+    const user = await verifyMobileToken(match[1]);
+    if (!user) return null;
+
+    return {
+      user: { id: user.id, name: user.name, email: user.email },
+      expires: new Date(Date.now() + 60_000).toISOString(),
+    };
+  }
+
+  return nextAuth.auth();
 }

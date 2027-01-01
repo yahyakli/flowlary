@@ -100,7 +100,7 @@ export async function authenticatedFetch(path: string, init?: RequestInit) {
   const token = await getAccessToken();
   const isFormData = typeof FormData !== 'undefined' && init?.body instanceof FormData;
   const response = await fetch(apiBase + path, {
-    ...init, credentials: 'include',
+    ...init, credentials: 'omit',
     headers: { ...(!isFormData ? { 'Content-Type': 'application/json' } : {}), ...(token ? { Authorization: `Bearer ${token}` } : {}), ...init?.headers },
   });
   if (response.status === 401) {

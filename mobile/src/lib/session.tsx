@@ -1,5 +1,6 @@
 import { createContext, useContext, useEffect, useState, type ReactNode } from 'react';
 import { AppState, DeviceEventEmitter } from 'react-native';
+import { useQueryClient } from '@tanstack/react-query';
 import * as Linking from 'expo-linking';
 import * as Crypto from 'expo-crypto';
 import { api, apiBase, preview } from './flowlary';
@@ -22,6 +23,7 @@ const Context = createContext<SessionContextValue>({
 });
 
 export function SessionProvider({ children }: { children: ReactNode }) {
+  const queryClient = useQueryClient();
   const [status, setStatus] = useState<SessionStatus>(preview ? 'preview' : 'loading');
   const [user, setUser] = useState<MobileUser | null>(null);
 
@@ -49,6 +51,7 @@ export function SessionProvider({ children }: { children: ReactNode }) {
       method: 'POST', body: JSON.stringify({ email: email.trim(), password }),
     });
     await saveAccessToken(result.token);
+    queryClient.clear();
     setUser(result.user); setStatus('signed-in');
   }
 
@@ -107,6 +110,7 @@ export function SessionProvider({ children }: { children: ReactNode }) {
       try { await Linking.openURL(redirectUri); } catch {}
     }
     await saveAccessToken(tokenResult.token);
+    queryClient.clear();
     setUser(tokenResult.user); setStatus('signed-in');
   }
 
@@ -117,6 +121,7 @@ export function SessionProvider({ children }: { children: ReactNode }) {
 
   async function signOut() {
     await clearAccessToken();
+    queryClient.clear();
     setUser(null); setStatus(preview ? 'preview' : 'signed-out');
   }
 

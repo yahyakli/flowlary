@@ -112,7 +112,7 @@ export function Navbar() {
                     className="w-48 rounded-2xl border bg-white border-slate-200 p-1.5 shadow-xl dark:border-slate-800 dark:bg-slate-900"
                   >
                     <DropdownMenuItem
-                      onClick={() => signOut({ callbackUrl: "/" })}
+                      onClick={() => signOut({ redirectTo: "/" })}
                       className="group flex cursor-pointer items-center rounded-xl px-3 py-2.5 text-red-600 transition-all hover:bg-red-50 hover:text-red-700 dark:text-red-400 dark:hover:bg-red-950/40 dark:hover:text-red-300"
                     >
                       <LogOut className="me-2 size-4 transition-transform group-hover:-translate-x-0.5" /><T>

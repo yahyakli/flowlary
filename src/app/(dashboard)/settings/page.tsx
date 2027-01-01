@@ -111,7 +111,7 @@ export default function SettingsPage() {
   };
 
   const handleSignOut = () => {
-    signOut({ callbackUrl: "/" });
+    signOut({ redirectTo: "/" });
   };
 
   return (
