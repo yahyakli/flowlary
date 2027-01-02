@@ -4,9 +4,11 @@ import { T, useLocale } from "@/components/locale-provider";
 import { useState } from "react"
 import Link from "next/link"
 import { usePathname } from "next/navigation"
-import { ArrowDownToLine, LogOut, Menu } from "lucide-react"
+import { ArrowDownToLine, LogOut, Menu, UserRoundPen } from "lucide-react"
 import { ThemeToggle } from "@/components/ui/theme-toggle"
 import { useSession, signOut } from "next-auth/react"
+import { startGoogleSignIn } from "@/lib/google-auth"
+import { toast } from "@/lib/i18n/notifications"
 import { Button } from "@/components/ui/button"
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
 import {
@@ -111,6 +113,13 @@ export function Navbar() {
                     align="end" 
                     className="w-48 rounded-2xl border bg-white border-slate-200 p-1.5 shadow-xl dark:border-slate-800 dark:bg-slate-900"
                   >
+                    <DropdownMenuItem
+                      onClick={() => void startGoogleSignIn(pathname || "/dashboard").catch(() => toast.error("Could not start Google sign-in. Please try again."))}
+                      className="group flex cursor-pointer items-center rounded-xl px-3 py-2.5 text-ink transition-all hover:bg-paper dark:text-[#E8EFE8] dark:hover:bg-[#1C2A23]"
+                    >
+                      <UserRoundPen className="me-2 size-4" /><T>
+                      Switch Google account
+                    </T></DropdownMenuItem>
                     <DropdownMenuItem
                       onClick={() => signOut({ redirectTo: "/" })}
                       className="group flex cursor-pointer items-center rounded-xl px-3 py-2.5 text-red-600 transition-all hover:bg-red-50 hover:text-red-700 dark:text-red-400 dark:hover:bg-red-950/40 dark:hover:text-red-300"

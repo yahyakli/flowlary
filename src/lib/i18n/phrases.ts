@@ -50,6 +50,7 @@ Download Android app|Télécharger l’application Android|تنزيل تطبيق
 Android app|Application Android|تطبيق Android
 Sign out|Se déconnecter|تسجيل الخروج
 Sign Out|Se déconnecter|تسجيل الخروج
+Switch Google account|Changer de compte Google|تبديل حساب Google
 Get started|Commencer|ابدأ الآن
 Toggle dark mode|Changer le thème|تغيير المظهر
 Dark mode|Mode sombre|الوضع الداكن

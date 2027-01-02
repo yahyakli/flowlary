@@ -7,6 +7,7 @@ import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
 import { signIn } from "next-auth/react";
+import { startGoogleSignIn } from "@/lib/google-auth";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -59,7 +60,7 @@ export default function LoginForm() {
       <div className="space-y-5">
         <Button
           type="button"
-          onClick={() => signIn("google", { callbackUrl: "/dashboard" })}
+          onClick={() => void startGoogleSignIn("/dashboard").catch(() => toast.error("Could not start Google sign-in. Please try again."))}
           variant="outline"
           className="h-12 w-full rounded-xl border-line bg-white text-ink shadow-none hover:bg-paper focus-visible:ring-evergreen dark:border-[#34483E] dark:bg-[#202D27] dark:text-[#F1F5EF] dark:hover:bg-[#293931] dark:focus-visible:ring-[#A8C96D]"
         >
