@@ -7,10 +7,18 @@ import { User } from "@/lib/db/models/User";
 import { authConfig } from "./auth.config";
 import { headers } from "next/headers";
 import { verifyMobileToken } from "@/lib/mobile-auth";
+import { reconcileGoogleAccountLink } from "@/lib/google-account-link";
 
+const adapter = MongoDBAdapter(clientPromise);
 const nextAuth = NextAuth({
   ...authConfig,
-  adapter: MongoDBAdapter(clientPromise),
+  adapter,
+  callbacks: {
+    ...authConfig.callbacks,
+    async signIn({ user, account, profile }) {
+      return reconcileGoogleAccountLink(adapter, user, account, profile);
+    },
+  },
   providers: [
     ...authConfig.providers,
     CredentialsProvider({
