@@ -5,6 +5,7 @@ import { auth } from "@/lib/auth";
 import connectDB from "@/lib/db/mongoose";
 import { Debt } from "@/lib/db/models/Debt";
 import { debtSchema } from "@/lib/validations/debt.schema";
+import { adjustLinkedSpending, reverseLinkedSpending } from "@/lib/ledger/linkedActions";
 
 function unauthorizedResponse() {
   return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
@@ -33,13 +34,14 @@ export async function GET(
     if (!session?.user?.id) {
       return unauthorizedResponse();
     }
+    const userId = session.user.id;
 
     if (!mongoose.isValidObjectId(id)) {
       return notFoundResponse();
     }
 
     await connectDB();
-    const debt = await Debt.findOne({ _id: id, userId: session.user.id }).lean();
+    const debt = await Debt.findOne({ _id: id, userId: userId }).lean();
 
     if (!debt) {
       return notFoundResponse();
@@ -61,6 +63,7 @@ export async function PATCH(
     if (!session?.user?.id) {
       return unauthorizedResponse();
     }
+    const userId = session.user.id;
 
     const body = await req.json();
     if (Object.prototype.hasOwnProperty.call(body, 'currentBalance')) {
@@ -77,20 +80,31 @@ export async function PATCH(
 
     await connectDB();
 
-    const currentDebt = await Debt.findOne({ _id: id, userId: session.user.id });
-    if (!currentDebt) {
-      return notFoundResponse();
+    if (!mongoose.isValidObjectId(id)) return notFoundResponse();
+    const transaction = await mongoose.startSession();
+    let debt: unknown = null;
+    let invalidRemaining = false;
+    try {
+      await transaction.withTransaction(async () => {
+        const current = await Debt.findOne({ _id: id, userId: userId }).session(transaction);
+        if (!current) return;
+        const remaining = validatedData.remainingAmount ?? current.currentBalance;
+        if (remaining > (validatedData.totalAmount ?? current.totalAmount)) {
+          invalidRemaining = true;
+          return;
+        }
+        await adjustLinkedSpending(new mongoose.Types.ObjectId(userId),
+          new mongoose.Types.ObjectId(id), 'debt_payment', current.currentBalance - remaining, transaction);
+        Object.assign(current, validatedData);
+        current.currentBalance = remaining;
+        current.remainingAmount = remaining;
+        current.isCompleted = remaining <= 0;
+        debt = await current.save({ session: transaction });
+      });
+    } finally {
+      await transaction.endSession();
     }
-
-    const updatedData: any = { ...validatedData };
-    const remaining = validatedData.remainingAmount ?? currentDebt.remainingAmount;
-    updatedData.isCompleted = remaining <= 0;
-
-    const debt = await Debt.findOneAndUpdate(
-      { _id: id, userId: session.user.id },
-      { $set: updatedData },
-      { new: true }
-    ).lean();
+    if (invalidRemaining) return NextResponse.json({ error: 'Remaining amount cannot exceed the total amount.' }, { status: 400 });
 
     if (!debt) {
       return notFoundResponse();
@@ -115,6 +129,7 @@ export async function DELETE(
     if (!session?.user?.id) {
       return unauthorizedResponse();
     }
+    const userId = session.user.id;
 
     if (!mongoose.isValidObjectId(id)) {
       return notFoundResponse();
@@ -122,7 +137,20 @@ export async function DELETE(
 
     await connectDB();
 
-    const debt = await Debt.findOneAndDelete({ _id: id, userId: session.user.id });
+    const transaction = await mongoose.startSession();
+    let debt: unknown = null;
+    try {
+      await transaction.withTransaction(async () => {
+        const current = await Debt.findOne({ _id: id, userId: userId }).session(transaction);
+        if (!current) return;
+        await reverseLinkedSpending(new mongoose.Types.ObjectId(userId),
+          new mongoose.Types.ObjectId(id), 'debt_payment', transaction);
+        await current.deleteOne({ session: transaction });
+        debt = current;
+      });
+    } finally {
+      await transaction.endSession();
+    }
     if (!debt) {
       return notFoundResponse();
     }

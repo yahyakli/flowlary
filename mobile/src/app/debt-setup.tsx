@@ -38,9 +38,8 @@ export default function DebtSetup() {
   const mutation = useMutation({
     mutationFn: async (body: Omit<Debt, '_id'>) => {
       if (preview) return { ...body, _id: id ?? 'demo-' + Date.now(), currentBalance: body.remainingAmount };
-      const { remainingAmount, ...details } = body;
       return (await api<{ debt: Debt }>(id ? '/api/debts/' + id : '/api/debts', {
-        method: id ? 'PATCH' : 'POST', body: JSON.stringify(id ? details : { ...details, remainingAmount }),
+        method: id ? 'PATCH' : 'POST', body: JSON.stringify(body),
       })).debt;
     },
     onSuccess: async debt => {
@@ -72,7 +71,7 @@ export default function DebtSetup() {
     mutation.mutate(body);
   }
   return <Screen><Card><Text style={s.heading}>{id ? 'Edit debt' : 'New debt'}</Text>
-    {fields.map(({ key, label, placeholder, numeric }) => id && key === 'remainingAmount' ? null : <ScreenField key={key} label={label}
+    {fields.map(({ key, label, placeholder, numeric }) => <ScreenField key={key} label={label}
       placeholder={placeholder} error={fieldErrors[key]} value={values[key] ?? ''} numeric={numeric}
       onChange={value => { setValues(old => ({ ...old, [key]: value })); setFieldErrors(old => ({ ...old, [key]: '' })); }} />)}
   </Card>

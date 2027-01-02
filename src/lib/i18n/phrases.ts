@@ -1,5 +1,8 @@
 // English | French | Arabic. Financial terms are adapted to their UI context.
 export const phrases = `
+Goal contributions|Contributions aux objectifs|المساهمات في الأهداف
+Debt payments|Paiements de dettes|دفعات الديون
+Other expenses|Autres dépenses|مصاريف أخرى
 Language|Langue|اللغة
 Goal reached!|Objectif atteint !|تم بلوغ الهدف!
 No timeline|Aucune échéance|لا يوجد موعد محدد

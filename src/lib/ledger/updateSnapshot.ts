@@ -48,21 +48,29 @@ export async function updateMonthlySnapshot(
   const expenseByCategory: Record<string, number> = {};
 
   const originals = new Map(entries.map(entry => [String(entry._id), entry]));
+  function spendingCategory(entry: (typeof entries)[number] | undefined) {
+    if (!entry) return undefined;
+    if (entry.type === 'goal_contribution') return 'Goal contributions';
+    if (entry.type === 'debt_payment') return 'Debt payments';
+    return entry.type === 'expense' ? entry.category || 'Other expenses' : entry.category;
+  }
   for (const entry of entries) {
     if (entry.type === 'correction') {
       // Reversals undo the original flow. Keep gross income and expenses net of reversals.
       totalIncome -= entry.amountOut ?? 0;
       totalExpenses -= entry.amountIn ?? 0;
       const original = originals.get(String(entry.correctsEntryId));
-      if (original?.category && entry.amountIn > 0) {
-        expenseByCategory[original.category] = (expenseByCategory[original.category] ?? 0) - entry.amountIn;
+      const category = spendingCategory(original);
+      if (category && entry.amountIn > 0) {
+        expenseByCategory[category] = (expenseByCategory[category] ?? 0) - entry.amountIn;
       }
       continue;
     }
     totalIncome += entry.amountIn ?? 0;
     totalExpenses += entry.amountOut ?? 0;
-    if (entry.category && entry.amountOut > 0) {
-      expenseByCategory[entry.category] = (expenseByCategory[entry.category] ?? 0) + entry.amountOut;
+    const category = spendingCategory(entry);
+    if (category && entry.amountOut > 0) {
+      expenseByCategory[category] = (expenseByCategory[category] ?? 0) + entry.amountOut;
     }
   }
   for (const category of Object.keys(expenseByCategory)) {
@@ -101,7 +109,7 @@ export async function updateMonthlySnapshot(
     {
       userId,
       month,
-      totalsVersion: 2,
+      totalsVersion: 3,
       totalIncome,
       totalExpenses,
       netBalance,

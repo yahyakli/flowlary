@@ -14,7 +14,8 @@ export function CategoryBreakdownChart({ data }: { data: Array<{ name: string; v
   }
 
   return (
-    <div className="h-[280px] w-full">
+    <div className="w-full space-y-4">
+      <div className="h-[280px] w-full">
       <ResponsiveContainer width="100%" height="100%">
         <PieChart>
           <Pie data={data.map(entry => ({ ...entry, name: t(entry.name) }))} dataKey="value" nameKey="name" innerRadius="35%" outerRadius="48%" paddingAngle={3}>
@@ -25,6 +26,16 @@ export function CategoryBreakdownChart({ data }: { data: Array<{ name: string; v
           <Tooltip formatter={(value: any) => <MoneyText value={formatCurrency(Number(value ?? 0))} />} />
         </PieChart>
       </ResponsiveContainer>
+      </div>
+      <ul className="space-y-2" aria-label={t("Category breakdown")}>
+        {data.map(entry => (
+          <li key={entry.name} className="flex items-center gap-3 rounded-xl bg-slate-50 px-3 py-2 text-sm dark:bg-slate-800/60">
+            <span className="size-3 shrink-0 rounded-full" style={{ backgroundColor: entry.color }} />
+            <span className="min-w-0 flex-1 text-slate-700 dark:text-slate-200">{t(entry.name)}</span>
+            <span className="shrink-0 font-semibold"><MoneyText value={formatCurrency(entry.value)} /></span>
+          </li>
+        ))}
+      </ul>
     </div>
   )
 }

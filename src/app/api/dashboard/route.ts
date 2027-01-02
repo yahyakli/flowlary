@@ -3,6 +3,7 @@ import { getOpeningBalance, balanceForPeriod } from "@/lib/ledger/carryBalance";
 import { auth } from '@/lib/auth';
 import connectDB from '@/lib/db/mongoose';
 import { MonthlySnapshot } from '@/lib/db/models/MonthlySnapshot';
+import { repairLinkedSpending } from '@/lib/ledger/repairLinkedSpending';
 
 function zeroSnapshot(userId: string, month: string | 'all') {
   return {
@@ -35,6 +36,7 @@ export async function GET(request: Request) {
   }
 
   const userId = session.user.id;
+  await repairLinkedSpending(userId);
 
   if (monthParam === 'all') {
     // Support both real Mongoose Query chains and test mocks where `lean` is an async function.

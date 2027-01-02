@@ -5,6 +5,7 @@ import { auth } from "@/lib/auth";
 import connectDB from "@/lib/db/mongoose";
 import { Goal } from "@/lib/db/models/Goal";
 import { goalSchema } from "@/lib/validations/goal.schema";
+import { adjustLinkedSpending, reverseLinkedSpending } from "@/lib/ledger/linkedActions";
 
 function unauthorizedResponse() {
   return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
@@ -33,13 +34,14 @@ export async function GET(
     if (!session?.user?.id) {
       return unauthorizedResponse();
     }
+    const userId = session.user.id;
 
     if (!mongoose.isValidObjectId(id)) {
       return notFoundResponse();
     }
 
     await connectDB();
-    const goal = await Goal.findOne({ _id: id, userId: session.user.id }).lean();
+    const goal = await Goal.findOne({ _id: id, userId: userId }).lean();
 
     if (!goal) {
       return notFoundResponse();
@@ -61,6 +63,7 @@ export async function PATCH(
     if (!session?.user?.id) {
       return unauthorizedResponse();
     }
+    const userId = session.user.id;
 
     if (!mongoose.isValidObjectId(id)) {
       return notFoundResponse();
@@ -71,23 +74,26 @@ export async function PATCH(
 
     await connectDB();
 
-    const currentGoal = await Goal.findOne({ _id: id, userId: session.user.id });
-    if (!currentGoal) {
-      return notFoundResponse();
+    const ledgerUserId = new mongoose.Types.ObjectId(userId);
+    const transaction = await mongoose.startSession();
+    let goal: unknown = null;
+    try {
+      await transaction.withTransaction(async () => {
+        const currentGoal = await Goal.findOne({ _id: id, userId: userId }).session(transaction);
+        if (!currentGoal) return;
+        if (validatedData.currentSaved !== undefined) {
+          await adjustLinkedSpending(ledgerUserId, currentGoal._id as mongoose.Types.ObjectId,
+            'goal_contribution', validatedData.currentSaved - currentGoal.currentSaved, transaction);
+          currentGoal.savedAmount = validatedData.currentSaved;
+        }
+        if (validatedData.name !== undefined) currentGoal.title = validatedData.name;
+        Object.assign(currentGoal, validatedData);
+        currentGoal.isCompleted = currentGoal.currentSaved >= currentGoal.targetAmount;
+        goal = await currentGoal.save({ session: transaction });
+      });
+    } finally {
+      await transaction.endSession();
     }
-
-    const updatedData: any = { ...validatedData };
-    if (validatedData.name !== undefined) updatedData.title = validatedData.name;
-    if (validatedData.currentSaved !== undefined) updatedData.savedAmount = validatedData.currentSaved;
-    const target = validatedData.targetAmount ?? currentGoal.targetAmount;
-    const saved = validatedData.currentSaved ?? currentGoal.currentSaved;
-    updatedData.isCompleted = saved >= target;
-
-    const goal = await Goal.findOneAndUpdate(
-      { _id: id, userId: session.user.id },
-      { $set: updatedData },
-      { new: true }
-    ).lean();
 
     if (!goal) {
       return notFoundResponse();
@@ -112,6 +118,7 @@ export async function DELETE(
     if (!session?.user?.id) {
       return unauthorizedResponse();
     }
+    const userId = session.user.id;
 
     if (!mongoose.isValidObjectId(id)) {
       return notFoundResponse();
@@ -119,7 +126,20 @@ export async function DELETE(
 
     await connectDB();
 
-    const goal = await Goal.findOneAndDelete({ _id: id, userId: session.user.id });
+    const transaction = await mongoose.startSession();
+    let goal: unknown = null;
+    try {
+      await transaction.withTransaction(async () => {
+        const current = await Goal.findOne({ _id: id, userId: userId }).session(transaction);
+        if (!current) return;
+        await reverseLinkedSpending(new mongoose.Types.ObjectId(userId),
+          new mongoose.Types.ObjectId(id), 'goal_contribution', transaction);
+        await current.deleteOne({ session: transaction });
+        goal = current;
+      });
+    } finally {
+      await transaction.endSession();
+    }
     if (!goal) {
       return notFoundResponse();
     }
