@@ -189,7 +189,7 @@ export function RecentTransactions({
                   <AddExpenseDialog 
                     expense={transaction as any} 
                     trigger={
-                      <button aria-label={`Edit ${transaction.title}`} className="flex size-9 items-center justify-center rounded-lg text-slate-400 hover:bg-slate-100 hover:text-emerald-500 transition-colors dark:hover:bg-slate-800">
+                      <button aria-label={`Edit ${transaction.title}`} className="flex size-11 items-center justify-center rounded-xl text-slate-500 hover:bg-slate-100 hover:text-emerald-500 transition-colors dark:hover:bg-slate-800">
                         <Pencil className="size-4" />
                       </button>
                     }
@@ -207,7 +207,7 @@ export function RecentTransactions({
                       });
                     }}
                     aria-label={`Delete ${transaction.title}`}
-                    className="flex size-9 items-center justify-center rounded-lg text-slate-400 hover:bg-rose-50 hover:text-rose-500 transition-colors dark:hover:bg-rose-950/30"
+                    className="flex size-11 items-center justify-center rounded-xl text-slate-500 hover:bg-rose-50 hover:text-rose-500 transition-colors dark:hover:bg-rose-950/30"
                   >
                     <Trash2 className="size-4" />
                   </button>

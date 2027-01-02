@@ -107,11 +107,11 @@ export function SavingsGoalsProgress({ goals }: SavingsGoalsProgressProps) {
                   </p>
 
                   {/* Action buttons */}
-                  <div className="mt-1 flex items-center gap-1 opacity-100 transition-opacity sm:opacity-0 sm:group-hover:opacity-100">
+                  <div className="mt-1 flex items-center gap-1 opacity-100 transition-opacity sm:opacity-0 sm:group-hover:opacity-100 sm:group-focus-within:opacity-100">
                     <AddGoalDialog
                       goal={goal}
                       trigger={
-                        <button aria-label={`Edit ${goal.title}`} className="flex size-9 items-center justify-center rounded-lg text-slate-400 hover:bg-violet-50 hover:text-violet-500 transition-colors dark:hover:bg-violet-950/30">
+                        <button aria-label={`Edit ${goal.title}`} className="flex size-11 items-center justify-center rounded-xl text-slate-500 hover:bg-violet-50 hover:text-violet-500 transition-colors dark:hover:bg-violet-950/30">
                           <Pencil className="size-3.5" />
                         </button>
                       }
@@ -127,7 +127,7 @@ export function SavingsGoalsProgress({ goals }: SavingsGoalsProgressProps) {
                         });
                       }}
                       aria-label={`Delete ${goal.title}`}
-                      className="flex size-9 items-center justify-center rounded-lg text-slate-400 hover:bg-rose-50 hover:text-rose-500 transition-colors dark:hover:bg-rose-950/30"
+                      className="flex size-11 items-center justify-center rounded-xl text-slate-500 hover:bg-rose-50 hover:text-rose-500 transition-colors dark:hover:bg-rose-950/30"
                     >
                       <Trash2 className="size-3.5" />
                     </button>

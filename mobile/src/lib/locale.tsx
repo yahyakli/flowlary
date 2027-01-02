@@ -25,6 +25,8 @@ function reloadForLayoutDirection(onUnavailable?: () => void) {
   } else onUnavailable?.();
 }
 const extra: Record<string, [string, string]> = {
+  'AI insights and chat': ['Analyses et discussion IA', 'تحليلات ومحادثة الذكاء الاصطناعي'],
+  'Explore your recorded finances.': ['Explorez vos finances enregistrées.', 'استكشف بياناتك المالية المسجلة.'],
   'Your overview': ['Votre aperçu', 'نظرتك العامة'],
   'Available balance': ['Solde disponible', 'الرصيد المتاح'],
   'Record income': ['Enregistrer un revenu', 'تسجيل دخل'],

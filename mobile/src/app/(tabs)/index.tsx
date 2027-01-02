@@ -63,14 +63,22 @@ export default function Overview() {
             </View>;
           })}
         </Card>
+      </>}
         <Pressable accessibilityRole="button" onPress={() => router.push('/activity')} style={s.card}>
           <View style={s.row}><Text style={[s.strong, { flex: 1 }]}>{'View activity'}</Text><SymbolView name={{ android: 'chevron_right', ios: 'chevron.right', web: 'chevron_right' }} size={20} tintColor={p.muted} /></View>
         </Pressable>
-      </>}
+        <Card>
+          <View style={s.row}>
+            <View style={styles.aiIcon}><SymbolView name={{ android: 'auto_awesome', ios: 'sparkles', web: 'auto_awesome' }} size={22} tintColor={p.green} /></View>
+            <View style={{ flex: 1, gap: 3 }}><Text style={s.heading}>Ask Flowlary</Text><Text style={s.muted}>Explore your recorded finances.</Text></View>
+          </View>
+          <Button label="AI insights and chat" onPress={() => router.push('/copilot')} />
+        </Card>
     </Screen>
   );
 }
 const styles = StyleSheet.create({
+  aiIcon: { width: 44, height: 44, borderRadius: 14, backgroundColor: '#E0EACB', alignItems: 'center', justifyContent: 'center' },
   monthPicker: { minHeight: 52, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', paddingHorizontal: 4 },
   monthArrow: { width: 42, height: 42, alignItems: 'center', justifyContent: 'center', borderRadius: 13, borderWidth: 1, borderColor: p.line, backgroundColor: p.white },
   monthArrowDisabled: { opacity: 0.45 },
