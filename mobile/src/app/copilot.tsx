@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { View } from 'react-native';
 import { useQuery } from '@tanstack/react-query';
 import { Button, Card, Header, QueryState, Screen, Text, TextInput, s } from '@/components/finance-ui';
+import { ChatMarkdown } from '@/components/chat-markdown';
 import { api, authenticatedFetch, palette, preview } from '@/lib/flowlary';
 type Insight = { trend: string; anomalies: string[]; suggestion: string };
 export default function Copilot() {
@@ -44,7 +45,7 @@ export default function Copilot() {
       {messages.map((m, i) => <View key={i} style={{ alignSelf: m.role === 'user' ? 'flex-end' : 'flex-start', maxWidth: '88%', backgroundColor: m.role === 'user' ? palette.green : '#F1F3ED', borderColor: m.role === 'user' ? palette.green : palette.line,
         borderWidth: 1, borderRadius: 18, borderTopLeftRadius: m.role === 'assistant' ? 6 : 18, borderTopRightRadius: m.role === 'user' ? 6 : 18, paddingHorizontal: 14, paddingVertical: 10 }}>
         <Text style={{ color: m.role === 'user' ? palette.white : palette.muted, fontSize: 12, fontWeight: '700', marginBottom: 4 }}>{m.role === 'user' ? 'You' : 'Flowlary'}</Text>
-        <Text style={[s.text, m.role === 'user' ? { color: palette.white } : null]}>{m.content}</Text>
+        {m.role === 'assistant' ? <ChatMarkdown content={m.content} /> : <Text style={[s.text, { color: palette.white }]}>{m.content}</Text>}
       </View>)}
       {busy && <View style={{ alignSelf: 'flex-start', backgroundColor: '#F1F3ED', borderRadius: 18, borderTopLeftRadius: 6, paddingHorizontal: 14, paddingVertical: 10 }}>
         <Text style={s.muted}>Flowlary is typing…</Text>

@@ -2,7 +2,7 @@
   "expo": {
     "name": "Flowlary",
     "slug": "flowlary",
-    "version": "1.0.4",
+    "version": "1.0.5",
     "runtimeVersion": {
       "policy": "appVersion"
     },
@@ -19,7 +19,7 @@
     },
     "android": {
       "package": "com.flowlary.finance",
-      "versionCode": 6,
+      "versionCode": 7,
       "adaptiveIcon": {
         "backgroundColor": "#174632",
         "foregroundImage": "./assets/images/android-icon-foreground.png"
