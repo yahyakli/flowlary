@@ -1,7 +1,7 @@
 import { router } from 'expo-router';
 import { useState } from 'react';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
-import { View } from 'react-native';
+import { Alert, View } from 'react-native';
 import { Button, Card, Header, QueryState, Screen, Text, TextInput, s } from '@/components/finance-ui';
 import { api, money, palette, parseNumberInput, preview } from '@/lib/flowlary';
 import { useMobileLocale } from '@/lib/locale';
@@ -18,6 +18,19 @@ export default function Debts() {
   const [paying, setPaying] = useState<Debt | null>(null);
   const [amount, setAmount] = useState('');
   const [error, setError] = useState('');
+  const deletion = useMutation({
+    mutationFn: async (id: string) => { if (!preview) await api('/api/debts/' + id, { method: 'DELETE' }); return id; },
+    onSuccess: async id => {
+      if (preview) client.setQueryData<Debt[]>(['debts'], old => old?.filter(d => d._id !== id));
+      else await client.invalidateQueries();
+      setPaying(null);
+    },
+  });
+  const { t } = useMobileLocale();
+  function deleteDebt(debt: Debt) {
+    Alert.alert(t('Delete debt?'), debt.title, [{ text: t('Cancel'), style: 'cancel' },
+      { text: t('Delete'), style: 'destructive', onPress: () => deletion.mutate(debt._id) }]);
+  }
   const payment = useMutation({
     mutationFn: async (value: number) => {
       if (!paying) throw new Error('Choose a debt first.');
@@ -41,6 +54,7 @@ export default function Debts() {
   return <Screen>
     <Header title="Debts" subtitle="See what remains and record a payment." />
     <Button label="+ New debt" onPress={() => router.push('/debt-setup')} />
+    {deletion.error && <Text accessibilityRole="alert" style={{ color: '#A02D26' }}>{deletion.error.message}</Text>}
     <QueryState loading={query.isLoading} error={query.error} retry={() => void query.refetch()} />
     {!query.isLoading && !query.error && !query.data?.length && <Card><Text style={s.muted}>No debts recorded.</Text></Card>}
     {query.data?.map(debt => {
@@ -55,6 +69,7 @@ export default function Debts() {
         </View>
         <Text style={s.muted}>Monthly payment {money(debt.monthlyPayment)} · due day {debt.dueDay}</Text>
         <Button label="Edit debt" onPress={() => router.push({ pathname: '/debt-setup', params: { id: debt._id } })} />
+        <Button label="Delete debt" disabled={deletion.isPending} onPress={() => deleteDebt(debt)} />
         {debt.currentBalance > 0 && <Button label="Record payment" onPress={() => { setPaying(debt); setAmount(''); setError(''); }} />}
         {paying?._id === debt._id && <>
           <TextInput accessibilityLabel="Debt payment amount" value={amount} onChangeText={setAmount}

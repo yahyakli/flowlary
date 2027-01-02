@@ -1,11 +1,12 @@
-import { useState } from 'react';
-import { View } from 'react-native';
+import { useRef, useState, type ComponentRef } from 'react';
+import { ScrollView, View } from 'react-native';
 import { useQuery } from '@tanstack/react-query';
 import { Button, Card, Header, QueryState, Screen, Text, TextInput, s } from '@/components/finance-ui';
 import { ChatMarkdown } from '@/components/chat-markdown';
 import { api, authenticatedFetch, palette, preview } from '@/lib/flowlary';
 type Insight = { trend: string; anomalies: string[]; suggestion: string };
 export default function Copilot() {
+  const conversation = useRef<ComponentRef<typeof ScrollView>>(null);
   const [draft, setDraft] = useState('');
   const [messages, setMessages] = useState<Array<{ role: 'user' | 'assistant'; content: string }>>([]);
   const [busy, setBusy] = useState(false);
@@ -39,6 +40,9 @@ export default function Copilot() {
       <Text style={s.strong}>Suggestion</Text><Text style={s.muted}>{insights.data.insight.suggestion}</Text></Card>}
     <Card>
       <Text style={s.heading}>Conversation</Text>
+      <ScrollView ref={conversation} nestedScrollEnabled keyboardShouldPersistTaps="handled"
+        style={{ maxHeight: 420, flexGrow: 0 }} contentContainerStyle={{ gap: 8, paddingVertical: 4 }}
+        onContentSizeChange={() => conversation.current?.scrollToEnd({ animated: false })}>
       {messages.length === 0 && <View style={{ alignSelf: 'flex-start', maxWidth: '88%', backgroundColor: '#F1F3ED', borderColor: palette.line, borderWidth: 1, borderRadius: 18, borderTopLeftRadius: 6, padding: 13 }}>
         <Text style={s.muted}>Ask a question to start chatting with Flowlary.</Text>
       </View>}
@@ -50,6 +54,7 @@ export default function Copilot() {
       {busy && <View style={{ alignSelf: 'flex-start', backgroundColor: '#F1F3ED', borderRadius: 18, borderTopLeftRadius: 6, paddingHorizontal: 14, paddingVertical: 10 }}>
         <Text style={s.muted}>Flowlary is typing…</Text>
       </View>}
+      </ScrollView>
       <View style={{ height: 1, backgroundColor: palette.line, marginVertical: 2 }} />
       <Text style={s.strong}>Message Flowlary</Text>
       <TextInput value={draft} onChangeText={setDraft} maxLength={2000} multiline placeholder="Ask about your finances…"

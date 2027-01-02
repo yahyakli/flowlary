@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
-import { Pressable, View } from 'react-native';
+import { Alert, Pressable, View } from 'react-native';
+import { SymbolView } from 'expo-symbols';
 import { Button, Card, Header, QueryState, Screen, Text, TextInput, s } from '@/components/finance-ui';
 import { api, currentMonth, dateLabel, money, palette, parseNumberInput, preview, previewPayment, type Goal, type Snapshot } from '@/lib/flowlary';
 import { useGoals } from '@/lib/queries';
@@ -8,13 +9,22 @@ import { useMobileLocale } from '@/lib/locale';
 
 const goalColors = ['#4F46E5', '#0F766E', '#2563EB', '#DB2777', '#EA580C', '#16A34A'];
 const goalIcons = ['Target', 'Home', 'Car', 'Plane', 'Laptop', 'Heart'];
+const iconSymbols = {
+  Target: { android: 'target', ios: 'target', web: 'target' },
+  Home: { android: 'home', ios: 'house', web: 'home' },
+  Car: { android: 'directions_car', ios: 'car', web: 'directions_car' },
+  Plane: { android: 'flight', ios: 'airplane', web: 'flight' },
+  Laptop: { android: 'laptop', ios: 'laptopcomputer', web: 'laptop' },
+  Heart: { android: 'favorite', ios: 'heart', web: 'favorite' },
+} as const;
 const fieldStyle = { backgroundColor: '#F5F2FA', borderWidth: 1, borderColor: '#DDD7EA', borderRadius: 12, padding: 13, color: palette.ink } as const;
 
 export default function Goals() {
-  useMobileLocale();
+  const { t } = useMobileLocale();
   const query = useGoals();
   const client = useQueryClient();
   const [mode, setMode] = useState<string | null>(null);
+  const [editingId, setEditingId] = useState<string | null>(null);
   const [name, setName] = useState('');
   const [amount, setAmount] = useState('');
   const [initialSaved, setInitialSaved] = useState('');
@@ -25,11 +35,11 @@ export default function Goals() {
 
   const mutation = useMutation({
     mutationFn: async (v: { mode: string; amount: number; name: string; currentSaved: number; monthlyContribution: number; deadline: string; icon: string; color: string }) => {
-      if (v.mode === 'new') {
+      if (v.mode === 'new' || v.mode === 'edit') {
         const body = { name: v.name, targetAmount: v.amount, currentSaved: v.currentSaved,
           monthlyContribution: v.monthlyContribution, deadline: v.deadline, icon: v.icon.toLowerCase(), color: v.color };
-        if (preview) return { _id: 'demo-' + Date.now(), ...body } as Goal;
-        return api<Goal>('/api/goals', { method: 'POST', body: JSON.stringify(body) });
+        if (preview) return { _id: editingId ?? 'demo-' + Date.now(), ...body } as Goal;
+        return api<Goal>(v.mode === 'edit' ? '/api/goals/' + editingId : '/api/goals', { method: v.mode === 'edit' ? 'PATCH' : 'POST', body: JSON.stringify(body) });
       }
       if (preview) return null;
       return api<Goal>('/api/goals/' + v.mode + '/contribute', { method: 'POST', body: JSON.stringify({ amount: v.amount }) });
@@ -37,12 +47,30 @@ export default function Goals() {
     onSuccess: async (goal, v) => {
       if (preview) {
         client.setQueryData<Goal[]>(['goals'], old => v.mode === 'new' && goal
-          ? [...(old ?? []), goal] : old?.map(g => g._id === v.mode ? { ...g, currentSaved: g.currentSaved + v.amount } : g));
-        if (v.mode !== 'new') client.setQueryData<Snapshot>(['snapshot', currentMonth()], old => old && previewPayment(old, v.amount));
+          ? [...(old ?? []), goal] : old?.map(g => v.mode === 'edit' && goal && g._id === editingId ? goal : g._id === v.mode ? { ...g, currentSaved: g.currentSaved + v.amount } : g));
+        if (v.mode !== 'new' && v.mode !== 'edit') client.setQueryData<Snapshot>(['snapshot', currentMonth()], old => old && previewPayment(old, v.amount));
       } else await client.invalidateQueries();
       setMode(null); setAmount(''); setName(''); setInitialSaved(''); setMonthlyContribution(''); setErrors({});
     },
   });
+  const deletion = useMutation({
+    mutationFn: async (id: string) => { if (!preview) await api('/api/goals/' + id, { method: 'DELETE' }); return id; },
+    onSuccess: async id => {
+      if (preview) client.setQueryData<Goal[]>(['goals'], old => old?.filter(g => g._id !== id));
+      else await client.invalidateQueries();
+      setMode(null);
+    },
+  });
+  function editGoal(goal: Goal) {
+    setEditingId(goal._id); setMode('edit'); setName(goal.name); setAmount(String(goal.targetAmount));
+    setInitialSaved(String(goal.currentSaved)); setMonthlyContribution(String(goal.monthlyContribution ?? 0));
+    setIcon(goalIcons.find(i => i.toLowerCase() === goal.icon?.toLowerCase()) ?? 'Target');
+    setColor(goal.color ?? goalColors[0]); setErrors({});
+  }
+  function deleteGoal(goal: Goal) {
+    Alert.alert(t('Delete goal?'), goal.name, [{ text: t('Cancel'), style: 'cancel' },
+      { text: t('Delete'), style: 'destructive', onPress: () => deletion.mutate(goal._id) }]);
+  }
 
   function estimatedFinish(target: number, saved: number, monthly: number) {
     if (!Number.isFinite(target) || target <= saved) return target > 0 && saved >= target ? new Date() : null;
@@ -55,7 +83,7 @@ export default function Goals() {
   function save() {
     const value = parseNumberInput(amount);
     const next: Record<string, string> = {};
-    if (mode === 'new') {
+    if (mode === 'new' || mode === 'edit') {
       if (!name.trim()) next.name = 'Name is required';
       if (!amount.trim()) next.amount = 'This field is required.';
       else if (!Number.isFinite(value) || value <= 0) next.amount = 'Target amount must be positive';
@@ -82,12 +110,13 @@ export default function Goals() {
   const targetValue = parseNumberInput(amount);
   const savedValue = parseNumberInput(initialSaved);
   const monthlyValue = parseNumberInput(monthlyContribution);
-  const finish = mode === 'new' ? estimatedFinish(targetValue, savedValue, monthlyValue) : null;
+  const finish = mode === 'new' || mode === 'edit' ? estimatedFinish(targetValue, savedValue, monthlyValue) : null;
   const finishText = finish ? finish.toLocaleDateString(undefined, { month: 'long', year: 'numeric' }) : 'Set a monthly contribution';
 
   return <Screen>
     <Header title="Savings goals" subtitle="Track progress toward your targets." />
     <Button label="+  New goal" onPress={() => { setMode('new'); setErrors({}); setAmount(''); setName(''); setInitialSaved(''); setMonthlyContribution(''); setIcon('Target'); setColor(goalColors[0]); }} />
+    {deletion.error && <Text accessibilityRole="alert" style={{ color: '#A02D26' }}>{deletion.error.message}</Text>}
     <QueryState loading={query.isLoading} error={query.error} retry={() => void query.refetch()} />
     {query.data?.length === 0 && <Card><Text style={s.muted}>No savings goals yet.</Text></Card>}
     {query.data?.map(goal => {
@@ -101,12 +130,14 @@ export default function Goals() {
           <View style={{ height: 10, backgroundColor: goal.color ?? palette.green, width: (progress * 100) + '%' as `${number}%` }} />
         </View>
         <Text style={s.strong}>{Math.round(progress * 100)}% complete</Text>
+        <Button label="Edit goal" onPress={() => editGoal(goal)} />
+        <Button label="Delete goal" disabled={deletion.isPending} onPress={() => deleteGoal(goal)} />
         {progress < 1 && <Button label="Add contribution" onPress={() => { setMode(goal._id); setAmount(''); setErrors({}); }} />}
       </Card>;
     })}
     {mode && <Card>
-      <Text style={s.heading}>{mode === 'new' ? 'New goal' : 'Contribution'}</Text>
-      {mode === 'new' && <>
+      <Text style={s.heading}>{mode === 'new' ? 'New goal' : mode === 'edit' ? 'Edit goal' : 'Contribution'}</Text>
+      {(mode === 'new' || mode === 'edit') && <>
         <GoalField label="Goal Title" placeholder="e.g., New Laptop, Vacation..." value={name} onChange={value => { setName(value); setErrors(old => ({ ...old, name: '' })); }} error={errors.name} />
         <GoalField label="Target (MAD)" placeholder="e.g., 10,000" value={amount} onChange={value => { setAmount(value); setErrors(old => ({ ...old, amount: '' })); }} error={errors.amount} numeric />
         <GoalField label="Initial (MAD)" placeholder="e.g., 1,000" value={initialSaved} onChange={value => { setInitialSaved(value); setErrors(old => ({ ...old, initialSaved: '' })); }} error={errors.initialSaved} numeric />
@@ -119,7 +150,7 @@ export default function Goals() {
         <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 8 }}>
           {goalIcons.map(item => <Pressable key={item} accessibilityRole="button" accessibilityState={{ selected: icon === item }} onPress={() => setIcon(item)}
             style={{ borderWidth: 1, borderColor: icon === item ? color : '#DDD7EA', backgroundColor: icon === item ? '#EEE9F8' : '#F5F2FA', borderRadius: 12, paddingHorizontal: 12, paddingVertical: 9 }}>
-            <Text style={{ color: icon === item ? color : palette.ink }}>{item}</Text>
+            <SymbolView name={iconSymbols[item as keyof typeof iconSymbols]} size={22} tintColor={icon === item ? color : palette.muted} />
           </Pressable>)}
         </View>
         <Text style={s.strong}>Color</Text>
@@ -128,7 +159,8 @@ export default function Goals() {
             style={{ width: 34, height: 34, borderRadius: 17, backgroundColor: item, borderWidth: color === item ? 3 : 1, borderColor: color === item ? palette.ink : palette.line }} />)}
         </View>
       </>}
-      {mode !== 'new' && <GoalField label="Contribution" placeholder="e.g., 500" value={amount} onChange={value => { setAmount(value); setErrors(old => ({ ...old, amount: '' })); }} error={errors.amount} numeric />}
+      {mode !== 'new' && mode !== 'edit' && <GoalField label="Contribution" placeholder="e.g., 500" value={amount} onChange={value => { setAmount(value); setErrors(old => ({ ...old, amount: '' })); }} error={errors.amount} numeric />}
+      {mutation.error && <Text accessibilityRole="alert" style={{ color: '#A02D26' }}>{mutation.error.message}</Text>}
       <Button label="Save" disabled={mutation.isPending} onPress={save} />
       <Button label="Cancel" onPress={() => { setMode(null); setErrors({}); }} />
     </Card>}

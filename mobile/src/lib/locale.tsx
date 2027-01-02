@@ -25,6 +25,11 @@ function reloadForLayoutDirection(onUnavailable?: () => void) {
   } else onUnavailable?.();
 }
 const extra: Record<string, [string, string]> = {
+  'Delete debt?': ['Supprimer cette dette ?', 'حذف هذا الدين؟'],
+  'Delete debt': ['Supprimer la dette', 'حذف الدين'],
+  'Delete goal?': ['Supprimer cet objectif ?', 'حذف هذا الهدف؟'],
+  'Delete goal': ['Supprimer l’objectif', 'حذف الهدف'],
+  'Edit goal': ['Modifier l’objectif', 'تعديل الهدف'],
   'AI insights and chat': ['Analyses et discussion IA', 'تحليلات ومحادثة الذكاء الاصطناعي'],
   'Your overview': ['Votre aperçu', 'نظرتك العامة'],
   'Available balance': ['Solde disponible', 'الرصيد المتاح'],

@@ -31,15 +31,19 @@ export function ChatMarkdown({ content }: { content: string }) {
         <Text style={styles.body}>{inline(list[2])}</Text></View>);
       continue;
     }
-    blocks.push(<Text key={i} style={styles.body}>{inline(line.replace(/^>\s?/, ''))}</Text>);
+    const paragraph = [line.replace(/^>\s?/, '')];
+    while (i + 1 < lines.length && lines[i + 1].trim() && !/^(?:#{1,6}\s|[-*+]\s|\d+[.)]\s|```|>|-{3,}|\*{3,}|_{3,})/.test(lines[i + 1].trim())) {
+      paragraph.push(lines[++i].trim());
+    }
+    blocks.push(<Text key={i} style={styles.body}>{inline(paragraph.join(' '))}</Text>);
   }
   return <View style={styles.blocks}>{blocks}</View>;
 }
 
 const styles = StyleSheet.create({
-  blocks: { gap: 8, minWidth: 0 },
-  body: { color: palette.ink, fontSize: 15, lineHeight: 23, flex: 1 },
-  heading: { color: palette.deep, fontSize: 18, lineHeight: 25, fontWeight: '700', marginTop: 4 },
+  blocks: { gap: 3, minWidth: 0 },
+  body: { color: palette.ink, fontSize: 15, lineHeight: 21, flexShrink: 1 },
+  heading: { color: palette.deep, fontSize: 17, lineHeight: 22, fontWeight: '700', marginTop: 4 },
   bold: { fontWeight: '700', color: palette.deep },
   code: { color: palette.deep, backgroundColor: '#E5EBDE', fontSize: 14 },
   listRow: { flexDirection: 'row', alignItems: 'flex-start', gap: 8 },

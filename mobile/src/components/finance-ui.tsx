@@ -53,13 +53,16 @@ export function Header({ title, subtitle }: { title: string; subtitle: string })
 export function Card({ children }: { children: ReactNode }) {
   return <View style={s.card}>{children}</View>;
 }
-export function Button({ label, onPress, disabled = false }: {
-  label: string; onPress: () => void; disabled?: boolean;
+export function Button({ label, onPress, disabled = false, variant }: {
+  label: string; onPress: () => void; disabled?: boolean; variant?: 'primary' | 'secondary' | 'danger' | 'quiet';
 }) {
   const { t, locale } = useMobileLocale();
+  const kind = variant ?? (/^delete/i.test(label) ? 'danger' : /^cancel|^close/i.test(label) ? 'quiet' : /^edit|^view/i.test(label) ? 'secondary' : 'primary');
   return <Pressable accessibilityRole="button" disabled={disabled} onPress={onPress}
-    style={({ pressed }) => [s.button, (pressed || disabled) && { opacity: 0.65 }]}>
-    <Text style={[s.buttonText, locale === 'ar' && s.arabic]}>{t(label.replace(/^\+  /, '')) === label.replace(/^\+  /, '') ? label : (label.startsWith('+  ') ? '+  ' : '') + t(label.replace(/^\+  /, ''))}</Text>
+    style={({ pressed }) => [s.button, kind === 'secondary' && { backgroundColor: '#E4EDDF', borderWidth: 1, borderColor: p.line },
+      kind === 'danger' && { backgroundColor: '#FBEAE7', borderWidth: 1, borderColor: '#E8B9B2' },
+      kind === 'quiet' && { backgroundColor: 'transparent' }, (pressed || disabled) && { opacity: 0.65 }]}>
+    <Text style={[s.buttonText, kind === 'secondary' && { color: p.deep }, kind === 'danger' && { color: '#9E3028' }, kind === 'quiet' && { color: p.muted }, locale === 'ar' && s.arabic]}>{t(label.replace(/^\+  /, '')) === label.replace(/^\+  /, '') ? label : (label.startsWith('+  ') ? '+  ' : '') + t(label.replace(/^\+  /, ''))}</Text>
   </Pressable>;
 }
 export function QueryState({ loading, error, retry }: {
