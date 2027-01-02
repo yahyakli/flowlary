@@ -46,6 +46,7 @@ function AppRoutes() {
     <Stack.Screen name="salary" options={{ title: 'Salary setup', headerTintColor: palette.ink }} />
     <Stack.Screen name="debts" options={{ title: 'Debts', headerTintColor: palette.ink }} />
     <Stack.Screen name="debt-setup" options={{ title: 'Debt details', presentation: 'modal', headerTintColor: palette.ink }} />
+    <Stack.Screen name="goal-setup" options={{ title: 'Goal details', presentation: 'modal', headerTintColor: palette.ink }} />
     <Stack.Screen name="history" options={{ title: 'Monthly history', headerTintColor: palette.ink }} />
     <Stack.Screen name="recurring" options={{ title: 'Recurring rules', headerTintColor: palette.ink }} />
     <Stack.Screen name="copilot" options={{ title: 'Ask Flowlary', headerTintColor: palette.ink }} />

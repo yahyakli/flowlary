@@ -1,7 +1,6 @@
 import { createContext, useContext, useEffect, useState, type ReactNode } from 'react';
 import AsyncStorage from '@react-native-async-storage/async-storage';
-import { DevSettings, I18nManager } from 'react-native';
-import * as Updates from 'expo-updates';
+import { I18nManager, View } from 'react-native';
 import { phrases } from './phrases';
 
 export type Locale = 'en' | 'fr' | 'ar';
@@ -11,19 +10,6 @@ const dictionary = new Map(phrases.trim().split('\n').filter(Boolean).map(line =
   const [en, fr, ar] = line.split('|');
   return [en.trim(), { fr, ar }] as const;
 }));
-const layoutDirectionKey = 'flowlary-layout-direction';
-function applyLayoutDirection(locale: Locale) {
-  const shouldBeRTL = locale === 'ar';
-  I18nManager.allowRTL(shouldBeRTL);
-  I18nManager.forceRTL(shouldBeRTL);
-}
-function reloadForLayoutDirection(onUnavailable?: () => void) {
-  if (__DEV__) {
-    DevSettings.reload('Apply selected language layout direction');
-  } else if (Updates.isEnabled) {
-    void Updates.reloadAsync().catch(() => onUnavailable?.());
-  } else onUnavailable?.();
-}
 const extra: Record<string, [string, string]> = {
   'Delete debt?': ['Supprimer cette dette ?', 'حذف هذا الدين؟'],
   'Delete debt': ['Supprimer la dette', 'حذف الدين'],
@@ -224,13 +210,10 @@ export function LocaleProvider({ children }: { children: ReactNode }) {
       const initial: Locale = value === 'en' || value === 'fr' || value === 'ar' ? value : 'en';
       activeLocale = initial;
       setLocale(initial);
-      const direction = initial === 'ar' ? 'rtl' : 'ltr';
-      const appliedDirection = await AsyncStorage.getItem(layoutDirectionKey);
-      if (appliedDirection !== direction) {
-        applyLayoutDirection(initial);
-        await AsyncStorage.setItem(layoutDirectionKey, direction);
-        reloadForLayoutDirection(() => setReady(true));
-      } else setReady(true);
+      // Layout direction is applied to the React tree immediately.
+      I18nManager.forceRTL(false);
+      I18nManager.allowRTL(false);
+      setReady(true);
     }).catch(() => {
       if (!mounted) return;
       activeLocale = 'en';
@@ -241,15 +224,7 @@ export function LocaleProvider({ children }: { children: ReactNode }) {
   function changeLocale(value: Locale) {
     setLocale(value);
     activeLocale = value;
-    void AsyncStorage.setItem('flowlary-locale', value).then(async () => {
-      const direction = value === 'ar' ? 'rtl' : 'ltr';
-      const appliedDirection = await AsyncStorage.getItem(layoutDirectionKey);
-      if (appliedDirection !== direction) {
-        applyLayoutDirection(value);
-        await AsyncStorage.setItem(layoutDirectionKey, direction);
-        reloadForLayoutDirection();
-      }
-    });
+    void AsyncStorage.setItem('flowlary-locale', value);
   }
   function t(text: string) {
     if (locale === 'en') return text;
@@ -260,6 +235,8 @@ export function LocaleProvider({ children }: { children: ReactNode }) {
     return leading + translated + trailing;
   }
   if (!ready) return null;
-  return <Context.Provider value={{ locale, setLocale: changeLocale, t }}>{children}</Context.Provider>;
+  return <Context.Provider value={{ locale, setLocale: changeLocale, t }}>
+    <View style={{ flex: 1, direction: locale === 'ar' ? 'rtl' : 'ltr' }}>{children}</View>
+  </Context.Provider>;
 }
 export const useMobileLocale = () => useContext(Context);

@@ -5,8 +5,9 @@ import { formatNumberInput, palette as p, preview } from '@/lib/flowlary';
 import { useMobileLocale } from '@/lib/locale';
 
 export function Screen({ children }: { children: ReactNode }) {
+  const { locale } = useMobileLocale();
   return (
-    <SafeAreaView style={s.safe} edges={['top', 'left', 'right']}>
+    <SafeAreaView style={[s.safe, { direction: locale === 'ar' ? 'rtl' : 'ltr' }]} edges={['top', 'left', 'right']}>
       <ScrollView contentContainerStyle={s.content} keyboardShouldPersistTaps="handled">{children}</ScrollView>
     </SafeAreaView>
   );
